@@ -1,0 +1,22 @@
+url = "/login"
+layout = "default"
+title = "Вход в систему"
+
+[authentication]
+rememberMe = "ask"
+twoFactorAuth = 0
+recoverPassword = 1
+
+[resetPassword]
+
+[account]
+==
+<div class="container">
+
+    {% if user is not null %}
+        {% component 'account' %}
+    {% else %}
+        {% component 'authentication' view='components/authentication/default' %}
+    {% endif %}
+
+</div>
