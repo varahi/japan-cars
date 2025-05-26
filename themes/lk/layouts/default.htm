@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ this.page.title }}</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="{{ 'assets/css/style.css'|theme }}" />
+    {% styles %}
+</head>
+<body>
+{% partial 'header' %}
+<main>
+    {% page %}
+</main>
+{% partial 'footer' %}
+{% scripts %}
+</body>
+</html>
