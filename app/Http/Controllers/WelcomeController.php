@@ -11,6 +11,6 @@ class WelcomeController extends Controller
     {
         //$posts = Post::latest()->take(6)->get();
         //return view('welcome', compact('posts'));
-        return view('welcome');
+        return view('home');
     }
 }
