@@ -1,4 +1,6 @@
-<?php return [
+<?php
+
+return [
     'welcome' => 'Welcome',
     'dashboard' => 'Dashboard'
 ];

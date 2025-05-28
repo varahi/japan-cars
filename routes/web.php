@@ -32,6 +32,7 @@ Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->middleware('admin');
 
 require __DIR__.'/auth.php';
+require __DIR__.'/admin.php';
 
 Auth::routes();
 

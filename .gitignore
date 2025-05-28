@@ -30,6 +30,10 @@ yarn-error.log
 
 public/
 storage/
+.php-cs-fixer.cache
+!php-cs-fixer-config.php
+!php-cs-fixer.phar
+
 
 !.ddev/config.yaml
 !.gitignore
@@ -43,6 +47,5 @@ storage/
 !phpunit.xml
 !resources/
 !routes/
-
 !tests/
 !vite.config.js

@@ -333,6 +333,12 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
+        ['header' => 'Users'],
+        [
+            'text' => 'users',
+            'url' => 'admin/users',
+            'icon' => 'far fa-fw fa-users',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
