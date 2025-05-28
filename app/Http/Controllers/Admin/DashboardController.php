@@ -15,11 +15,11 @@ class DashboardController extends Controller
 
     public function index()
     {
-//        $user = Auth::user();
-//        if ($user && !$user->hasRole('admin')) {
-//            //return redirect()->intended(route('edit', absolute: false));
-//            return redirect()->route('profile.edit');
-//        }
+        //        $user = Auth::user();
+        //        if ($user && !$user->hasRole('admin')) {
+        //            //return redirect()->intended(route('edit', absolute: false));
+        //            return redirect()->route('profile.edit');
+        //        }
 
         return view('admin.home');
     }
