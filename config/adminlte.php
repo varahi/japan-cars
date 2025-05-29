@@ -338,6 +338,11 @@ return [
             'url' => 'admin/news',
             'icon' => 'far fa-fw fa-newspaper',
         ],
+        [
+            'text' => 'categories',
+            'url' => 'admin/categories',
+            'icon' => 'far fa-fw fa-newspaper',
+        ],
         ['header' => 'Users'],
         [
             'text' => 'users',
