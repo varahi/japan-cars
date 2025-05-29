@@ -4,6 +4,7 @@
 
 @section('content_header')
     <h1>Список пользователей</h1>
+    <a href="{{ route('admin.users.create') }}" class="btn btn-success mb-3">Создать пользователя</a>
 @stop
 
 @section('content')
