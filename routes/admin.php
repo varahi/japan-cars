@@ -14,3 +14,6 @@ Route::get('admin/users/{user}/edit', [UserController::class, 'edit'])->name('ad
 
 // Обновление пользователя
 Route::put('admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
+
+// Delete user
+Route::delete('admin/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');

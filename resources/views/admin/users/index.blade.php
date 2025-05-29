@@ -1,5 +1,24 @@
 @extends('adminlte::page')
 
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmDelete(form) {
+        event.preventDefault();
+        Swal.fire({
+            title: 'Вы уверены?',
+            text: "Данная операция необратима!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Да, удалить',
+            cancelButtonText: 'Отмена'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    }
+</script>
+
 @section('title', 'Пользователи')
 
 @section('content_header')
@@ -30,6 +49,12 @@
                 <td>
                     <a href="{{ route('admin.users.show', $user) }}" class="btn btn-info btn-sm">Просмотр</a>
                     <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary btn-sm">Редактировать</a>
+                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" style="display:inline-block"
+                          onsubmit="confirmDelete(this);">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                    </form>
                 </td>
             </tr>
         @endforeach

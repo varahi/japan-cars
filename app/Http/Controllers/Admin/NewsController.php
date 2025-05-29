@@ -1,0 +1,125 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\News;
+use App\Models\Category;
+
+class NewsController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $news = News::orderBy('datetime', 'desc')->paginate(10);
+        return view('admin.news.index', compact('news'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        $categories = Category::all();
+        return view('admin.news.create', compact('categories'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'slug' => 'required|string|unique:news,slug',
+            'teaser' => 'nullable|string',
+            'datetime' => 'required|date',
+            'author' => 'nullable|string|max:255',
+            'author_email' => 'nullable|email|max:255',
+            'seo_title' => 'nullable|string',
+            'og_title' => 'nullable|string',
+            'og_description' => 'nullable|string',
+            'og_type' => 'nullable|string',
+            'og_url' => 'nullable|url',
+            'og_image' => 'nullable|string',
+            'bodytext' => 'nullable|string',
+            'image' => 'nullable|string',
+            'categories' => 'nullable|array',
+            'categories.*' => 'exists:categories,id'
+        ]);
+
+        $news = News::create($validated);
+
+        if (!empty($validated['categories'])) {
+            $news->categories()->sync($validated['categories']);
+        }
+
+        return redirect()->route('admin.news.index')->with('success', 'Новость создана');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(News $news)
+    {
+        return view('admin.news.show', compact('news'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(News $news)
+    {
+        $categories = Category::all();
+        $selectedCategories = $news->categories->pluck('id')->toArray();
+        return view('admin.news.edit', compact('news', 'categories', 'selectedCategories'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, News $news)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'slug' => 'required|string|unique:news,slug,' . $news->id,
+            'teaser' => 'nullable|string',
+            'datetime' => 'required|date',
+            'author' => 'nullable|string|max:255',
+            'author_email' => 'nullable|email|max:255',
+            'seo_title' => 'nullable|string',
+            'og_title' => 'nullable|string',
+            'og_description' => 'nullable|string',
+            'og_type' => 'nullable|string',
+            'og_url' => 'nullable|url',
+            'og_image' => 'nullable|string',
+            'bodytext' => 'nullable|string',
+            'image' => 'nullable|string',
+            'categories' => 'nullable|array',
+            'categories.*' => 'exists:categories,id'
+        ]);
+
+        $news->update($validated);
+        if (!empty($validated['categories'])) {
+            $news->categories()->sync($validated['categories']);
+        } else {
+            $news->categories()->detach();
+        }
+
+        return redirect()->route('admin.news.index')->with('success', 'Новость обновлена');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(News $news)
+    {
+        $news->categories()->detach();
+        $news->delete();
+
+        return redirect()->route('admin.news.index')->with('success', 'Новость удалена');
+    }
+}

@@ -333,6 +333,11 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
+        [
+            'text' => 'news',
+            'url' => 'admin/news',
+            'icon' => 'far fa-fw fa-newspaper',
+        ],
         ['header' => 'Users'],
         [
             'text' => 'users',

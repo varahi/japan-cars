@@ -1,0 +1,49 @@
+@extends('adminlte::page')
+
+@section('title', 'Новости')
+
+@section('content_header')
+    <h1>Новости</h1>
+    <a href="{{ route('admin.news.create') }}" class="btn btn-success mb-3">Добавить новость</a>
+@stop
+
+@section('content')
+
+@if(session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Заголовок</th>
+            <th>Автор</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($news as $item)
+        <tr>
+            <td>{{ $item->id }}</td>
+            <td>{{ $item->datetime->format('d.m.Y H:i') }}</td>
+            <td>{{ $item->title }}</td>
+            <td>{{ $item->author }}</td>
+            <td>
+                <a href="{{ route('admin.news.show', $item) }}" class="btn btn-info btn-sm">Просмотр</a>
+                <a href="{{ route('admin.news.edit', $item) }}" class="btn btn-primary btn-sm">Редактировать</a>
+                <form action="{{ route('admin.news.destroy', $item) }}" method="POST" style="display:inline-block" onsubmit="return confirm('Удалить новость?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+
+{{ $news->links() }}
+
+@stop
