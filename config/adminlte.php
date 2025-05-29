@@ -333,6 +333,7 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
+        ['header' => 'News'],
         [
             'text' => 'news',
             'url' => 'admin/news',

@@ -1,23 +1,4 @@
-@extends('adminlte::page')
-
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    function confirmDelete(form) {
-        event.preventDefault();
-        Swal.fire({
-            title: 'Вы уверены?',
-            text: "Данная операция необратима!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Да, удалить',
-            cancelButtonText: 'Отмена'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                form.submit();
-            }
-        });
-    }
-</script>
+@extends('admin.index')
 
 @section('title', 'Пользователи')
 

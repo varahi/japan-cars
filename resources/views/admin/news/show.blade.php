@@ -1,4 +1,4 @@
-@extends('adminlte::page')
+@extends('admin.index')
 
 @section('title', 'Просмотр новости')
 

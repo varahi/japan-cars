@@ -26,10 +26,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 });
 
-// Admin LTE
-Route::get('/admin/dashboard', [DashboardController::class, 'index'])
-    ->name('admin.dashboard')
-    ->middleware('admin');
 
 require __DIR__.'/auth.php';
 require __DIR__.'/admin.php';
@@ -37,4 +33,5 @@ require __DIR__.'/news.php';
 
 Auth::routes();
 
+// Home page
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

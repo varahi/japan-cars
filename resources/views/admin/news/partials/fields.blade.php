@@ -49,9 +49,16 @@
 
 <div class="form-group">
     <label for="bodytext">Основной текст</label>
-    <textarea name="bodytext" id="bodytext" class="form-control" rows="5">{{ old('bodytext', $news->bodytext ?? '') }}</textarea>
+{{--    <textarea name="bodytext" id="bodytext" class="form-control" rows="5">{{ old('bodytext', $news->bodytext ?? '') }}</textarea>--}}
+    <textarea id="bodytext" name="bodytext" class="form-control" rows="10">{{ old('bodytext', $model->bodytext ?? '') }}</textarea>
     @error('bodytext') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        CKEDITOR.replace('bodytext'); // 'bodytext' — id textarea
+    });
+</script>
 
 {{-- SEO и OpenGraph --}}
 <h5>SEO и OpenGraph</h5>

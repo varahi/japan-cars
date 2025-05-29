@@ -1,7 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+
+// Admin LTE
+Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+    ->name('admin.dashboard')
+    ->middleware('admin');
 
 // Список пользователей
 Route::get('admin/users', [UserController::class, 'index'])->name('admin.users.index');
@@ -17,3 +23,4 @@ Route::put('admin/users/{user}', [UserController::class, 'update'])->name('admin
 
 // Delete user
 Route::delete('admin/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
+
