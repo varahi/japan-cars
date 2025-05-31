@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -19,9 +20,19 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::paginate(15); // get users with pagination
-
+        //$users = User::paginate(15); // get users with pagination
+        $users = User::role('user')->paginate(15);
         return view('admin.users.index', compact('users'));
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function admins()
+    {
+        //$users = User::paginate(15); // get users with pagination
+        $users = User::role('admin')->paginate(15);
+        return view('admin.users.admins', compact('users'));
     }
 
     /**
@@ -58,6 +69,9 @@ class UserController extends Controller
             'avatar' => $validated['avatar'] ?? null,
         ]);
 
+        // Set default role for user
+        $user->assignRole('user');
+
         // Send email
         Mail::to($user->email)->send(new UserCreated($user, $validated['password']));
 
@@ -77,7 +91,8 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('admin.users.edit', compact('user'));
+        $roles = Role::all();
+        return view('admin.users.edit', compact('user', 'roles'));
     }
 
     /**
@@ -89,6 +104,8 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'roles' => 'required|array', // Make sure the roles come as an array
+            'roles.*' => 'exists:roles,name', // Checking for the existence of a role
         ]);
 
         if ($request->hasFile('avatar')) {
@@ -102,6 +119,7 @@ class UserController extends Controller
             $validated['avatar'] = $path;
         }
 
+        $user->syncRoles($request->roles); // update user roles
         $user->update([
             'name' => $validated['name'],
             'avatar' => $validated['avatar'] ?? $user->avatar, // if there is no avatar, leave the old one

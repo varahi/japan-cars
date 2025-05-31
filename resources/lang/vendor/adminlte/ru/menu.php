@@ -21,4 +21,5 @@ return [
     'news_settings' => 'НОВОСТИ',
     'news' => 'Новости',
     'news_categories' => 'Категории новостей',
+    'admins' => 'Админы',
 ];

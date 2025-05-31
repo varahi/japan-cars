@@ -10,7 +10,8 @@ Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->middleware('admin');
 
 //// Список пользователей
-//Route::get('admin/users', [UserController::class, 'index'])->name('admin.users.index');
+Route::get('admin/admins', [UserController::class, 'admins'])->name('admin.users.admins');
+
 //
 //// Просмотр пользователя
 //Route::get('admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');

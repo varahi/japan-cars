@@ -350,6 +350,11 @@ return [
             'url' => 'admin/users',
             'icon' => 'far fa-fw fa-user-circle',
         ],
+        [
+            'text' => 'admins',
+            'url' => 'admin/admins',
+            'icon' => 'far fa-fw fa-user',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',

@@ -23,6 +23,18 @@
         </div>
 
         <div class="form-group">
+            <label for="roles">{{ __('locallang.roles') }}</label>
+            <select name="roles[]" id="roles" class="form-control" multiple>
+                @foreach($roles as $role)
+                    <option value="{{ $role->name }}" {{ $user->hasRole($role->name) ? 'selected' : '' }}>
+                        {{ $role->name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('roles') <div class="text-danger">{{ $message }}</div> @enderror
+        </div>
+
+        <div class="form-group">
             <label for="avatar">{{ __('locallang.avatar') }}</label>
             <input type="file" name="avatar" class="form-control">
         </div>
