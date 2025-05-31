@@ -37,8 +37,7 @@
 
 <div class="form-group">
     <label for="bodytext">Основной текст</label>
-{{--    <textarea name="bodytext" id="bodytext" class="form-control" rows="5">{{ old('bodytext', $news->bodytext ?? '') }}</textarea>--}}
-    <textarea id="bodytext" name="bodytext" class="form-control" rows="10">{{ old('bodytext', $model->bodytext ?? '') }}</textarea>
+    <textarea id="bodytext" name="bodytext" class="form-control" rows="10">{{ old('bodytext', $news->bodytext ?? '') }}</textarea>
     @error('bodytext') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
@@ -55,7 +54,7 @@
 
 @if(isset($news->image))
 @if ($news->image)
-    <img src="{{ $news->image_url }}" alt="{{ $news->name }}" class="img-thumbnail" style="width: 100px; height: 100px;">
+    <img src="{{ $news->image_url }}" alt="{{ $news->name }}" class="img-thumbnail" style="max-width: 640px;">
 @endif
 @endif
 

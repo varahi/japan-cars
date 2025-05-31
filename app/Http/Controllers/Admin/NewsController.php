@@ -86,6 +86,7 @@ class NewsController extends Controller
      */
     public function update(Request $request, News $news)
     {
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|unique:news,slug,' . $news->id,
@@ -100,10 +101,10 @@ class NewsController extends Controller
             'og_url' => 'nullable|url',
             'og_image' => 'nullable|string',
             'bodytext' => 'nullable|string',
-            //'image' => 'nullable|string',
             'categories' => 'nullable|array',
             'categories.*' => 'exists:categories,id',
-            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'image' => 'nullable|string',
+            //'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ]);
 
 

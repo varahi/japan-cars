@@ -40,7 +40,7 @@
         </div>
 
         @if ($user->avatar)
-            <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="width: 100px; height: 100px;">
+            <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="max-width: 260px;"><br /><br />
         @endif
 
         <button type="submit" class="btn btn-success">{{ __('locallang.save') }}</button>
