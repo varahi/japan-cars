@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Car extends Model
+{
+    use HasFactory;
+
+    protected $casts = [
+        'datetime' => 'datetime',
+    ];
+
+    protected $fillable = [
+        'brand', 'model', 'vin_number', 'slug', 'purchase_date', 'auction', 'lot_number', 'price', 'loading_date',
+        'unloading_date', 'broker', 'transport_type', 'category_id'
+    ];
+
+    public function bookings()
+    {
+        return $this->belongsToMany(Booking::class);
+    }
+
+    //    public function category()
+    //    {
+    //        return $this->belongsTo(Category::class);
+    //    }
+}

@@ -34,6 +34,8 @@ storage/
 !php-cs-fixer-config.php
 !php-cs-fixer.phar
 
+!public/admin/css
+!public/admin/js
 
 !.ddev/config.yaml
 !.gitignore

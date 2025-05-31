@@ -16,4 +16,10 @@ return [
     'important' => 'Важно',
     'warning' => 'Внимание',
     'information' => 'Информация',
+    'users_settings' => 'ВСЕ ПОЛЬЗОВАТЕЛИ',
+    'users' => 'Пользователи',
+    'news_settings' => 'НОВОСТИ',
+    'news' => 'Новости',
+    'news_categories' => 'Категории новостей',
+    'admins' => 'Админы',
 ];

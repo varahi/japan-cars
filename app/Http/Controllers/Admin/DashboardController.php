@@ -21,7 +21,7 @@ class DashboardController extends Controller
         //            return redirect()->route('profile.edit');
         //        }
 
-        return view('admin.home');
+        return view('admin.index');
     }
 
     public function getUserId(Request $request)

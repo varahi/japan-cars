@@ -3,19 +3,36 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\UserCreated;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
+    public const PUBLIC_IMAGE_FOLDER = 'public';
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $users = User::paginate(15); // получаем пользователей с пагинацией
-
+        //$users = User::paginate(15); // get users with pagination
+        $users = User::role('user')->paginate(15);
         return view('admin.users.index', compact('users'));
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function admins()
+    {
+        //$users = User::paginate(15); // get users with pagination
+        $users = User::role('admin')->paginate(15);
+        return view('admin.users.admins', compact('users'));
     }
 
     /**
@@ -23,7 +40,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.users.create');
     }
 
     /**
@@ -31,7 +48,34 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Validation
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|confirmed|min:8',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+        ]);
+
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
+            $validated['avatar'] = $path;
+        }
+
+        // Create user
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'avatar' => $validated['avatar'] ?? null,
+        ]);
+
+        // Set default role for user
+        $user->assignRole('user');
+
+        // Send email
+        Mail::to($user->email)->send(new UserCreated($user, $validated['password']));
+
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_created'));
     }
 
     /**
@@ -47,7 +91,8 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('admin.users.edit', compact('user'));
+        $roles = Role::all();
+        return view('admin.users.edit', compact('user', 'roles'));
     }
 
     /**
@@ -55,21 +100,41 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Здесь валидация и обновление
+        // Validation and update
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            // другие поля по необходимости
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'roles' => 'required|array', // Make sure the roles come as an array
+            'roles.*' => 'exists:roles,name', // Checking for the existence of a role
         ]);
-        $user->update($validated);
 
-        return redirect()->route('admin.users.index')->with('success', 'Пользователь обновлён');
+        if ($request->hasFile('avatar')) {
+            // Remove old avatar
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+
+            // Upload new avatar
+            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
+            $validated['avatar'] = $path;
+        }
+
+        $user->syncRoles($request->roles); // update user roles
+        $user->update([
+            'name' => $validated['name'],
+            'avatar' => $validated['avatar'] ?? $user->avatar, // if there is no avatar, leave the old one
+        ]);
+
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_updated'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
-        //
+        $user->delete();
+
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_deleted'));
     }
 }
