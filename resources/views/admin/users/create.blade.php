@@ -30,6 +30,11 @@
             <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" required>
         </div>
 
+        <div class="form-group">
+            <label for="avatar">Аватар</label>
+            <input type="file" name="avatar" class="form-control">
+        </div>
+
         <button type="submit" class="btn btn-primary">Создать пользователя</button>
     </form>
 @stop

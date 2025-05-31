@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => '<b>Admin</b>LTE',
+    'logo' => '<b>JC</b> JapanCars',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -333,22 +333,22 @@ return [
             'label' => 4,
             'label_color' => 'success',
         ],
-        ['header' => 'News'],
+        ['header' => 'news_settings'],
         [
             'text' => 'news',
             'url' => 'admin/news',
             'icon' => 'far fa-fw fa-newspaper',
         ],
         [
-            'text' => 'categories',
+            'text' => 'news_categories',
             'url' => 'admin/categories',
             'icon' => 'far fa-fw fa-newspaper',
         ],
-        ['header' => 'Users'],
+        ['header' => 'users_settings'],
         [
             'text' => 'users',
             'url' => 'admin/users',
-            'icon' => 'far fa-fw fa-users',
+            'icon' => 'far fa-fw fa-user-circle',
         ],
         ['header' => 'account_settings'],
         [

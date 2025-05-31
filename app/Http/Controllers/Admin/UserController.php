@@ -8,15 +8,18 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
+    public const PUBLIC_IMAGE_FOLDER = 'public';
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $users = User::paginate(15); // получаем пользователей с пагинацией
+        $users = User::paginate(15); // get users with pagination
 
         return view('admin.users.index', compact('users'));
     }
@@ -34,24 +37,31 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        // Валидация
+        // Validation
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|confirmed|min:8',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ]);
 
-        // Создание пользователя
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
+            $validated['avatar'] = $path;
+        }
+
+        // Create user
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'avatar' => $validated['avatar'] ?? null,
         ]);
 
-        // Отправка письма
+        // Send email
         Mail::to($user->email)->send(new UserCreated($user, $validated['password']));
 
-        return redirect()->route('admin.users.index')->with('success', 'Пользователь успешно создан и email отправлен.');
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_created'));
     }
 
     /**
@@ -75,14 +85,29 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Здесь валидация и обновление
+        // Validation and update
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            // другие поля по необходимости
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ]);
-        $user->update($validated);
 
-        return redirect()->route('admin.users.index')->with('success', 'Пользователь обновлён');
+        if ($request->hasFile('avatar')) {
+            // Remove old avatar
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+
+            // Upload new avatar
+            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
+            $validated['avatar'] = $path;
+        }
+
+        $user->update([
+            'name' => $validated['name'],
+            'avatar' => $validated['avatar'] ?? $user->avatar, // if there is no avatar, leave the old one
+        ]);
+
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_updated'));
     }
 
     /**
@@ -92,6 +117,6 @@ class UserController extends Controller
     {
         $user->delete();
 
-        return redirect()->route('admin.users.index')->with('success', 'Пользователь удалён');
+        return redirect()->route('admin.users.index')->with('success', __('messages.user_deleted'));
     }
 }
