@@ -1,15 +1,3 @@
-{{--<div class="form-group">--}}
-{{--    <label for="title">Заголовок</label>--}}
-{{--    <input type="text" name="title" id="title" value="{{ old('title', $news->title) }}" class="form-control">--}}
-{{--    @error('title') <div class="text-danger">{{ $message }}</div> @enderror--}}
-{{--</div>--}}
-
-{{--<div class="form-group">--}}
-{{--    <label for="slug">Слаг</label>--}}
-{{--    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug) }}" class="form-control">--}}
-{{--    @error('slug') <div class="text-danger">{{ $message }}</div> @enderror--}}
-{{--</div>--}}
-
 <div class="form-group">
     <label for="title">Заголовок</label>
     <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control">
@@ -59,6 +47,17 @@
         CKEDITOR.replace('bodytext'); // 'bodytext' — id textarea
     });
 </script>
+
+<div class="form-group">
+    <label for="image">{{ __('locallang.image') }}</label>
+    <input type="file" name="image" class="form-control">
+</div>
+
+@if(isset($news->image))
+@if ($news->image)
+    <img src="{{ $news->image_url }}" alt="{{ $news->name }}" class="img-thumbnail" style="width: 100px; height: 100px;">
+@endif
+@endif
 
 {{-- SEO и OpenGraph --}}
 <h5>SEO и OpenGraph</h5>

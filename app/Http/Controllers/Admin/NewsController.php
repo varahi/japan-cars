@@ -6,9 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
 
 class NewsController extends Controller
 {
+    public const PUBLIC_IMAGE_FOLDER = 'public';
+
     /**
      * Display a listing of the resource.
      */
@@ -57,7 +60,7 @@ class NewsController extends Controller
             $news->categories()->sync($validated['categories']);
         }
 
-        return redirect()->route('admin.news.index')->with('success', 'Новость создана');
+        return redirect()->route('admin.news.index')->with('success', __('messages.news_created'));
     }
 
     /**
@@ -97,10 +100,23 @@ class NewsController extends Controller
             'og_url' => 'nullable|url',
             'og_image' => 'nullable|string',
             'bodytext' => 'nullable|string',
-            'image' => 'nullable|string',
+            //'image' => 'nullable|string',
             'categories' => 'nullable|array',
-            'categories.*' => 'exists:categories,id'
+            'categories.*' => 'exists:categories,id',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ]);
+
+
+        if ($request->hasFile('image')) {
+            // Remove old avatar
+            if ($news->image) {
+                Storage::disk('public')->delete($news->image);
+            }
+
+            // Upload new avatar
+            $path = $request->file('image')->store('images', self::PUBLIC_IMAGE_FOLDER);
+            $validated['image'] = $path;
+        }
 
         $news->update($validated);
         if (!empty($validated['categories'])) {
@@ -109,7 +125,7 @@ class NewsController extends Controller
             $news->categories()->detach();
         }
 
-        return redirect()->route('admin.news.index')->with('success', 'Новость обновлена');
+        return redirect()->route('admin.news.index')->with('success', __('messages.news_updated'));
     }
 
     /**
@@ -120,6 +136,6 @@ class NewsController extends Controller
         $news->categories()->detach();
         $news->delete();
 
-        return redirect()->route('admin.news.index')->with('success', 'Новость удалена');
+        return redirect()->route('admin.news.index')->with('success', __('messages.news_deleted'));
     }
 }

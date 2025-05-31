@@ -12,7 +12,7 @@
 
         @include('admin.news.partials.fields', ['news' => null])
 
-        <button type="submit" class="btn btn-primary">Создать</button>
-        <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">Отмена</a>
+        <button type="submit" class="btn btn-primary">{{ __('locallang.create') }}</button>
+        <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
     </form>
 @stop
