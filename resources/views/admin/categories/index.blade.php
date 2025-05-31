@@ -1,7 +1,7 @@
 @extends('adminlte::page')
 
 @section('content')
-    <h1>Категории</h1>
+    <h1>Категории</h1><br />
     <a href="{{ route('admin.categories.create') }}" class="btn btn-primary mb-3">Создать категорию</a>
 
     <table class="table table-bordered">

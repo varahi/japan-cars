@@ -4,6 +4,7 @@
 
 @section('content_header')
     <h1>Список пользователей</h1>
+    <br />
     <a href="{{ route('admin.users.create') }}" class="btn btn-success mb-3">Создать пользователя</a>
 @stop
 
@@ -17,9 +18,9 @@
         <thead>
         <tr>
             <th>ID</th>
-            <th>Имя</th>
-            <th>Email</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.name') }}</th>
+            <th>{{ __('locallang.email') }}</th>
+            <th>{{ __('locallang.actions') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -29,13 +30,13 @@
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
                 <td>
-                    <a href="{{ route('admin.users.show', $user) }}" class="btn btn-info btn-sm">Просмотр</a>
-                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary btn-sm">Редактировать</a>
+                    <a href="{{ route('admin.users.show', $user) }}" class="btn btn-info btn-sm">{{ __('locallang.show') }}</a>
+                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit') }}</a>
                     <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" style="display:inline-block"
                           onsubmit="confirmDelete(this);">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                        <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>
                     </form>
                 </td>
             </tr>

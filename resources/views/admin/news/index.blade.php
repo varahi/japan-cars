@@ -3,7 +3,7 @@
 @section('title', 'Новости')
 
 @section('content_header')
-    <h1>Новости</h1>
+    <h1>Новости</h1><br />
     <a href="{{ route('admin.news.create') }}" class="btn btn-success mb-3">Добавить новость</a>
 @stop
 
