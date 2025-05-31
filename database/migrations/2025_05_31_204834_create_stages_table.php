@@ -12,8 +12,8 @@ return new class () extends Migration {
     {
         Schema::create('stages', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->unsignedBigInteger('booking_id'); // Внешний ключ для связи с Booking
+            $table->string('title')->nullable();
+            $table->unsignedBigInteger('booking_id')->nullable(); // Внешний ключ для связи с Booking
             $table->timestamps();
 
             $table->foreign('booking_id')->references('id')->on('bookings')->onDelete('cascade');

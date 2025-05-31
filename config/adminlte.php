@@ -344,6 +344,12 @@ return [
             'url' => 'admin/categories',
             'icon' => 'far fa-fw fa-newspaper',
         ],
+        ['header' => 'booking_section'],
+        [
+            'text' => 'cars',
+            'url' => 'admin/cars',
+            'icon' => 'far fa-fw fa-newspaper',
+        ],
         ['header' => 'users_settings'],
         [
             'text' => 'users',

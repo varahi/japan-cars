@@ -13,17 +13,17 @@ return new class () extends Migration {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            $table->string('documents_scans'); // Скан документов для таможенного оформления
-            $table->string('broker_agreement'); // Договор с брокером
-            $table->string('passport');
-            $table->string('inn');
-            $table->boolean('agreement');
-            $table->string('invoice_payment');
-            $table->string('payment_receipt');
-            $table->string('signed_agreement');
-            $table->string('registration_type'); // Физик или юрик
+            $table->string('documents_scans')->nullable(); // Скан документов для таможенного оформления
+            $table->string('broker_agreement')->nullable(); // Договор с брокером
+            $table->string('passport')->nullable();
+            $table->string('inn')->nullable();
+            $table->boolean('agreement')->nullable();
+            $table->string('invoice_payment')->nullable();
+            $table->string('payment_receipt')->nullable();
+            $table->string('signed_agreement')->nullable();
+            $table->string('registration_type')->nullable(); // Физик или юрик
             $table->boolean('glonass_button')->default(false); // Кнопка ГЛОНАСС
-            $table->text('logistics_information');
+            $table->text('logistics_information')->nullable();
             $table->timestamps();
         });
     }
