@@ -4,10 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Car;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
+    public const PUBLIC_IMAGE_FOLDER = 'public';
+
+    public function __construct(
+        private SeoService $seoService,
+    ) {
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -22,7 +30,8 @@ class CarController extends Controller
      */
     public function create()
     {
-        return view('admin.cars.create');
+        $car = new Car();
+        return view('admin.cars.create', compact('car'));
     }
 
     /**
@@ -36,7 +45,10 @@ class CarController extends Controller
             'slug' => 'required|string|unique:news,slug',
         ]);
 
-        Car::create($request->all());
+        $car = Car::create($request->all());
+
+        // Seo update
+        $this->seoService->updateSeo($request, $car);
 
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_created'));
     }

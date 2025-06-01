@@ -1,11 +1,11 @@
 <div class="form-group">
-    <label for="title">Заголовок</label>
-    <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control">
+    <label for="title">Заголовок</label> *
+    <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control" required>
 </div>
 
 <div class="form-group">
-    <label for="slug">Slug</label>
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control">
+    <label for="slug">Slug</label> *
+    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control" required>
 </div>
 
 <div class="form-group">

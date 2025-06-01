@@ -14,8 +14,8 @@ class Car extends Model
     ];
 
     protected $fillable = [
-        'brand', 'model', 'vin_number', 'slug', 'purchase_date', 'auction', 'lot_number', 'price', 'loading_date',
-        'unloading_date', 'broker', 'transport_type', 'category_id'
+        'brand', 'model', 'vin_number', 'slug', 'description', 'image', 'purchase_date', 'auction', 'lot_number',
+        'price', 'loading_date', 'unloading_date', 'broker', 'transport_type', 'category_id'
     ];
 
     public function bookings()

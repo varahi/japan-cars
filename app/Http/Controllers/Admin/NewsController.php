@@ -3,18 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Category;
-use Illuminate\Support\Facades\Storage;
 
 class NewsController extends Controller
 {
-    public const PUBLIC_IMAGE_FOLDER = 'public';
 
     public function __construct(
         private SeoService $seoService,
+        private ImageUploadService $imageUploadService,
     ) {
     }
 
@@ -33,7 +33,8 @@ class NewsController extends Controller
     public function create()
     {
         $categories = Category::all();
-        return view('admin.news.create', compact('categories'));
+        $news = new News();
+        return view('admin.news.create', compact('categories', 'news'));
     }
 
     /**
@@ -41,20 +42,14 @@ class NewsController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug',
-            'teaser' => 'nullable|string',
-            'datetime' => 'required|date',
-            'author' => 'nullable|string|max:255',
-            'author_email' => 'nullable|email|max:255',
-            'bodytext' => 'nullable|string',
-            'image' => 'nullable|string',
-            'categories' => 'nullable|array',
-            'categories.*' => 'exists:categories,id'
-        ]);
 
+        $validated = $this->getValidatedForStore($request);
         $news = News::create($validated);
+
+        // Upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news);
+        }
 
         // Categories update
         $this->categoriesUpdate($news, $validated);
@@ -93,30 +88,10 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug,' . $news->id,
-            'teaser' => 'nullable|string',
-            'datetime' => 'required|date',
-            'author' => 'nullable|string|max:255',
-            'author_email' => 'nullable|email|max:255',
-            'bodytext' => 'nullable|string',
-            'categories' => 'nullable|array',
-            'categories.*' => 'exists:categories,id',
-            'image' => 'nullable|string',
-            //'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-        ]);
-
+        $validated = $this->getValidatedForUpdate($request, $news);
 
         if ($request->hasFile('image')) {
-            // Remove old avatar
-            if ($news->image) {
-                Storage::disk('public')->delete($news->image);
-            }
-
-            // Upload new avatar
-            $path = $request->file('image')->store('images', self::PUBLIC_IMAGE_FOLDER);
-            $validated['image'] = $path;
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news);
         }
 
         $news->update($validated);
@@ -130,15 +105,6 @@ class NewsController extends Controller
         return redirect()->route('admin.news.index')->with('success', __('messages.news_updated'));
     }
 
-    private function categoriesUpdate(News $news, array $validated)
-    {
-        if (!empty($validated['categories'])) {
-            $news->categories()->sync($validated['categories']);
-        } else {
-            $news->categories()->detach();
-        }
-    }
-
     /**
      * Remove the specified resource from storage.
      */
@@ -149,4 +115,49 @@ class NewsController extends Controller
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_deleted'));
     }
+
+    private function categoriesUpdate(News $news, array $validated)
+    {
+        if (!empty($validated['categories'])) {
+            $news->categories()->sync($validated['categories']);
+        } else {
+            $news->categories()->detach();
+        }
+    }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'title' => 'required|string|max:255',
+            'teaser' => 'nullable|string',
+            'datetime' => 'required|date',
+            'author' => 'nullable|string|max:255',
+            'author_email' => 'nullable|email|max:255',
+            'bodytext' => 'nullable|string',
+            'categories' => 'nullable|array',
+            'categories.*' => 'exists:categories,id',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request, News $news): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:news,slug,' . $news->id,
+            ]
+        ));
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:news,slug',
+            ]
+        ));
+    }
+
 }

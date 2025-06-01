@@ -14,38 +14,10 @@
         <div class="content">
             <div class="container-fluid">
                 <!-- Tabs navigation -->
-                <ul class="nav nav-tabs" id="myTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="main-data-tab" data-bs-toggle="tab" href="#main-data"
-                           role="tab" aria-controls="main-data" aria-selected="true">{{ __('locallang.main_data') }}
-                        </a>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link" id="seo-tab" data-bs-toggle="tab" href="#seo"
-                           role="tab" aria-controls="seo" aria-selected="false">{{ __('locallang.seo') }}
-                        </a>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link" id="categories-tab" data-bs-toggle="tab" href="#categories"
-                           role="tab" aria-controls="categories" aria-selected="false">{{ __('locallang.categories') }}</a>
-                    </li>
-                </ul>
+                @include('admin.news.partials.tabs')
 
                 <!-- Tab Contents -->
-                <div class="tab-content" id="myTabContent">
-                    <div class="tab-pane fade show active" id="main-data" role="tabpanel" aria-labelledby="main-data-tab">
-                        @include('admin.news.partials.fields')
-                    </div>
-
-                    <div class="tab-pane fade" id="seo" role="tabpanel" aria-labelledby="seo-tab">
-                        @include('admin.news.partials.seo')
-                        <button type="button" class="btn btn-secondary" id="add-seo">Добавить SEO</button>
-                    </div>
-
-                    <div class="tab-pane fade" id="categories" role="tabpanel" aria-labelledby="categories-tab">
-                        @include('admin.news.partials.categories')
-                    </div>
-                </div>
+                @include('admin.news.partials.tabs_content', ['model' => $news])
             </div>
         </div>
 
