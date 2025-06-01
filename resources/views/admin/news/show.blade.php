@@ -24,8 +24,11 @@
             <img src="{{ $news->image_url }}" alt="{{ $news->name }}" class="img-thumbnail" style="max-width: 640px;">
         @endif
     @endif
-    <p>
-        <a href="{{ route('admin.news.edit', $news) }}" class="btn btn-primary">{{ __('locallang.edit') }}</a>
-        <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.back_to_list') }}</a>
-    </p>
+
+    <div class="button-block">
+        <p>
+            <a href="{{ route('admin.news.edit', $news) }}" class="btn btn-primary">{{ __('locallang.edit') }}</a>
+            <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.back_to_list') }}</a>
+        </p>
+    </div>
 @stop

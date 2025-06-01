@@ -79,6 +79,9 @@ class CarController extends Controller
     {
 
         $validated = $this->getValidatedForUpdate($request, $car);
+
+        //dd($validated);
+
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
         }
@@ -107,6 +110,7 @@ class CarController extends Controller
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
             'vin_number' => 'nullable|string|max:255',
+            'lot_number' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'purchase_date' => 'nullable|date',
             'loading_date' => 'nullable|date',
