@@ -1,11 +1,11 @@
 <div class="form-group">
-    <label for="title">Заголовок</label>
-    <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control">
+    <label for="title">Заголовок</label> *
+    <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control" required>
 </div>
 
 <div class="form-group">
-    <label for="slug">Slug</label>
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control">
+    <label for="slug">Slug</label> *
+    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control" required>
 </div>
 
 <div class="form-group">
@@ -58,52 +58,4 @@
 @endif
 @endif
 
-{{-- SEO и OpenGraph --}}
-<h5>SEO и OpenGraph</h5>
 
-<div class="form-group">
-    <label for="seo_title">SEO заголовок</label>
-    <input type="text" name="seo_title" id="seo_title" value="{{ old('seo_title', $news->seo_title ?? '') }}" class="form-control">
-</div>
-
-<div class="form-group">
-    <label for="og_title">OG заголовок</label>
-    <input type="text" name="og_title" id="og_title" value="{{ old('og_title', $news->og_title ?? '') }}" class="form-control">
-</div>
-
-<div class="form-group">
-    <label for="og_description">OG описание</label>
-    <textarea name="og_description" id="og_description" class="form-control">{{ old('og_description', $news->og_description ?? '') }}</textarea>
-</div>
-
-<div class="form-group">
-    <label for="og_type">OG тип</label>
-    <input type="text" name="og_type" id="og_type" value="{{ old('og_type', $news->og_type ?? '') }}" class="form-control">
-</div>
-
-<div class="form-group">
-    <label for="og_url">OG URL</label>
-    <input type="url" name="og_url" id="og_url" value="{{ old('og_url', $news->og_url ?? '') }}" class="form-control">
-</div>
-
-<div class="form-group">
-    <label for="og_image">OG изображение (URL)</label>
-    <input type="text" name="og_image" id="og_image" value="{{ old('og_image', $news->og_image ?? '') }}" class="form-control">
-</div>
-
-<div class="form-group">
-    <label for="image">Основное изображение (URL)</label>
-    <input type="text" name="image" id="image" value="{{ old('image', $news->image ?? '') }}" class="form-control">
-</div>
-
-{{-- Категории --}}
-<div class="form-group">
-    <label for="categories">Категории</label>
-    <select name="categories[]" id="categories" class="form-control" multiple>
-        @foreach($categories as $cat)
-            <option value="{{ $cat->id }}" @if(in_array($cat->id, old('categories', $selectedCategories ?? []))) selected @endif>
-                {{ $cat->title }}
-            </option>
-        @endforeach
-    </select>
-</div>

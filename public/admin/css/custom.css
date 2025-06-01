@@ -1,3 +1,15 @@
 .cke_notifications_area {
     display: none;
 }
+.tab-content .tab-pane {
+    padding-top: 20px;
+}
+.hidden {
+    display: none;
+}
+.content .container-fluid form {
+    padding-bottom: 50px;
+}
+.button-block {
+    padding-top: 30px;
+}

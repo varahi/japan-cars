@@ -16,6 +16,8 @@ return new class () extends Migration {
             $table->string('model');
             $table->string('vin_number')->nullable(); // Номер кузова
             $table->string('slug')->unique();
+            $table->text('description')->nullable();
+            $table->string('image')->nullable();
             $table->date('purchase_date')->nullable();
             $table->string('auction')->nullable();
             $table->string('lot_number')->nullable();

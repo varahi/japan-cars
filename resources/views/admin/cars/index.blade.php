@@ -1,28 +1,39 @@
 @extends('admin.index')
 
+@section('title', __('locallang.cars'))
+
+@section('content_header')
+    <h1>{{ __('locallang.cars')  }}</h1><br />
+    <a href="{{ route('admin.cars.create') }}" class="btn btn-success mb-3">{{ __('locallang.add_new_car')  }}</a>
+@stop
+
 @section('content')
-    <h1>Автомобили</h1>
-    <a href="{{ route('admin.cars.create') }}">Добавить новый автомобиль</a>
     @if(session('success'))
-        <div>{{ session('success') }}</div>
+        <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <table>
+    <table class="table table-bordered table-hover">
         <tr>
-            <th>Бренд</th>
-            <th>Модель</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.brand')  }}</th>
+            <th>{{ __('locallang.model')  }}</th>
+            <th>{{ __('locallang.vin_number')  }}</th>
+            <th>{{ __('locallang.price')  }}</th>
+            <th>{{ __('locallang.actions')  }}</th>
         </tr>
         @foreach($cars as $car)
             <tr>
                 <td>{{ $car->brand }}</td>
                 <td>{{ $car->model }}</td>
+                <td>{{ $car->vin_number }}</td>
+                <td>{{ $car->price }}</td>
                 <td>
-                    <a href="{{ route('admin.cars.edit', $car) }}">Редактировать</a>
-                    <form action="{{ route('admin.cars.destroy', $car) }}" method="POST" style="display:inline;">
+                    <a href="{{ route('admin.cars.show', $car) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
+                    <a href="{{ route('admin.cars.edit', $car) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
+                    <form action="{{ route('admin.cars.destroy', $car) }}" method="POST" style="display:inline-block"
+                          onsubmit="confirmDelete(this);">
                         @csrf
                         @method('DELETE')
-                        <button type="submit">Удалить</button>
+                        <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>
                     </form>
                 </td>
             </tr>

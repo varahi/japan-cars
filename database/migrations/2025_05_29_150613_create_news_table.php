@@ -18,12 +18,6 @@ return new class () extends Migration {
             $table->dateTime('datetime')->nullable();
             $table->string('author')->nullable();
             $table->string('author_email')->nullable();
-            $table->string('seo_title')->nullable();
-            $table->string('og_title')->nullable();
-            $table->string('og_description')->nullable();
-            $table->string('og_type')->nullable();
-            $table->string('og_url')->nullable();
-            $table->string('og_image')->nullable();
             $table->text('bodytext')->nullable();
             $table->string('image')->nullable();
             $table->integer('position')->nullable();

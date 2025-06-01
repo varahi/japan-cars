@@ -33,10 +33,18 @@
             <td>
                 <a href="{{ route('admin.news.show', $item) }}" class="btn btn-info btn-sm">Просмотр</a>
                 <a href="{{ route('admin.news.edit', $item) }}" class="btn btn-primary btn-sm">Редактировать</a>
-                <form action="{{ route('admin.news.destroy', $item) }}" method="POST" style="display:inline-block" onsubmit="return confirm('Удалить новость?');">
+{{--                <form action="{{ route('admin.news.destroy', $item) }}" method="POST" style="display:inline-block"--}}
+{{--                      onsubmit="return confirm('Удалить новость?');">--}}
+{{--                    @csrf--}}
+{{--                    @method('DELETE')--}}
+{{--                    <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>--}}
+{{--                </form>--}}
+
+                <form action="{{ route('admin.news.destroy', $item) }}" method="POST" style="display:inline-block"
+                      onsubmit="confirmDelete(this);">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>
                 </form>
             </td>
         </tr>

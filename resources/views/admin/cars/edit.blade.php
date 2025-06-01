@@ -1,20 +1,28 @@
 @extends('admin.index')
 
-@section('content')
-    <h1>Редактировать автомобиль</h1>
+@section('title', __('locallang.edit') .' '. __('locallang.car'))
 
-    <form action="{{ route('admin.cars.update', $car) }}" method="POST">
+@section('content_header')
+    <h1>{{ __('locallang.edit') }} {{ __('locallang.car') }}</h1>
+@stop
+
+@section('content')
+    <form action="{{ route('admin.cars.update', $car) }}" method="POST" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
-        <div>
-            <label>Бренд</label>
-            <input type="text" name="brand" value="{{ $car->brand }}" required>
+
+        <div class="content">
+            <div class="container-fluid">
+                <!-- Tabs navigation -->
+                @include('admin.cars.partials.tabs')
+
+                <!-- Tab Contents -->
+                @include('admin.cars.partials.tabs_content', ['model' => $car])
+            </div>
         </div>
-        <div>
-            <label>Модель</label>
-            <input type="text" name="model" value="{{ $car->model }}" required>
+        <div class="button-block">
+            <button type="submit" class="btn btn-primary">{{ __('locallang.update') }}</button>
+            <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
         </div>
-        <!-- Добавьте другие поля -->
-        <button type="submit">Обновить</button>
     </form>
 @endsection

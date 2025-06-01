@@ -25,6 +25,11 @@ class News extends Model
         return $this->hasMany(Comment::class);
     }
 
+    public function seo()
+    {
+        return $this->hasOne(Seo::class);
+    }
+
     public function getImageUrlAttribute()
     {
         return $this->image ? Storage::url($this->image) : asset('default-image.png');

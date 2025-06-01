@@ -4,10 +4,20 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Car;
+use App\Services\ImageUploadService;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
+    private const PUBLIC_IMAGE_PATH = 'images';
+
+    public function __construct(
+        private SeoService $seoService,
+        private ImageUploadService $imageUploadService,
+    ) {
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -22,7 +32,8 @@ class CarController extends Controller
      */
     public function create()
     {
-        return view('admin.cars.create');
+        $car = new Car();
+        return view('admin.cars.create', compact('car'));
     }
 
     /**
@@ -30,12 +41,17 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-        ]);
 
-        Car::create($request->all());
+        $validated = $this->getValidatedForStore($request);
+        $car = Car::create($request->all());
+
+        // Upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+        }
+
+        // Seo update
+        $this->seoService->updateSeo($request, $car);
 
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_created'));
     }
@@ -61,14 +77,22 @@ class CarController extends Controller
      */
     public function update(Request $request, Car $car)
     {
-        $request->validate([
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-        ]);
 
-        $car->update($request->all());
+        $validated = $this->getValidatedForUpdate($request, $car);
 
-        return redirect()->route('cars.index')->with('success', __('messages.car_updated'));
+        //dd($validated);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+        }
+
+        //$car->update($request->all());
+        $car->update($validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $car);
+
+        return redirect()->route('admin.cars.index')->with('success', __('messages.car_updated'));
     }
 
     /**
@@ -77,6 +101,45 @@ class CarController extends Controller
     public function destroy(Car $car)
     {
         $car->delete();
-        return redirect()->route('cars.index')->with('success', __('messages.car_deleted'));
+        return redirect()->route('admin.cars.index')->with('success', __('messages.car_deleted'));
     }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'brand' => 'required|string|max:255',
+            'model' => 'required|string|max:255',
+            'vin_number' => 'nullable|string|max:255',
+            'lot_number' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'purchase_date' => 'nullable|date',
+            'loading_date' => 'nullable|date',
+            'uploading_date' => 'nullable|date',
+            'auction' => 'nullable|string|max:255',
+            'broker' => 'nullable|string|max:255',
+            'price' => 'nullable|string|max:255',
+            'transport_type' => 'nullable|string|max:255'
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request, Car $car): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:cars,slug,' . $car->id,
+            ]
+        ));
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:cars,slug',
+            ]
+        ));
+    }
+
 }

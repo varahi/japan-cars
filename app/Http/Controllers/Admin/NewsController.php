@@ -3,14 +3,21 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\ImageUploadService;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Category;
-use Illuminate\Support\Facades\Storage;
 
 class NewsController extends Controller
 {
-    public const PUBLIC_IMAGE_FOLDER = 'public';
+    private const PUBLIC_IMAGE_PATH = 'images';
+
+    public function __construct(
+        private SeoService $seoService,
+        private ImageUploadService $imageUploadService,
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -27,7 +34,8 @@ class NewsController extends Controller
     public function create()
     {
         $categories = Category::all();
-        return view('admin.news.create', compact('categories'));
+        $news = new News();
+        return view('admin.news.create', compact('categories', 'news'));
     }
 
     /**
@@ -35,30 +43,24 @@ class NewsController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug',
-            'teaser' => 'nullable|string',
-            'datetime' => 'required|date',
-            'author' => 'nullable|string|max:255',
-            'author_email' => 'nullable|email|max:255',
-            'seo_title' => 'nullable|string',
-            'og_title' => 'nullable|string',
-            'og_description' => 'nullable|string',
-            'og_type' => 'nullable|string',
-            'og_url' => 'nullable|url',
-            'og_image' => 'nullable|string',
-            'bodytext' => 'nullable|string',
-            'image' => 'nullable|string',
-            'categories' => 'nullable|array',
-            'categories.*' => 'exists:categories,id'
-        ]);
 
+        $validated = $this->getValidatedForStore($request);
         $news = News::create($validated);
 
-        if (!empty($validated['categories'])) {
-            $news->categories()->sync($validated['categories']);
+        // Upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
         }
+
+        // Categories update
+        $this->categoriesUpdate($news, $validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $news);
+
+        //        if (!empty($validated['categories'])) {
+        //            $news->categories()->sync($validated['categories']);
+        //        }
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_created'));
     }
@@ -87,44 +89,18 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug,' . $news->id,
-            'teaser' => 'nullable|string',
-            'datetime' => 'required|date',
-            'author' => 'nullable|string|max:255',
-            'author_email' => 'nullable|email|max:255',
-            'seo_title' => 'nullable|string',
-            'og_title' => 'nullable|string',
-            'og_description' => 'nullable|string',
-            'og_type' => 'nullable|string',
-            'og_url' => 'nullable|url',
-            'og_image' => 'nullable|string',
-            'bodytext' => 'nullable|string',
-            'categories' => 'nullable|array',
-            'categories.*' => 'exists:categories,id',
-            'image' => 'nullable|string',
-            //'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-        ]);
-
-
+        $validated = $this->getValidatedForUpdate($request, $news);
         if ($request->hasFile('image')) {
-            // Remove old avatar
-            if ($news->image) {
-                Storage::disk('public')->delete($news->image);
-            }
-
-            // Upload new avatar
-            $path = $request->file('image')->store('images', self::PUBLIC_IMAGE_FOLDER);
-            $validated['image'] = $path;
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
         }
 
         $news->update($validated);
-        if (!empty($validated['categories'])) {
-            $news->categories()->sync($validated['categories']);
-        } else {
-            $news->categories()->detach();
-        }
+
+        // Categories update
+        $this->categoriesUpdate($news, $validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $news);
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_updated'));
     }
@@ -139,4 +115,49 @@ class NewsController extends Controller
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_deleted'));
     }
+
+    private function categoriesUpdate(News $news, array $validated)
+    {
+        if (!empty($validated['categories'])) {
+            $news->categories()->sync($validated['categories']);
+        } else {
+            $news->categories()->detach();
+        }
+    }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'title' => 'required|string|max:255',
+            'teaser' => 'nullable|string',
+            'datetime' => 'required|date',
+            'author' => 'nullable|string|max:255',
+            'author_email' => 'nullable|email|max:255',
+            'bodytext' => 'nullable|string',
+            'categories' => 'nullable|array',
+            'categories.*' => 'exists:categories,id',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request, News $news): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:news,slug,' . $news->id,
+            ]
+        ));
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:news,slug',
+            ]
+        ));
+    }
+
 }
