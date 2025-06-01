@@ -22,4 +22,6 @@ return [
     'news' => 'Новости',
     'news_categories' => 'Категории новостей',
     'admins' => 'Админы',
+    'booking_section' => 'РАЗДЕЛ ЗАКАЗОВ',
+    'cars' => 'Автомобили',
 ];

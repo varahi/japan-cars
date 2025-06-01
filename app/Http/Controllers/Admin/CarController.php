@@ -33,6 +33,7 @@ class CarController extends Controller
         $request->validate([
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
+            'slug' => 'required|string|unique:news,slug',
         ]);
 
         Car::create($request->all());
@@ -64,11 +65,12 @@ class CarController extends Controller
         $request->validate([
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
+            'slug' => 'required|string|unique:news,slug',
         ]);
 
         $car->update($request->all());
 
-        return redirect()->route('cars.index')->with('success', __('messages.car_updated'));
+        return redirect()->route('admin.cars.index')->with('success', __('messages.car_updated'));
     }
 
     /**
@@ -77,6 +79,6 @@ class CarController extends Controller
     public function destroy(Car $car)
     {
         $car->delete();
-        return redirect()->route('cars.index')->with('success', __('messages.car_deleted'));
+        return redirect()->route('admin.cars.index')->with('success', __('messages.car_deleted'));
     }
 }

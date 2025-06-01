@@ -23,6 +23,11 @@ class Car extends Model
         return $this->belongsToMany(Booking::class);
     }
 
+    public function seo()
+    {
+        return $this->hasOne(Seo::class);
+    }
+
     //    public function category()
     //    {
     //        return $this->belongsTo(Category::class);
