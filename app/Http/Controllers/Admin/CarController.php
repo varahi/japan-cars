@@ -106,6 +106,15 @@ class CarController extends Controller
         return [
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
+            'vin_number' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'purchase_date' => 'nullable|date',
+            'loading_date' => 'nullable|date',
+            'uploading_date' => 'nullable|date',
+            'auction' => 'nullable|string|max:255',
+            'broker' => 'nullable|string|max:255',
+            'price' => 'nullable|string|max:255',
+            'transport_type' => 'nullable|string|max:255'
         ];
     }
 

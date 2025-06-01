@@ -3,6 +3,10 @@
         @include('admin.cars.partials.fields')
     </div>
 
+    <div class="tab-pane fade show" id="additional-data" role="tabpanel" aria-labelledby="additional-data-tab">
+        @include('admin.cars.partials.fields_additional')
+    </div>
+
     <div class="tab-pane fade" id="seo" role="tabpanel" aria-labelledby="seo-tab">
         @include('admin.misc.seo', ['model' => $car])
     </div>

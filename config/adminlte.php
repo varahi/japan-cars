@@ -337,18 +337,18 @@ return [
         [
             'text' => 'news',
             'url' => 'admin/news',
-            'icon' => 'far fa-fw fa-newspaper',
+            'icon' => 'fas fa-blog',
         ],
         [
             'text' => 'news_categories',
             'url' => 'admin/categories',
-            'icon' => 'far fa-fw fa-newspaper',
+            'icon' => 'fas fa-cog',
         ],
         ['header' => 'booking_section'],
         [
             'text' => 'cars',
             'url' => 'admin/cars',
-            'icon' => 'far fa-fw fa-newspaper',
+            'icon' => 'fas fa-truck',
         ],
         ['header' => 'users_settings'],
         [

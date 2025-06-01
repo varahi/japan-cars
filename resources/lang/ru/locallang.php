@@ -34,6 +34,7 @@ return [
     'price' => 'Стоимость',
     'enter_price' => 'Введите стоимость',
     'main_data' => 'Основная информация',
+    'additional_data' => 'Дополнительная информация',
     'seo' => 'SEO',
     'categories' => 'Категории',
     'seo_title' => 'SEO заголовок',
