@@ -61,7 +61,7 @@
     <label for="price">{{ __('locallang.price')  }}</label>
     <input type="text" id="price" name="price" class="form-control"
            value="{{ old('price', optional($model)->price) }}"
-           placeholder="{{ __('locallang.enter_price')  }}" step="0.01" required>
+           placeholder="{{ __('locallang.enter_price')  }}" step="0.01">
     @error('price')
     <span class="text-danger">{{ $message }}</span>
     @enderror

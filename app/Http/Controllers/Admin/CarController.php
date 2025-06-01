@@ -4,15 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Car;
+use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
-    public const PUBLIC_IMAGE_FOLDER = 'public';
+    private const PUBLIC_IMAGE_PATH = 'cars';
 
     public function __construct(
         private SeoService $seoService,
+        private ImageUploadService $imageUploadService,
     ) {
     }
 
@@ -39,13 +41,14 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug',
-        ]);
 
+        $validated = $this->getValidatedForStore($request);
         $car = Car::create($request->all());
+
+        // Upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+        }
 
         // Seo update
         $this->seoService->updateSeo($request, $car);
@@ -74,13 +77,17 @@ class CarController extends Controller
      */
     public function update(Request $request, Car $car)
     {
-        $request->validate([
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-            'slug' => 'required|string|unique:news,slug',
-        ]);
 
-        $car->update($request->all());
+        $validated = $this->getValidatedForUpdate($request, $car);
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+        }
+
+        //$car->update($request->all());
+        $car->update($validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $car);
 
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_updated'));
     }
@@ -93,4 +100,33 @@ class CarController extends Controller
         $car->delete();
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_deleted'));
     }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'brand' => 'required|string|max:255',
+            'model' => 'required|string|max:255',
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request, Car $car): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:car,slug,' . $car->id,
+            ]
+        ));
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'slug' => 'required|string|unique:car,slug',
+            ]
+        ));
+    }
+
 }

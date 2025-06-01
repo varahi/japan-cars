@@ -32,6 +32,7 @@ return [
     'model' => 'Модель',
     'vin_number' => 'Вин номер',
     'price' => 'Стоимость',
+    'enter_price' => 'Введите стоимость',
     'main_data' => 'Основная информация',
     'seo' => 'SEO',
     'categories' => 'Категории',

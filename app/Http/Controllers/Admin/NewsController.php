@@ -11,6 +11,7 @@ use App\Models\Category;
 
 class NewsController extends Controller
 {
+    private const PUBLIC_IMAGE_PATH = 'images';
 
     public function __construct(
         private SeoService $seoService,
@@ -48,7 +49,7 @@ class NewsController extends Controller
 
         // Upload image
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
         }
 
         // Categories update
@@ -89,9 +90,8 @@ class NewsController extends Controller
     {
 
         $validated = $this->getValidatedForUpdate($request, $news);
-
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
         }
 
         $news->update($validated);
