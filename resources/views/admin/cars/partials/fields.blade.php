@@ -32,7 +32,7 @@
 
 @if(isset($car->image))
     @if ($car->image)
-        <img src="{{ $car->image_url }}" alt="{{ $car->name }}" class="img-thumbnail" style="max-width: 640px;">
+        <img src="{{ asset('/storage/' . $car->image) }}" alt="{{ $car->brand }}" class="img-thumbnail" style="max-width: 640px;">
     @endif
 @endif
 

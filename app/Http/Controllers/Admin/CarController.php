@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
-    private const PUBLIC_IMAGE_PATH = 'cars';
+    private const PUBLIC_IMAGE_PATH = 'images';
 
     public function __construct(
         private SeoService $seoService,
@@ -114,7 +114,7 @@ class CarController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:car,slug,' . $car->id,
+                'slug' => 'required|string|unique:cars,slug,' . $car->id,
             ]
         ));
     }
@@ -124,7 +124,7 @@ class CarController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:car,slug',
+                'slug' => 'required|string|unique:cars,slug',
             ]
         ));
     }
