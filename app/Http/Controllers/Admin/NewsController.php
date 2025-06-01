@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Category;
@@ -11,6 +12,11 @@ use Illuminate\Support\Facades\Storage;
 class NewsController extends Controller
 {
     public const PUBLIC_IMAGE_FOLDER = 'public';
+
+    public function __construct(
+        private SeoService $seoService,
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -42,12 +48,6 @@ class NewsController extends Controller
             'datetime' => 'required|date',
             'author' => 'nullable|string|max:255',
             'author_email' => 'nullable|email|max:255',
-            'seo_title' => 'nullable|string',
-            'og_title' => 'nullable|string',
-            'og_description' => 'nullable|string',
-            'og_type' => 'nullable|string',
-            'og_url' => 'nullable|url',
-            'og_image' => 'nullable|string',
             'bodytext' => 'nullable|string',
             'image' => 'nullable|string',
             'categories' => 'nullable|array',
@@ -56,9 +56,15 @@ class NewsController extends Controller
 
         $news = News::create($validated);
 
-        if (!empty($validated['categories'])) {
-            $news->categories()->sync($validated['categories']);
-        }
+        // Categories update
+        $this->categoriesUpdate($news, $validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $news);
+
+        //        if (!empty($validated['categories'])) {
+        //            $news->categories()->sync($validated['categories']);
+        //        }
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_created'));
     }
@@ -94,12 +100,6 @@ class NewsController extends Controller
             'datetime' => 'required|date',
             'author' => 'nullable|string|max:255',
             'author_email' => 'nullable|email|max:255',
-            'seo_title' => 'nullable|string',
-            'og_title' => 'nullable|string',
-            'og_description' => 'nullable|string',
-            'og_type' => 'nullable|string',
-            'og_url' => 'nullable|url',
-            'og_image' => 'nullable|string',
             'bodytext' => 'nullable|string',
             'categories' => 'nullable|array',
             'categories.*' => 'exists:categories,id',
@@ -120,13 +120,23 @@ class NewsController extends Controller
         }
 
         $news->update($validated);
+
+        // Categories update
+        $this->categoriesUpdate($news, $validated);
+
+        // Seo update
+        $this->seoService->updateSeo($request, $news);
+
+        return redirect()->route('admin.news.index')->with('success', __('messages.news_updated'));
+    }
+
+    private function categoriesUpdate(News $news, array $validated)
+    {
         if (!empty($validated['categories'])) {
             $news->categories()->sync($validated['categories']);
         } else {
             $news->categories()->detach();
         }
-
-        return redirect()->route('admin.news.index')->with('success', __('messages.news_updated'));
     }
 
     /**

@@ -32,8 +32,8 @@ return new class () extends Migration {
             $table->string('twitter_url')->nullable();
 
             // Adding a field to relate to the News and Car model
-            $table->foreignId('news_id')->constrained()->onDelete('cascade');
-            $table->foreignId('car_id')->constrained()->onDelete('cascade');
+            $table->foreignId('news_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('car_id')->nullable()->constrained()->onDelete('cascade');
 
             $table->timestamps();
         });
