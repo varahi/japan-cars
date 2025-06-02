@@ -350,6 +350,11 @@ return [
             'url' => 'admin/cars',
             'icon' => 'fas fa-truck',
         ],
+        [
+            'text' => 'bookings',
+            'url' => 'admin/bookings',
+            'icon' => 'fas fa-wallet',
+        ],
 //        ['header' => 'users_settings'],
 //        [
 //            'text' => 'users',

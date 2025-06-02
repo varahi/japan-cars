@@ -24,4 +24,5 @@ return [
     'admins' => 'Админы',
     'booking_section' => 'РАЗДЕЛ ЗАКАЗОВ',
     'cars' => 'Автомобили',
+    'bookings' => 'Заказы',
 ];

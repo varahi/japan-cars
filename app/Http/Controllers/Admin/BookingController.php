@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -12,7 +13,8 @@ class BookingController extends Controller
      */
     public function index()
     {
-        //
+        $bookings = Booking::orderBy('id', 'desc')->paginate(20);
+        return view('admin.bookings.index', compact('bookings'));
     }
 
     /**
@@ -20,7 +22,8 @@ class BookingController extends Controller
      */
     public function create()
     {
-        //
+        $booking = new Booking();
+        return view('admin.bookings.create', compact('booking'));
     }
 
     /**
@@ -28,38 +31,71 @@ class BookingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'date' => 'required|date',
+            'documents_scans' => 'nullable|file',
+            'broker_agreement' => 'nullable|file',
+            'passport' => 'nullable|file',
+            'inn' => 'required|string|max:255',
+            'agreement' => 'nullable|file',
+            'invoice_payment' => 'nullable|file',
+            'payment_receipt' => 'nullable|file',
+            'signed_agreement' => 'nullable|file',
+            //'registration_type' => 'required|string|max:255',
+            'glonass_button' => 'nullable|string|max:255',
+            'logistics_information' => 'nullable|string',
+        ]);
+
+        Booking::create($validated);
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking created successfully.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Booking $booking)
     {
-        //
+        return view('admin.bookings.show', compact('booking'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Booking $booking)
     {
-        //
+        return view('admin.bookings.edit', compact('booking'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Booking $booking)
     {
-        //
+        $validated = $request->validate([
+            'date' => 'required|date',
+            'documents_scans' => 'nullable|file',
+            'broker_agreement' => 'nullable|file',
+            'passport' => 'nullable|file',
+            'inn' => 'required|string|max:255',
+            'agreement' => 'nullable|file',
+            'invoice_payment' => 'nullable|file',
+            'payment_receipt' => 'nullable|file',
+            'signed_agreement' => 'nullable|file',
+            'registration_type' => 'required|string|max:255',
+            'glonass_button' => 'nullable|string|max:255',
+            'logistics_information' => 'nullable|string',
+        ]);
+
+        $booking->update($validated);
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Booking $booking)
     {
-        //
+        $booking->delete();
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking deleted successfully.');
     }
 }

@@ -10,7 +10,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('cars', CarController::class);
 });
 
-Route::resource('admin/booking', BookingController::class);
+Route::resource('admin/bookings', BookingController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    Route::resource('booking', CarController::class);
+    Route::resource('bookings', BookingController::class);
 });
