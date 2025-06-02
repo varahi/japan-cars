@@ -10,7 +10,9 @@ class Car extends Model
     use HasFactory;
 
     protected $casts = [
-        'datetime' => 'datetime',
+        'purchase_date' => 'datetime',
+        'loading_date' => 'datetime',
+        'unloading_date' => 'datetime',
     ];
 
     protected $fillable = [

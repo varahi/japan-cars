@@ -350,17 +350,35 @@ return [
             'url' => 'admin/cars',
             'icon' => 'fas fa-truck',
         ],
+//        ['header' => 'users_settings'],
+//        [
+//            'text' => 'users',
+//            'url' => 'admin/users',
+//            'icon' => 'far fa-fw fa-user-circle',
+//        ],
+//        [
+//            'text' => 'admins',
+//            'url' => 'admin/admins',
+//            'icon' => 'far fa-fw fa-user',
+//        ],
         ['header' => 'users_settings'],
         [
             'text' => 'users',
-            'url' => 'admin/users',
-            'icon' => 'far fa-fw fa-user-circle',
+            'icon' => 'fas fa-fw fa-share',
+            'submenu' => [
+                [
+                    'text' => 'users',
+                    'url' => 'admin/users',
+                    'icon' => 'far fa-fw fa-user-circle',
+                ],
+                [
+                    'text' => 'admins',
+                    'url' => 'admin/admins',
+                    'icon' => 'far fa-fw fa-user',
+                ],
+             ],
         ],
-        [
-            'text' => 'admins',
-            'url' => 'admin/admins',
-            'icon' => 'far fa-fw fa-user',
-        ],
+
         ['header' => 'account_settings'],
         [
             'text' => 'profile',

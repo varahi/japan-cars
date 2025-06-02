@@ -16,7 +16,7 @@ return [
     'important' => 'Важно',
     'warning' => 'Внимание',
     'information' => 'Информация',
-    'users_settings' => 'ВСЕ ПОЛЬЗОВАТЕЛИ',
+    'users_settings' => 'ПОЛЬЗОВАТЕЛИ',
     'users' => 'Пользователи',
     'news_settings' => 'НОВОСТИ',
     'news' => 'Новости',

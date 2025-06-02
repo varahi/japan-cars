@@ -8,7 +8,43 @@
 
 @section('content')
     <p><strong>{{ __('locallang.brand') }}:</strong> {{ $car->brand }}</p>
-    <p><strong>{{ __('locallang.description') }}:</strong><br> {!! $car->description !!}</p>
+    <p><strong>{{ __('locallang.model') }}:</strong> {{ $car->model }}</p>
+
+    @if(isset($car->vin_number))
+        <p><strong>{{ __('locallang.vin_number') }}:</strong> {{ $car->vin_number }}</p>
+    @endif
+
+    @if(isset($car->description))
+        <p><strong>{{ __('locallang.description') }}:</strong><br> {!! $car->description !!}</p>
+    @endif
+
+    @if(isset($car->purchase_date))
+        <p><strong>{{ __('locallang.purchase_date') }}:</strong> {{ $car->purchase_date->format('d.m.Y H:i') }}</p>
+    @endif
+
+    @if(isset($car->loading_date))
+        <p><strong>{{ __('locallang.loading_date') }}:</strong> {{ $car->loading_date->format('d.m.Y H:i') }}</p>
+    @endif
+
+    @if(isset($car->unloading_date))
+        <p><strong>{{ __('locallang.unloading_date') }}:</strong> {{ $car->unloading_date->format('d.m.Y H:i') }}</p>
+    @endif
+
+    @if ($car->auction)
+        <p><strong>{{ __('locallang.auction') }}:</strong> {{ $car->auction }}</p>
+    @endif
+
+    @if ($car->broker)
+        <p><strong>{{ __('locallang.broker') }}:</strong> {{ $car->broker }}</p>
+    @endif
+
+    @if ($car->price)
+        <p><strong>{{ __('locallang.price') }}:</strong> {{ $car->price }}</p>
+    @endif
+
+    @if ($car->transport_type)
+        <p><strong>{{ __('locallang.transport_type') }}:</strong> {{ $car->transport_type }}</p>
+    @endif
 
     @if(isset($car->image))
         @if ($car->image)
