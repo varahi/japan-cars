@@ -24,7 +24,7 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = News::orderBy('datetime', 'desc')->paginate(10);
+        $news = News::orderBy('id', 'desc')->paginate(20);
         return view('admin.news.index', compact('news'));
     }
 
@@ -43,14 +43,13 @@ class NewsController extends Controller
      */
     public function store(Request $request)
     {
-
         $validated = $this->getValidatedForStore($request);
-        $news = News::create($validated);
 
         // Upload image
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, new News(), self::PUBLIC_IMAGE_PATH, 'image');
         }
+        $news = News::create($validated);
 
         // Categories update
         $this->categoriesUpdate($news, $validated);
@@ -88,10 +87,9 @@ class NewsController extends Controller
      */
     public function update(Request $request, News $news)
     {
-
         $validated = $this->getValidatedForUpdate($request, $news);
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH, 'image');
         }
 
         $news->update($validated);

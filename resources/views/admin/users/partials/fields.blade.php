@@ -9,11 +9,33 @@
     <input type="email" id="email" value="{{ $user->email }}" class="form-control" readonly>
 </div>
 
+{{--<div class="form-group">--}}
+{{--    <label for="password">{{ __('locallang.password') }}</label>--}}
+{{--    <input type="password" id="password" name="password" class="form-control" required>--}}
+{{--</div>--}}
+
+{{--<div class="form-group">--}}
+{{--    <label for="password_confirmation">{{ __('locallang.confirm_password') }}</label>--}}
+{{--    <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" required>--}}
+{{--</div>--}}
+
+<div class="form-group">
+    <label for="roles">{{ __('locallang.roles') }}</label>
+    <select name="roles[]" id="roles" class="form-control" multiple>
+        @foreach($roles as $role)
+            <option value="{{ $role->name }}" {{ $user->hasRole($role->name) ? 'selected' : '' }}>
+                {{ $role->name }}
+            </option>
+        @endforeach
+    </select>
+    @error('roles') <div class="text-danger">{{ $message }}</div> @enderror
+</div>
+
 <div class="form-group">
     <label for="avatar">{{ __('locallang.avatar') }}</label>
     <input type="file" name="avatar" class="form-control">
 </div>
 
 @if ($user->avatar)
-    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="width: 100px; height: 100px;">
+    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="max-width: 260px;"><br /><br />
 @endif

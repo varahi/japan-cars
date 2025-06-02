@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\UserCreated;
 use App\Models\User;
+use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -14,6 +15,11 @@ use Spatie\Permission\Models\Role;
 class UserController extends Controller
 {
     public const PUBLIC_IMAGE_FOLDER = 'public';
+
+    public function __construct(
+        private ImageUploadService $imageUploadService,
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -49,13 +55,9 @@ class UserController extends Controller
     public function store(Request $request)
     {
         // Validation
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|confirmed|min:8',
-            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-        ]);
+        $validated = $this->getValidatedForStore($request);
 
+        // @ToDo: use serive
         if ($request->hasFile('avatar')) {
             $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
             $validated['avatar'] = $path;
@@ -101,12 +103,7 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         // Validation and update
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-            'roles' => 'required|array', // Make sure the roles come as an array
-            'roles.*' => 'exists:roles,name', // Checking for the existence of a role
-        ]);
+        $validated = $this->getValidatedForUpdate($request);
 
         if ($request->hasFile('avatar')) {
             // Remove old avatar
@@ -136,5 +133,31 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', __('messages.user_deleted'));
+    }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            //'email' => 'required|email|unique:users,email',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'roles' => 'required|array', // Make sure the roles come as an array
+            'roles.*' => 'exists:roles,name', // Checking for the existence of a role
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request): array
+    {
+        return $request->validate($this->getBaseValidationRules());
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'password' => 'required|string|confirmed|min:8',
+            ]
+        ));
     }
 }

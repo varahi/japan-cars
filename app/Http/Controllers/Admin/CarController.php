@@ -41,14 +41,14 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-
         $validated = $this->getValidatedForStore($request);
-        $car = Car::create($request->all());
 
         // Upload image
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'image');
         }
+        //$car = Car::create($request->all());
+        $car = Car::create($validated);
 
         // Seo update
         $this->seoService->updateSeo($request, $car);
@@ -80,10 +80,8 @@ class CarController extends Controller
 
         $validated = $this->getValidatedForUpdate($request, $car);
 
-        //dd($validated);
-
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH, 'image');
         }
 
         //$car->update($request->all());
