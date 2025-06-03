@@ -15,6 +15,7 @@
     <table class="table table-bordered table-hover">
         <thead>
         <tr>
+            <th>User</th>
             <th>Date</th>
             <th>INN</th>
             <th>Action</th>
@@ -23,14 +24,17 @@
         <tbody>
         @foreach ($bookings as $booking)
             <tr>
+                <td>{{ $booking->user->name }}</td>
                 <td>{{ $booking->date }}</td>
                 <td>{{ $booking->inn }}</td>
                 <td>
-                    <a href="{{ route('admin.bookings.edit', $booking->id) }}" class="btn btn-warning">Edit</a>
-                    <form action="{{ route('admin.bookings.destroy', $booking->id) }}" method="POST" style="display: inline;">
+                    <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
+                    <a href="{{ route('admin.bookings.edit', $booking) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
+                    <form action="{{ route('admin.bookings.destroy', $booking) }}" method="POST" style="display:inline-block"
+                          onsubmit="confirmDelete(this);">
                         @csrf
                         @method('DELETE')
-                        <button class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>
                     </form>
                 </td>
             </tr>

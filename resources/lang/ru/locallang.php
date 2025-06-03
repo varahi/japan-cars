@@ -54,5 +54,7 @@ return [
     'unloading_date' => 'Дата выгрузки',
     'broker' => 'Брокер',
     'transport_type' => 'Тип транспорта',
+    'booking' => 'Заказ',
     'bookings' => 'Заказы',
+    'add_new_booking' => 'Добавить заказ',
 ];

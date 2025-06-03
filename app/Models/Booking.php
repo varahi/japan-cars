@@ -14,8 +14,23 @@ class Booking extends Model
     ];
 
     protected $fillable = [
-        'date', 'documents_scans', 'broker_agreement', 'passport', 'inn', 'agreement', 'invoice_payment', 'payment_receipt',
-        'signed_agreement', 'registration_type', 'glonass_button', 'logistics_information',
+        // Main info
+        'date',
+
+        // Attachments
+        'documents_scans',
+        'broker_agreement',
+        'passport',
+        'inn',
+        'agreement',
+        'invoice_payment',
+        'payment_receipt',
+        'signed_agreement',
+        'registration_type',
+        'glonass_button',
+        'logistics_information',
+        'user_id',
+        'car_id',
     ];
 
     public function cars()
@@ -28,8 +43,8 @@ class Booking extends Model
         return $this->hasMany(Stage::class);
     }
 
-    public function users()
+    public function user()
     {
-        return $this->belongsToMany(User::class);
+        return $this->belongsTo(User::class);
     }
 }

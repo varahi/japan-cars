@@ -3,7 +3,7 @@
 @section('title', __('locallang.create') .' '.__('locallang.booking'))
 
 @section('content_header')
-    <h1>{{ __('locallang.create') }} {{ __('locallang.car') }}</h1>
+    <h1>{{ __('locallang.create') }} {{ __('locallang.booking') }}</h1>
 @stop
 
 @section('content')
@@ -13,12 +13,10 @@
         <div class="content">
             <div class="container-fluid">
                 <!-- Tabs navigation -->
-{{--                @include('admin.news.partials.tabs')--}}
+                @include('admin.bookings.partials.tabs')
 
                 <!-- Tab Contents -->
-{{--                @include('admin.news.partials.tabs_content', ['model' => $news])--}}
-
-                @include('admin.bookings.partials.fields')--}}
+                @include('admin.bookings.partials.tabs_content', ['model' => $booking])
             </div>
         </div>
 

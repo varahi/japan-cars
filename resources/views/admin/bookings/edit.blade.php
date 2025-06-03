@@ -1,18 +1,19 @@
 @extends('admin.index')
 
-@section('title', __('locallang.edit') .' '. __('locallang.car'))
+@section('title', __('locallang.edit') .' '. __('locallang.booking'))
 
 @section('content_header')
-    <h1>{{ __('locallang.edit') }} {{ __('locallang.car') }}</h1>
+    <h1>{{ __('locallang.edit') }} {{ __('locallang.booking') }}</h1>
 @stop
 
 @section('content')
-    <form action="{{ route('admin.bookings.update', $bookings) }}" method="POST" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
         <div class="content">
             <div class="container-fluid">
+
                 <!-- Tabs navigation -->
                 @include('admin.bookings.partials.tabs')
 

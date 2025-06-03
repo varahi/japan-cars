@@ -24,6 +24,8 @@ return new class () extends Migration {
             $table->string('registration_type')->nullable(); // Физик или юрик
             $table->boolean('glonass_button')->default(false); // Кнопка ГЛОНАСС
             $table->text('logistics_information')->nullable();
+            $table->unsignedBigInteger('user_id'); // Добавляем поле для внешнего ключа на пользователя
+            $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });
     }

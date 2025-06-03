@@ -71,7 +71,9 @@ class CarController extends Controller
      */
     public function edit(Car $car)
     {
-        return view('admin.cars.edit', compact('car'));
+        $bookings = Booking::all();
+        $selectedCategories = $car->bookings->pluck('id')->toArray();
+        return view('admin.cars.edit', compact('car', 'bookings', 'selectedCategories'));
     }
 
     /**
@@ -107,6 +109,7 @@ class CarController extends Controller
     private function getBaseValidationRules(): array
     {
         return [
+            'title' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
             'vin_number' => 'nullable|string|max:255',

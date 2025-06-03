@@ -29,9 +29,4 @@ class Car extends Model
     {
         return $this->hasOne(Seo::class);
     }
-
-    //    public function category()
-    //    {
-    //        return $this->belongsTo(Category::class);
-    //    }
 }

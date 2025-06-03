@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -23,7 +24,8 @@ class BookingController extends Controller
     public function create()
     {
         $booking = new Booking();
-        return view('admin.bookings.create', compact('booking'));
+        $users = User::role('user')->paginate(9999);
+        return view('admin.bookings.create', compact('booking', 'users'));
     }
 
     /**
@@ -33,18 +35,23 @@ class BookingController extends Controller
     {
         $validated = $request->validate([
             'date' => 'required|date',
+            'inn' => 'required|string|max:255',
             'documents_scans' => 'nullable|file',
             'broker_agreement' => 'nullable|file',
             'passport' => 'nullable|file',
-            'inn' => 'required|string|max:255',
             'agreement' => 'nullable|file',
             'invoice_payment' => 'nullable|file',
             'payment_receipt' => 'nullable|file',
             'signed_agreement' => 'nullable|file',
-            //'registration_type' => 'required|string|max:255',
+            'registration_type' => 'string|max:255',
             'glonass_button' => 'nullable|string|max:255',
             'logistics_information' => 'nullable|string',
+            'user_id' => 'required|exists:users,id',
+            //'users' => 'required|array',
+            //'users.*' => 'exists:users,id'
         ]);
+
+        //dd($validated);
 
         Booking::create($validated);
         return redirect()->route('admin.bookings.index')->with('success', 'Booking created successfully.');
@@ -63,7 +70,10 @@ class BookingController extends Controller
      */
     public function edit(Booking $booking)
     {
-        return view('admin.bookings.edit', compact('booking'));
+        $users = User::role('user')->paginate(9999);
+        $selectedUser = $booking->user;
+
+        return view('admin.bookings.edit', compact('booking', 'users', 'selectedUser'));
     }
 
     /**
@@ -84,6 +94,7 @@ class BookingController extends Controller
             'registration_type' => 'required|string|max:255',
             'glonass_button' => 'nullable|string|max:255',
             'logistics_information' => 'nullable|string',
+            'user_id' => 'required|exists:users,id',
         ]);
 
         $booking->update($validated);
