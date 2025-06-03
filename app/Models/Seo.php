@@ -8,6 +8,7 @@ class Seo extends Model
 {
     protected $fillable = [
         'seo_title',
+        'canonical_link',
         'seo_description',
         'seo_keywords',
         'og_title',
@@ -32,5 +33,10 @@ class Seo extends Model
     public function car()
     {
         return $this->belongsTo(Car::class);
+    }
+
+    public function page()
+    {
+        return $this->belongsTo(Page::class);
     }
 }

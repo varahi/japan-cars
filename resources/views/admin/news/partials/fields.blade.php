@@ -1,5 +1,5 @@
 <div class="form-group">
-    <label for="title">Заголовок</label> *
+    <label for="title">{{ __('locallang.title')  }}</label> *
     <input type="text" name="title" id="title" value="{{ old('title', $news->title ?? '') }}" class="form-control" required>
 </div>
 

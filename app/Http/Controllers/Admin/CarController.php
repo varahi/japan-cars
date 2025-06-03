@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Car;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
@@ -33,7 +34,8 @@ class CarController extends Controller
     public function create()
     {
         $car = new Car();
-        return view('admin.cars.create', compact('car'));
+        $bookings = Booking::all();
+        return view('admin.cars.create', compact('car', 'bookings'));
     }
 
     /**

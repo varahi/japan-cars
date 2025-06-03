@@ -12,6 +12,7 @@ return new class () extends Migration {
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->string('brand');
             $table->string('model');
             $table->string('vin_number')->nullable(); // Номер кузова

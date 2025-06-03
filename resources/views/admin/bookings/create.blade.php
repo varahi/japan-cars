@@ -24,7 +24,7 @@
 
         <div class="button-block">
             <button type="submit" class="btn btn-primary">{{ __('locallang.create') }}</button>
-            <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
+            <a href="{{ route('admin.bookings.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
         </div>
     </form>
 @endsection

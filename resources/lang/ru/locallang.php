@@ -13,6 +13,7 @@ return [
     'update' => 'Обновить',
     'show' => 'Просмотр',
     'actions' => 'Действия',
+    'title' => 'Заголовок',
     'name' => 'Имя',
     'email' => 'Email',
     'avatar' => 'Аватар',
@@ -53,4 +54,5 @@ return [
     'unloading_date' => 'Дата выгрузки',
     'broker' => 'Брокер',
     'transport_type' => 'Тип транспорта',
+    'bookings' => 'Заказы',
 ];

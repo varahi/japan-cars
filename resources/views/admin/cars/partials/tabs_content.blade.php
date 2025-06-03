@@ -11,7 +11,7 @@
         @include('admin.misc.seo', ['model' => $car])
     </div>
 
-{{--    <div class="tab-pane fade" id="categories" role="tabpanel" aria-labelledby="categories-tab">--}}
-{{--        @include('admin.news.partials.categories')--}}
-{{--    </div>--}}
+    <div class="tab-pane fade show" id="bookings" role="tabpanel" aria-labelledby="bookings-tab">
+        @include('admin.cars.partials.fields_bookings')
+    </div>
 </div>

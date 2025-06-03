@@ -13,16 +13,20 @@ return new class () extends Migration {
         Schema::create('seos', function (Blueprint $table) {
             $table->id();
 
+            // Main SEO
             $table->string('seo_title')->nullable();
+            $table->string('canonical_link')->nullable();
             $table->text('seo_description')->nullable();
             $table->text('seo_keywords')->nullable();
 
+            // OpenGraph
             $table->string('og_title')->nullable();
             $table->text('og_description')->nullable();
             $table->string('og_type')->nullable();
             $table->string('og_url')->nullable();
             $table->string('og_image')->nullable();
 
+            // Twitter
             $table->string('twitter_title')->nullable();
             $table->string('twitter_card')->nullable();
             $table->string('twitter_site')->nullable();
@@ -31,9 +35,10 @@ return new class () extends Migration {
             $table->string('twitter_image')->nullable();
             $table->string('twitter_url')->nullable();
 
-            // Adding a field to relate to the News and Car model
+            // Adding a field to relate to the News, Car and Page model
             $table->foreignId('news_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('car_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('page_id')->nullable()->constrained()->onDelete('cascade');
 
             $table->timestamps();
         });

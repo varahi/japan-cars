@@ -1,4 +1,9 @@
 <div class="form-group">
+    <label for="brand">{{ __('locallang.title')  }}</label> *
+    <input type="text" name="title" id="title" value="{{ old('title', $car->title ?? '') }}" class="form-control" required>
+</div>
+
+<div class="form-group">
     <label for="brand">{{ __('locallang.brand')  }}</label> *
     <input type="text" name="brand" id="brand" value="{{ old('brand', $car->brand ?? '') }}" class="form-control" required>
 </div>

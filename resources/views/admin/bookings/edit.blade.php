@@ -7,22 +7,22 @@
 @stop
 
 @section('content')
-    <form action="{{ route('admin.cars.update', $car) }}" method="POST" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.bookings.update', $bookings) }}" method="POST" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
         <div class="content">
             <div class="container-fluid">
                 <!-- Tabs navigation -->
-                @include('admin.cars.partials.tabs')
+                @include('admin.bookings.partials.tabs')
 
                 <!-- Tab Contents -->
-                @include('admin.cars.partials.tabs_content', ['model' => $car])
+                @include('admin.bookings.partials.tabs_content', ['model' => $booking])
             </div>
         </div>
         <div class="button-block">
             <button type="submit" class="btn btn-primary">{{ __('locallang.update') }}</button>
-            <a href="{{ route('admin.news.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
+            <a href="{{ route('admin.bookings.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
         </div>
     </form>
 @endsection
