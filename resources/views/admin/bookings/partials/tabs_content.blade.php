@@ -4,7 +4,7 @@
     </div>
 
     <div class="tab-pane fade show" id="additional-data" role="tabpanel" aria-labelledby="additional-data-tab">
-        @include('admin.bookings.partials.fields_additional')
+        @include('admin.bookings.partials.fields_documents')
     </div>
 
 </div>

@@ -57,10 +57,6 @@ class NewsController extends Controller
         // Seo update
         $this->seoService->updateSeo($request, $news);
 
-        //        if (!empty($validated['categories'])) {
-        //            $news->categories()->sync($validated['categories']);
-        //        }
-
         return redirect()->route('admin.news.index')->with('success', __('messages.news_created'));
     }
 

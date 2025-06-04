@@ -17,7 +17,7 @@
         <tr>
             <th>User</th>
             <th>Date</th>
-            <th>INN</th>
+            <th>Car</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -26,7 +26,11 @@
             <tr>
                 <td>{{ $booking->user->name }}</td>
                 <td>{{ $booking->date }}</td>
-                <td>{{ $booking->inn }}</td>
+                <td>
+                    @foreach ($booking->cars as $car)
+                        <p>ID: {{ $car->id }}, Название: {{ $car->brand }} {{ $car->model }}</p>
+                    @endforeach
+                </td>
                 <td>
                     <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
                     <a href="{{ route('admin.bookings.edit', $booking) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>

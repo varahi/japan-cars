@@ -52,6 +52,9 @@ class CarController extends Controller
         //$car = Car::create($request->all());
         $car = Car::create($validated);
 
+        // Update bookings relations
+        $this->relatedBookingsUpdate($car, $validated);
+
         // Seo update
         $this->seoService->updateSeo($request, $car);
 
@@ -91,6 +94,9 @@ class CarController extends Controller
         //$car->update($request->all());
         $car->update($validated);
 
+        // Update bookings relations
+        $this->relatedBookingsUpdate($car, $validated);
+
         // Seo update
         $this->seoService->updateSeo($request, $car);
 
@@ -104,6 +110,16 @@ class CarController extends Controller
     {
         $car->delete();
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_deleted'));
+    }
+
+    private function relatedBookingsUpdate(Car $car, array $validated)
+    {
+
+        if(!empty($validated['bookings'])) {
+            $car->bookings()->sync($validated['bookings']);
+        } else {
+            $car->bookings()->detach();
+        }
     }
 
     private function getBaseValidationRules(): array
@@ -121,7 +137,9 @@ class CarController extends Controller
             'auction' => 'nullable|string|max:255',
             'broker' => 'nullable|string|max:255',
             'price' => 'nullable|string|max:255',
-            'transport_type' => 'nullable|string|max:255'
+            'transport_type' => 'nullable|string|max:255',
+            'bookings' => 'nullable|array',
+            'bookings.*' => 'exists:bookings,id',
         ];
     }
 

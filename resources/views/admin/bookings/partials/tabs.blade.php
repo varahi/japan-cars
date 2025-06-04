@@ -6,7 +6,7 @@
     </li>
     <li class="nav-item" role="presentation">
         <a class="nav-link" id="additional-data-tab" data-bs-toggle="tab" href="#additional-data"
-           role="tab" aria-controls="additional-data" aria-selected="true">{{ __('locallang.additional_data') }}
+           role="tab" aria-controls="additional-data" aria-selected="true">{{ __('locallang.documents') }}
         </a>
     </li>
 </ul>
