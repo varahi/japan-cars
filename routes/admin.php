@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\PageController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -30,6 +30,13 @@ Route::get('admin/admins', [UserController::class, 'admins'])->name('admin.users
 //// Delete user
 //Route::delete('admin/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
+// Users
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class);
+});
+
+// Pages
+Route::resource('admin/pages', PageController::class);
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('pages', PageController::class);
 });

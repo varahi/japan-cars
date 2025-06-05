@@ -4,12 +4,12 @@
 </div>
 
 <div class="form-group">
-    <label for="slug">Slug</label> *
+    <label for="slug">{{ __('locallang.slug') }}</label> *
     <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control" required>
 </div>
 
 <div class="form-group">
-    <label for="datetime">Дата и время публикации</label>
+    <label for="datetime">{{ __('locallang.publish_date') }}</label>
 {{--    <input type="datetime-local" name="datetime" id="datetime"--}}
 {{--           value="{{ old('datetime', $news->datetime ? $news->datetime->format('Y-m-d\TH:i') : '') }}" class="form-control">--}}
 
@@ -18,25 +18,25 @@
 </div>
 
 <div class="form-group">
-    <label for="author">Автор</label>
+    <label for="author">{{ __('locallang.author') }}</label>
     <input type="text" name="author" id="author" value="{{ old('author', $news->author ?? '') }}" class="form-control">
     @error('author') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
 <div class="form-group">
-    <label for="author_email">Email автора</label>
+    <label for="author_email">{{ __('locallang.email') }}</label>
     <input type="email" name="author_email" id="author_email" value="{{ old('author_email', $news->author_email ?? '') }}" class="form-control">
     @error('author_email') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
 <div class="form-group">
-    <label for="teaser">Тизер</label>
+    <label for="teaser">{{ __('locallang.teaser') }}</label>
     <textarea name="teaser" id="teaser" class="form-control">{{ old('teaser', $news->teaser ?? '') }}</textarea>
     @error('teaser') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
 <div class="form-group">
-    <label for="bodytext">Основной текст</label>
+    <label for="bodytext">{{ __('locallang.bodytext') }}</label>
     <textarea id="bodytext" name="bodytext" class="form-control" rows="10">{{ old('bodytext', $news->bodytext ?? '') }}</textarea>
     @error('bodytext') <div class="text-danger">{{ $message }}</div> @enderror
 </div>

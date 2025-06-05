@@ -25,4 +25,5 @@ return [
     'booking_section' => 'РАЗДЕЛ ЗАКАЗОВ',
     'cars' => 'Автомобили',
     'bookings' => 'Заказы',
+    'site_content' => 'КОНТЕНТ САЙТА',
 ];
