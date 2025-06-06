@@ -4,10 +4,11 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\NewsController;
 use Illuminate\Support\Facades\Route;
 
-Route::resource('admin/news', NewsController::class);
-
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('news', NewsController::class);
+
+    // Add route for /admin/articles
+    Route::get('articles', [NewsController::class, 'articles'])->name('articles.index');
 });
 
 Route::group(['prefix' => 'admin/categories', 'as' => 'admin.categories.'], function() {

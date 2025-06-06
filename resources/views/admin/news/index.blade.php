@@ -17,10 +17,10 @@
     <thead>
         <tr>
             <th>ID</th>
-            <th>Дата</th>
-            <th>Заголовок</th>
-            <th>Автор</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.date')  }}</th>
+            <th>{{ __('locallang.title')  }}</th>
+            <th>{{ __('locallang.author')  }}</th>
+            <th>{{ __('locallang.actions')  }}</th>
         </tr>
     </thead>
     <tbody>

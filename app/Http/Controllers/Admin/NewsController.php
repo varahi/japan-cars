@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Repositories\NewsRepository;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
@@ -12,10 +13,13 @@ use App\Models\Category;
 class NewsController extends Controller
 {
     private const PUBLIC_IMAGE_PATH = 'images';
+    private const NEWS_CATEGORY_ID = '1';
+    private const ARTICLE_CATEGORY_ID = '2';
 
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
+        private readonly NewsRepository $newsRepository,
     ) {
     }
 
@@ -24,8 +28,16 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = News::orderBy('datetime', 'desc')->paginate(20);
+        $news = $this->newsRepository->getNewsByCategoryId(self::NEWS_CATEGORY_ID);
+        //$news = News::orderBy('datetime', 'desc')->paginate(20);
         return view('admin.news.index', compact('news'));
+    }
+
+    public function articles()
+    {
+        $news = $this->newsRepository->getNewsByCategoryId(self::ARTICLE_CATEGORY_ID);
+
+        return view('admin.news.articles', compact('news'));
     }
 
     /**

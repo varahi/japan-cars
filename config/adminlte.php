@@ -341,6 +341,11 @@ return [
             'icon' => 'fas fa-blog',
         ],
         [
+            'text' => 'articles',
+            'url' => 'admin/articles',
+            'icon' => 'fas fa-blog',
+        ],
+        [
             'text' => 'news_categories',
             'url' => 'admin/categories',
             'icon' => 'fas fa-cog',

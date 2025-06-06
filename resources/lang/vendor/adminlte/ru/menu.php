@@ -20,6 +20,7 @@ return [
     'users' => 'Пользователи',
     'news_settings' => 'НОВОСТИ',
     'news' => 'Новости',
+    'articles' => 'Статьи',
     'news_categories' => 'Категории новостей',
     'admins' => 'Админы',
     'booking_section' => 'РАЗДЕЛ ЗАКАЗОВ',

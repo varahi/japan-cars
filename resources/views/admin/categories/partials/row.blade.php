@@ -1,4 +1,5 @@
 <tr>
+    <td>{{ $category->id }}</td>
     <td style="padding-left: {{ $level * 20 }}px;">
         {{ $category->title }}
     </td>

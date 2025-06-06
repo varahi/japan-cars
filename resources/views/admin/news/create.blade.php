@@ -3,7 +3,7 @@
 @section('title', __('locallang.create') .' '.__('locallang.news'))
 
 @section('content_header')
-    <h1>{{ __('locallang.create') }} {{ __('locallang.news') }}</h1>
+    <h1>{{ __('locallang.create') }} {{ __('locallang.news') }}/{{ __('locallang.article') }}</h1>
 @stop
 
 @section('content')
