@@ -21,7 +21,8 @@ class IndexController extends Controller
         return view('site.pages.index');
     }
 
-    public function show($slug) {
+    public function show($slug)
+    {
         try {
             $page = Page::where('slug', $slug)->firstOrFail();
             return view('site.pages.show', compact('page'));

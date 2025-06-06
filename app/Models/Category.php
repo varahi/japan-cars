@@ -2,11 +2,21 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
 {
-    protected $fillable = ['title', 'slug', 'parent_id'];
+    use StandardFields;
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'parent_id',
+        'position',
+        'is_hidden',
+        'cruser_id'
+    ];
 
     public function parent()
     {

@@ -2,17 +2,23 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class News extends Model
 {
+    use StandardFields;
+
     protected $casts = [
         'datetime' => 'datetime',
     ];
 
     protected $fillable = [
-        'title', 'slug', 'teaser', 'datetime', 'author', 'author_email', 'bodytext', 'image', 'position'
+        'title', 'slug', 'teaser', 'datetime', 'author', 'author_email', 'bodytext', 'image',
+        'position',
+        'is_hidden',
+        'cruser_id'
     ];
 
     public function categories()
