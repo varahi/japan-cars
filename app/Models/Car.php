@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Car extends Model
 {
     use HasFactory;
+
+    use StandardFields;
 
     protected $casts = [
         'purchase_date' => 'datetime',
@@ -17,7 +20,10 @@ class Car extends Model
 
     protected $fillable = [
         'title', 'brand', 'model', 'vin_number', 'slug', 'description', 'image', 'purchase_date', 'auction',
-        'lot_number', 'price', 'loading_date', 'unloading_date', 'broker', 'transport_type', 'category_id'
+        'lot_number', 'price', 'loading_date', 'unloading_date', 'broker', 'transport_type', 'category_id',
+        'position',
+        'is_hidden',
+        'cruser_id'
     ];
 
     public function bookings()

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
+use App\Services\StandardSortingService;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -15,15 +16,23 @@ class PageController extends Controller
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
+        private readonly StandardSortingService $sortingService
     ) {
     }
 
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $pages = Page::orderBy('id', 'desc')->paginate(20);
+        $sort = $request->input('sort', 'position'); // Default sorting is by position
+        $direction = $request->input('direction', 'asc');
+
+        // Get basic query
+        $query = Page::query();
+        $sortedQuery = $this->sortingService->sort($query, $sort, $direction);
+        $pages = $sortedQuery->paginate(20);
+
         return view('admin.pages.index', compact('pages'));
     }
 
@@ -42,7 +51,9 @@ class PageController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request);
-
+        if(isset($validated['is_hidden'])) {
+            $validated['is_hidden'] = $validated['is_hidden'] === 'yes' ? 1 : ($validated['is_hidden'] === 'no' ? 0 : null);
+        }
         // Upload image
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, new Page(), self::PUBLIC_IMAGE_PATH, 'image');
@@ -77,6 +88,9 @@ class PageController extends Controller
     public function update(Request $request, Page $page)
     {
         $validated = $this->getValidatedForUpdate($request, $page);
+        if(isset($validated['is_hidden'])) {
+            $validated['is_hidden'] = $validated['is_hidden'] === 'yes' ? 1 : ($validated['is_hidden'] === 'no' ? 0 : null);
+        }
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $page, self::PUBLIC_IMAGE_PATH, 'image');
         }
@@ -112,6 +126,8 @@ class PageController extends Controller
             'author_email' => 'nullable|email|max:255',
             'bodytext' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'position' => 'required|integer',
+            'is_hidden' => 'nullable|in:yes,no',
         ];
     }
 

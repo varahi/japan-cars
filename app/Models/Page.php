@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class Page extends Model
 {
+    use StandardFields;
+
     protected $casts = [
         'datetime' => 'datetime',
     ];
@@ -24,6 +27,8 @@ class Page extends Model
         'author_email',
         'datetime',
         'position',
+        'is_hidden',
+        'cruser_id'
     ];
 
 

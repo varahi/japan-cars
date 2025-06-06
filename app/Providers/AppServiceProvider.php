@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Http\View\Composers\PageComposer;
+use App\Http\View\Composers\SitePageComposer;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 
@@ -22,9 +22,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // For all view
-        View::composer('*', PageComposer::class);
+        View::composer('*', SitePageComposer::class);
 
         // Если хотите использовать только для определенных представлений, укажите их:
-        // View::composer(['index', 'page.show'], PageComposer::clas
+        // View::composer(['index', 'page.show'], SitePageComposer::clas
     }
 }
