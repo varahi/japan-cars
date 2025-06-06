@@ -80,4 +80,5 @@ return [
     'add_article' => 'Добавить статью',
     'article' => 'Статья',
     'articles' => 'Статьи',
+    'main_page' => 'Главная страница',
 ];
