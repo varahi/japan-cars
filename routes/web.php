@@ -5,10 +5,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IndexController;
 
-Route::get('/', function () {
-    return view('home');
-});
+//Route::get('/', function () {
+//    return view('home');
+//});
+
+Route::get('/', [IndexController::class, 'index'])->name('home');
 
 // Home page
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -35,5 +38,6 @@ require __DIR__.'/auth.php';
 require __DIR__.'/admin.php';
 require __DIR__.'/news.php';
 require __DIR__.'/booking.php';
+require __DIR__.'/pages.php';
 
 Auth::routes();

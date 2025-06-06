@@ -4,7 +4,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\NewsController;
 use Illuminate\Support\Facades\Route;
 
-// Html minifyer for news
+// Example routing Html minifyer for news
 //Route::middleware(['html.minify'])->group(function () {
 //    Route::get('/admin/news', [NewsController::class, 'index']);
 //    Route::get('/admin/articles', [NewsController::class, 'articles']);
