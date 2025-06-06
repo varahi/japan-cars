@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\UserCreated;
 use App\Models\User;
+use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -13,7 +14,12 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    public const PUBLIC_IMAGE_FOLDER = 'public';
+    private const PUBLIC_IMAGE_PATH = 'avatars';
+
+    public function __construct(
+        private ImageUploadService $imageUploadService,
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -48,28 +54,12 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        // Validation
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|confirmed|min:8',
-            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-        ]);
-
+        $validated = $this->getValidatedForStore($request); // Validation
         if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
-            $validated['avatar'] = $path;
+            $validated['avatar'] = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
         }
 
-        // Create user
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-            'avatar' => $validated['avatar'] ?? null,
-        ]);
-
-        // Set default role for user
+        $user = User::create($validated);
         $user->assignRole('user');
 
         // Send email
@@ -100,30 +90,13 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Validation and update
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
-            'roles' => 'required|array', // Make sure the roles come as an array
-            'roles.*' => 'exists:roles,name', // Checking for the existence of a role
-        ]);
-
+        $validated = $this->getValidatedForUpdate($request); // Validation and update
         if ($request->hasFile('avatar')) {
-            // Remove old avatar
-            if ($user->avatar) {
-                Storage::disk('public')->delete($user->avatar);
-            }
-
-            // Upload new avatar
-            $path = $request->file('avatar')->store('avatars', self::PUBLIC_IMAGE_FOLDER);
-            $validated['avatar'] = $path;
+            $validated['avatar'] = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
         }
 
         $user->syncRoles($request->roles); // update user roles
-        $user->update([
-            'name' => $validated['name'],
-            'avatar' => $validated['avatar'] ?? $user->avatar, // if there is no avatar, leave the old one
-        ]);
+        $user->update($validated);
 
         return redirect()->route('admin.users.index')->with('success', __('messages.user_updated'));
     }
@@ -136,5 +109,35 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', __('messages.user_deleted'));
+    }
+
+    private function getBaseValidationRules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+        ];
+    }
+
+    private function getValidatedForUpdate(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'roles' => 'required|array', // Make sure the roles come as an array
+                'roles.*' => 'exists:roles,name', // Checking for the existence of a role
+            ]
+        ));
+    }
+
+    private function getValidatedForStore(Request $request): array
+    {
+        return $request->validate(array_merge(
+            $this->getBaseValidationRules(),
+            [
+                'email' => 'required|email|unique:users,email',
+                'password' => 'required|string|confirmed|min:8',
+            ]
+        ));
     }
 }

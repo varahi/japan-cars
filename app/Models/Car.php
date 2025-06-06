@@ -10,12 +10,14 @@ class Car extends Model
     use HasFactory;
 
     protected $casts = [
-        'datetime' => 'datetime',
+        'purchase_date' => 'datetime',
+        'loading_date' => 'datetime',
+        'unloading_date' => 'datetime',
     ];
 
     protected $fillable = [
-        'brand', 'model', 'vin_number', 'slug', 'description', 'image', 'purchase_date', 'auction', 'lot_number',
-        'price', 'loading_date', 'unloading_date', 'broker', 'transport_type', 'category_id'
+        'title', 'brand', 'model', 'vin_number', 'slug', 'description', 'image', 'purchase_date', 'auction',
+        'lot_number', 'price', 'loading_date', 'unloading_date', 'broker', 'transport_type', 'category_id'
     ];
 
     public function bookings()
@@ -27,9 +29,4 @@ class Car extends Model
     {
         return $this->hasOne(Seo::class);
     }
-
-    //    public function category()
-    //    {
-    //        return $this->belongsTo(Category::class);
-    //    }
 }

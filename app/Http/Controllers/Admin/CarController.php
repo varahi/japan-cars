@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Car;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
@@ -33,7 +34,8 @@ class CarController extends Controller
     public function create()
     {
         $car = new Car();
-        return view('admin.cars.create', compact('car'));
+        $bookings = Booking::all();
+        return view('admin.cars.create', compact('car', 'bookings'));
     }
 
     /**
@@ -41,14 +43,17 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-
         $validated = $this->getValidatedForStore($request);
-        $car = Car::create($request->all());
 
         // Upload image
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'image');
         }
+        //$car = Car::create($request->all());
+        $car = Car::create($validated);
+
+        // Update bookings relations
+        $this->relatedBookingsUpdate($car, $validated);
 
         // Seo update
         $this->seoService->updateSeo($request, $car);
@@ -69,7 +74,9 @@ class CarController extends Controller
      */
     public function edit(Car $car)
     {
-        return view('admin.cars.edit', compact('car'));
+        $bookings = Booking::all();
+        $selectedCategories = $car->bookings->pluck('id')->toArray();
+        return view('admin.cars.edit', compact('car', 'bookings', 'selectedCategories'));
     }
 
     /**
@@ -80,14 +87,15 @@ class CarController extends Controller
 
         $validated = $this->getValidatedForUpdate($request, $car);
 
-        //dd($validated);
-
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH, 'image');
         }
 
         //$car->update($request->all());
         $car->update($validated);
+
+        // Update bookings relations
+        $this->relatedBookingsUpdate($car, $validated);
 
         // Seo update
         $this->seoService->updateSeo($request, $car);
@@ -104,9 +112,20 @@ class CarController extends Controller
         return redirect()->route('admin.cars.index')->with('success', __('messages.car_deleted'));
     }
 
+    private function relatedBookingsUpdate(Car $car, array $validated)
+    {
+
+        if(!empty($validated['bookings'])) {
+            $car->bookings()->sync($validated['bookings']);
+        } else {
+            $car->bookings()->detach();
+        }
+    }
+
     private function getBaseValidationRules(): array
     {
         return [
+            'title' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
             'vin_number' => 'nullable|string|max:255',
@@ -118,7 +137,9 @@ class CarController extends Controller
             'auction' => 'nullable|string|max:255',
             'broker' => 'nullable|string|max:255',
             'price' => 'nullable|string|max:255',
-            'transport_type' => 'nullable|string|max:255'
+            'transport_type' => 'nullable|string|max:255',
+            'bookings' => 'nullable|array',
+            'bookings.*' => 'exists:bookings,id',
         ];
     }
 

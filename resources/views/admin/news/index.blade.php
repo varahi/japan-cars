@@ -1,10 +1,10 @@
 @extends('admin.index')
 
-@section('title', 'Новости')
+@section('title', __('locallang.news'))
 
 @section('content_header')
-    <h1>Новости</h1><br />
-    <a href="{{ route('admin.news.create') }}" class="btn btn-success mb-3">Добавить новость</a>
+    <h1>{{ __('locallang.news')  }}</h1><br />
+    <a href="{{ route('admin.news.create') }}" class="btn btn-success mb-3">{{ __('locallang.add_news')  }}</a>
 @stop
 
 @section('content')
@@ -17,10 +17,10 @@
     <thead>
         <tr>
             <th>ID</th>
-            <th>Дата</th>
-            <th>Заголовок</th>
-            <th>Автор</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.date')  }}</th>
+            <th>{{ __('locallang.title')  }}</th>
+            <th>{{ __('locallang.author')  }}</th>
+            <th>{{ __('locallang.actions')  }}</th>
         </tr>
     </thead>
     <tbody>
@@ -31,8 +31,8 @@
             <td>{{ $item->title }}</td>
             <td>{{ $item->author }}</td>
             <td>
-                <a href="{{ route('admin.news.show', $item) }}" class="btn btn-info btn-sm">Просмотр</a>
-                <a href="{{ route('admin.news.edit', $item) }}" class="btn btn-primary btn-sm">Редактировать</a>
+                <a href="{{ route('admin.news.show', $item) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
+                <a href="{{ route('admin.news.edit', $item) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
 {{--                <form action="{{ route('admin.news.destroy', $item) }}" method="POST" style="display:inline-block"--}}
 {{--                      onsubmit="return confirm('Удалить новость?');">--}}
 {{--                    @csrf--}}

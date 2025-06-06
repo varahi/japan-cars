@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Repositories\NewsRepository;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
@@ -12,11 +13,15 @@ use App\Models\Category;
 class NewsController extends Controller
 {
     private const PUBLIC_IMAGE_PATH = 'images';
+    private const NEWS_CATEGORY_ID = '1';
+    private const ARTICLE_CATEGORY_ID = '2';
 
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
+        private readonly NewsRepository $newsRepository,
     ) {
+        $this->middleware('html.minify');
     }
 
     /**
@@ -24,8 +29,16 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = News::orderBy('datetime', 'desc')->paginate(10);
+        $news = $this->newsRepository->getNewsByCategoryId(self::NEWS_CATEGORY_ID);
+        //$news = News::orderBy('datetime', 'desc')->paginate(20);
         return view('admin.news.index', compact('news'));
+    }
+
+    public function articles()
+    {
+        $news = $this->newsRepository->getNewsByCategoryId(self::ARTICLE_CATEGORY_ID);
+
+        return view('admin.news.articles', compact('news'));
     }
 
     /**
@@ -43,24 +56,19 @@ class NewsController extends Controller
      */
     public function store(Request $request)
     {
-
         $validated = $this->getValidatedForStore($request);
-        $news = News::create($validated);
 
         // Upload image
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, new News(), self::PUBLIC_IMAGE_PATH, 'image');
         }
+        $news = News::create($validated);
 
         // Categories update
         $this->categoriesUpdate($news, $validated);
 
         // Seo update
         $this->seoService->updateSeo($request, $news);
-
-        //        if (!empty($validated['categories'])) {
-        //            $news->categories()->sync($validated['categories']);
-        //        }
 
         return redirect()->route('admin.news.index')->with('success', __('messages.news_created'));
     }
@@ -88,10 +96,9 @@ class NewsController extends Controller
      */
     public function update(Request $request, News $news)
     {
-
         $validated = $this->getValidatedForUpdate($request, $news);
         if ($request->hasFile('image')) {
-            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH);
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH, 'image');
         }
 
         $news->update($validated);

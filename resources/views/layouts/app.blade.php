@@ -1,37 +1,28 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ isset($page->seo->seo_title) ? $page->seo->seo_title : 'Default Title' }}</title>
+    <meta name="description" content="{{ isset($page->seo->seo_description) ? $page->seo->seo_description : 'Default Description' }}">
+    <meta property="og:title" content="{{ isset($page->seo->og_title) ? $page->seo->og_title : 'Default Title' }}" />
+    <meta name="og:description" content="{{ isset($page->seo->og_description) ? $page->seo->og_description : 'Default Description' }}">
+    <link rel="canonical" href="">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+<header>
+    @include('partials.top_navigation')
+    @include('partials.login_navigation')
+</header>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<main>
+    @yield('content')
+</main>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-                @yield('content')
-            </main>
-        </div>
-    </body>
+<footer>
+    <p>© {{ date('Y') }} Мой Сайт</p>
+</footer>
+</body>
 </html>

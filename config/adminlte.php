@@ -326,17 +326,23 @@ return [
 //            'url' => 'admin/blog',
 //            'can' => 'manage-blog',
 //        ],
-//        [
-//            'text' => 'pages',
-//            'url' => 'admin/pages',
-//            'icon' => 'far fa-fw fa-file',
-//            'label' => 4,
-//            'label_color' => 'success',
-//        ],
+        ['header' => 'site_content'],
+        [
+            'text' => 'pages',
+            'url' => 'admin/pages',
+            'icon' => 'far fa-fw fa-file',
+            //'label' => 4,
+            //'label_color' => 'success',
+        ],
         ['header' => 'news_settings'],
         [
             'text' => 'news',
             'url' => 'admin/news',
+            'icon' => 'fas fa-blog',
+        ],
+        [
+            'text' => 'articles',
+            'url' => 'admin/articles',
             'icon' => 'fas fa-blog',
         ],
         [
@@ -350,17 +356,40 @@ return [
             'url' => 'admin/cars',
             'icon' => 'fas fa-truck',
         ],
+        [
+            'text' => 'bookings',
+            'url' => 'admin/bookings',
+            'icon' => 'fas fa-wallet',
+        ],
+//        ['header' => 'users_settings'],
+//        [
+//            'text' => 'users',
+//            'url' => 'admin/users',
+//            'icon' => 'far fa-fw fa-user-circle',
+//        ],
+//        [
+//            'text' => 'admins',
+//            'url' => 'admin/admins',
+//            'icon' => 'far fa-fw fa-user',
+//        ],
         ['header' => 'users_settings'],
         [
             'text' => 'users',
-            'url' => 'admin/users',
-            'icon' => 'far fa-fw fa-user-circle',
+            'icon' => 'fas fa-fw fa-share',
+            'submenu' => [
+                [
+                    'text' => 'users',
+                    'url' => 'admin/users',
+                    'icon' => 'far fa-fw fa-user-circle',
+                ],
+                [
+                    'text' => 'admins',
+                    'url' => 'admin/admins',
+                    'icon' => 'far fa-fw fa-user',
+                ],
+             ],
         ],
-        [
-            'text' => 'admins',
-            'url' => 'admin/admins',
-            'icon' => 'far fa-fw fa-user',
-        ],
+
         ['header' => 'account_settings'],
         [
             'text' => 'profile',

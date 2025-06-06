@@ -9,14 +9,14 @@ class ImageUploadService
 {
     public const PUBLIC_IMAGE_FOLDER = 'public';
 
-    public function uploadImage(Request $request, $model, $path)
+    public function uploadImage(Request $request, $model, $path, $key)
     {
         // Delete the old image if it exists
         if ($model->image) {
-            Storage::disk('public')->delete($model->image);
+            Storage::disk(self::PUBLIC_IMAGE_FOLDER)->delete($model->image);
         }
 
         // Load a new image and return the path
-        return $request->file('image')->store($path, self::PUBLIC_IMAGE_FOLDER);
+        return $request->file($key)->store($path, self::PUBLIC_IMAGE_FOLDER);
     }
 }

@@ -14,8 +14,8 @@
            role="tab" aria-controls="seo" aria-selected="false">{{ __('locallang.seo') }}
         </a>
     </li>
-{{--    <li class="nav-item" role="presentation">--}}
-{{--        <a class="nav-link" id="categories-tab" data-bs-toggle="tab" href="#categories"--}}
-{{--           role="tab" aria-controls="categories" aria-selected="false">{{ __('locallang.categories') }}</a>--}}
-{{--    </li>--}}
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="bookings-tab" data-bs-toggle="tab" href="#bookings"
+           role="tab" aria-controls="bookings" aria-selected="false">{{ __('locallang.bookings') }}</a>
+    </li>
 </ul>

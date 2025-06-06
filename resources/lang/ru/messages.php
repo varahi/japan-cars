@@ -10,4 +10,7 @@ return [
     'car_created' => 'Автомобиль успешно добавлен',
     'car_updated' => 'Автомобиль успешно обновлён',
     'car_deleted' => 'Автомобиль успешно удалён',
+    'updated_successfully' => 'Запись успешно обновлена',
+    'created_successfully' => 'Запись успешно создана',
+    'deleted_successfully' => 'Запись успешно удалена',
 ];

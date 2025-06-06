@@ -3,6 +3,8 @@
     <input type="text" name="vin_number" id="vin_number" value="{{ old('vin_number', $car->vin_number ?? '') }}" class="form-control">
 </div>
 
+{{--{{ old('purchase_date', optional($car)->purchase_date ? $car->purchase_date->format('Y-m-d\TH:i') : '') }}--}}
+
 <div class="form-group">
     <label for="datetime">{{ __('locallang.purchase_date')  }}</label>
     <input type="datetime-local" name="purchase_date" value="{{ old('purchase_date', $car?->purchase_date ?? '') }}" class="form-control">
