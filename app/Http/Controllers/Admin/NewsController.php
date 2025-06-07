@@ -145,6 +145,7 @@ class NewsController extends Controller
             'author' => 'nullable|string|max:255',
             'author_email' => 'nullable|email|max:255',
             'bodytext' => 'nullable|string',
+            'html' => 'nullable|string',
             'categories' => 'nullable|array',
             'categories.*' => 'exists:categories,id',
             'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',

@@ -28,7 +28,7 @@
         </thead>
         <tbody>
         @foreach($pages as $item)
-            <tr>
+            <tr @if($item->is_hidden) style="background-color: #dadada;" @endif>
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->datetime->format('d.m.Y H:i') }}</td>
                 <td>{{ $item->title }}</td>

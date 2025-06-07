@@ -5,6 +5,11 @@
         </a>
     </li>
     <li class="nav-item" role="presentation">
+        <a class="nav-link" id="content-data-tab" data-bs-toggle="tab" href="#content-data"
+           role="tab" aria-controls="content-data" aria-selected="true">{{ __('locallang.content_data') }}
+        </a>
+    </li>
+    <li class="nav-item" role="presentation">
         <a class="nav-link" id="seo-tab" data-bs-toggle="tab" href="#seo"
            role="tab" aria-controls="seo" aria-selected="false">{{ __('locallang.seo') }}
         </a>

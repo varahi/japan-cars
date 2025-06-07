@@ -83,5 +83,7 @@ return [
     'main_page' => 'Главная страница',
     'add_news' => 'Добавить новость',
     'is_hidden' => 'Скрыто',
-    'position' => 'Позиция'
+    'position' => 'Позиция',
+    'content_data' => 'Контент',
+    'html' => 'Чистый HTML',
 ];

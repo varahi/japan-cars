@@ -15,7 +15,15 @@ class News extends Model
     ];
 
     protected $fillable = [
-        'title', 'slug', 'teaser', 'datetime', 'author', 'author_email', 'bodytext', 'image',
+        'title',
+        'slug',
+        'teaser',
+        'datetime',
+        'author',
+        'author_email',
+        'bodytext',
+        'html',
+        'image',
         'position',
         'is_hidden',
         'cruser_id'

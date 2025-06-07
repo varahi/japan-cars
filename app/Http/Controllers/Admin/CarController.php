@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\Car;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
+use App\Services\ValidationService;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
@@ -16,6 +17,7 @@ class CarController extends Controller
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
+        private readonly ValidationService $validationService
     ) {
     }
 
@@ -44,6 +46,7 @@ class CarController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request);
+        $validated = $this->validationService->transformHiddenField($validated);
 
         // Upload image
         if ($request->hasFile('image')) {
@@ -86,6 +89,7 @@ class CarController extends Controller
     {
 
         $validated = $this->getValidatedForUpdate($request, $car);
+        $validated = $this->validationService->transformHiddenField($validated);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH, 'image');
@@ -140,6 +144,8 @@ class CarController extends Controller
             'transport_type' => 'nullable|string|max:255',
             'bookings' => 'nullable|array',
             'bookings.*' => 'exists:bookings,id',
+            'position' => 'required|integer',
+            'is_hidden' => 'nullable|in:yes,no',
         ];
     }
 
