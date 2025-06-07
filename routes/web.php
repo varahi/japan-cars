@@ -4,7 +4,6 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IndexController;
 
 //Route::get('/', function () {
@@ -12,9 +11,6 @@ use App\Http\Controllers\IndexController;
 //});
 
 Route::get('/', [IndexController::class, 'index'])->name('home');
-
-// Home page
-Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -39,5 +35,6 @@ require __DIR__.'/admin.php';
 require __DIR__.'/news.php';
 require __DIR__.'/booking.php';
 require __DIR__.'/pages.php';
+require __DIR__.'/tests.php';
 
 Auth::routes();

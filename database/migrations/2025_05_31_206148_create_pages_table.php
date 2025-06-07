@@ -23,7 +23,6 @@ return new class () extends Migration {
             $table->string('author')->nullable();
             $table->string('author_email')->nullable();
             $table->dateTime('datetime')->nullable();
-            $table->integer('position')->nullable();
 
             $table->timestamps();
         });
