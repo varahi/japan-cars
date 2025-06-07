@@ -6,19 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 trait StandardFields
 {
-    // Метод, который будет автоматически вызываться при создании модели
+    // A method that will be automatically called when the model is created
     public static function bootStandardFields()
     {
-        // Обработка события "creating"
+        // Handling the "creating" event
         static::creating(function (Model $model) {
-            // Установите значения по умолчанию для полей
-            $model->position = $model->position ?? 0; // Укажите значение по умолчанию, если не задано
-            $model->is_active = $model->is_active ?? true; // Укажите значение по умолчанию, если не задано
-            $model->is_hidden = $model->is_hidden ?? true; // Укажите значение по умолчанию, если не задано
+            // Default value for fields
+            $model->position = $model->position ?? 0;
+            $model->is_hidden = $model->is_hidden ?? false;
         });
     }
 
-    // Пример метода для получения позиции
+    // Example of a method to get a position
     public function getPosition()
     {
         return $this->position;

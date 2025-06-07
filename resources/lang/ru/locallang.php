@@ -81,4 +81,7 @@ return [
     'article' => 'Статья',
     'articles' => 'Статьи',
     'main_page' => 'Главная страница',
+    'add_news' => 'Добавить новость',
+    'is_hidden' => 'Скрыто',
+    'position' => 'Позиция'
 ];

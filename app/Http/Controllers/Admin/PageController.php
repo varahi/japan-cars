@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Repositories\NewsRepository;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use App\Services\StandardSortingService;
+use App\Services\ValidationService;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -16,7 +18,8 @@ class PageController extends Controller
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
-        private readonly StandardSortingService $sortingService
+        private readonly StandardSortingService $sortingService,
+        private readonly ValidationService $validationService
     ) {
     }
 
@@ -51,9 +54,8 @@ class PageController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request);
-        if(isset($validated['is_hidden'])) {
-            $validated['is_hidden'] = $validated['is_hidden'] === 'yes' ? 1 : ($validated['is_hidden'] === 'no' ? 0 : null);
-        }
+        $validated = $this->validationService->transformHiddenField($validated);
+
         // Upload image
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, new Page(), self::PUBLIC_IMAGE_PATH, 'image');
@@ -88,9 +90,8 @@ class PageController extends Controller
     public function update(Request $request, Page $page)
     {
         $validated = $this->getValidatedForUpdate($request, $page);
-        if(isset($validated['is_hidden'])) {
-            $validated['is_hidden'] = $validated['is_hidden'] === 'yes' ? 1 : ($validated['is_hidden'] === 'no' ? 0 : null);
-        }
+        $validated = $this->validationService->transformHiddenField($validated);
+
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $page, self::PUBLIC_IMAGE_PATH, 'image');
         }

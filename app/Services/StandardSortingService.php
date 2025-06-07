@@ -9,7 +9,7 @@ class StandardSortingService
     public function sort(Builder $query, string $sort, string $direction): Builder
     {
         // Checking for valid values
-        if (!in_array($sort, ['position', 'title', 'created_at'])) {
+        if (!in_array($sort, ['position', 'title', 'created_at', 'id'])) {
             $sort = 'position';
         }
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Repositories\NewsRepository;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
+use App\Services\ValidationService;
 use Illuminate\Http\Request;
 use App\Models\News;
 use App\Models\Category;
@@ -13,13 +14,12 @@ use App\Models\Category;
 class NewsController extends Controller
 {
     private const PUBLIC_IMAGE_PATH = 'images';
-    private const NEWS_CATEGORY_ID = '1';
-    private const ARTICLE_CATEGORY_ID = '2';
 
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
         private readonly NewsRepository $newsRepository,
+        private readonly ValidationService $validationService
     ) {
         $this->middleware('html.minify');
     }
@@ -29,14 +29,15 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = $this->newsRepository->getNewsByCategoryId(self::NEWS_CATEGORY_ID);
-        //$news = News::orderBy('datetime', 'desc')->paginate(20);
+        $newsCategoryId = config('categories.news_category_id');
+        $news = $this->newsRepository->getAdminNewsByCategoryId($newsCategoryId, '20', 'position', 'asc');
         return view('admin.news.index', compact('news'));
     }
 
     public function articles()
     {
-        $news = $this->newsRepository->getNewsByCategoryId(self::ARTICLE_CATEGORY_ID);
+        $articleCategoryId = config('categories.article_category_id');
+        $news = $this->newsRepository->getAdminNewsByCategoryId($articleCategoryId, '20', 'created_at', 'desc');
 
         return view('admin.news.articles', compact('news'));
     }
@@ -57,6 +58,7 @@ class NewsController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request);
+        $validated = $this->validationService->transformHiddenField($validated);
 
         // Upload image
         if ($request->hasFile('image')) {
@@ -97,6 +99,8 @@ class NewsController extends Controller
     public function update(Request $request, News $news)
     {
         $validated = $this->getValidatedForUpdate($request, $news);
+        $validated = $this->validationService->transformHiddenField($validated);
+
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH, 'image');
         }
@@ -144,6 +148,8 @@ class NewsController extends Controller
             'categories' => 'nullable|array',
             'categories.*' => 'exists:categories,id',
             'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'position' => 'required|integer',
+            'is_hidden' => 'nullable|in:yes,no',
         ];
     }
 

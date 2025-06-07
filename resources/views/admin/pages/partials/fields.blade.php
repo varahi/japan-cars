@@ -9,18 +9,18 @@
 </div>
 
 <div class="form-group">
-    <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden')  }}</label><br />
-    <input type="checkbox" name="is_hidden" id="is_hidden form-check-input" value="yes"
-           @if(old('is_hidden', isset($page) && $page->is_hidden ? 'yes' : null ) == 'yes') checked @endif>
+    <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />
+    <input type="hidden" name="is_hidden" value="no">
+    <input type="checkbox" name="is_hidden" id="is_hidden" value="yes"
+           @if(old('is_hidden', isset($page) && $page->is_hidden ? 'yes' : null) == 'yes') checked @endif class="">
 </div>
 
 <div class="form-group">
-    <label for="slug">{{ __('locallang.position') }}</label> *
+    <label for="position">{{ __('locallang.position') }}</label> *
     <input type="number" name="position" id="position" value="{{ old('position', $page->position ?? '') }}"
            style="max-width: 100px;"
            class="form-control" required>
 </div>
-
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.publish_date') }}</label>
