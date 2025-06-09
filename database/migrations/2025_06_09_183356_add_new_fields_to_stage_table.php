@@ -17,6 +17,9 @@ return new class () extends Migration {
             $table->foreignId('departure_city_id')->nullable()->constrained('cities'); // Связь Many-To-One с моделью City
             $table->foreignId('arrival_city_id')->nullable()->constrained('cities'); // Связь Many-To-One с моделью City
             $table->foreignId('intermediate_city_id')->nullable()->constrained('cities'); // Связь Many-To-One с моделью City
+            $table->integer('position')->default(0); // Позиция по умолчанию
+            $table->boolean('is_hidden')->default(false); // Статус активности
+            $table->boolean('cruser_id')->default(0); // id создавшего пользователя
         });
     }
 

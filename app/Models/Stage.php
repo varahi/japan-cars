@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Stage extends Model
 {
     use HasFactory;
+
+    use StandardFields;
 
     protected $fillable = [
         'title',
@@ -17,7 +20,10 @@ class Stage extends Model
         'date',
         'departure_city_id',
         'arrival_city_id',
-        'intermediate_city_id'
+        'intermediate_city_id',
+        'position',
+        'is_hidden',
+        'cruser_id'
     ];
 
 

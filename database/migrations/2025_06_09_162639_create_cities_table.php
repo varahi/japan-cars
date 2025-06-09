@@ -15,6 +15,9 @@ return new class () extends Migration {
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('image')->nullable();
+            $table->integer('position')->default(0); // Позиция по умолчанию
+            $table->boolean('is_hidden')->default(false); // Статус активности
+            $table->boolean('cruser_id')->default(0); // id создавшего пользователя
             $table->timestamps();
         });
     }

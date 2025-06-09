@@ -16,7 +16,6 @@ class BookingController extends Controller
     private const PUBLIC_IMAGE_PATH = 'bookings';
 
     public function __construct(
-        private ImageUploadService $imageUploadService,
         private readonly YandexCloudService $yandexCloudService
     ) {
     }
@@ -131,7 +130,7 @@ class BookingController extends Controller
 
         if ($request->hasFile('payment_receipt')) {
             //$validated['payment_receipt'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'payment_receipt');
-            $validated['payment_receip'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'payment_receip');
+            $validated['payment_receip'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'payment_receipt');
         }
 
         if ($request->hasFile('signed_agreement')) {
