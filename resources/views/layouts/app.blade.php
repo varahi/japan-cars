@@ -13,11 +13,13 @@
 </head>
 <body>
 <header>
+{{--    @include('layouts.navigation')--}}
     @include('partials.top_navigation')
     @include('partials.login_navigation')
 </header>
 
 <main>
+    {{ $slot }}
     @yield('content')
 </main>
 

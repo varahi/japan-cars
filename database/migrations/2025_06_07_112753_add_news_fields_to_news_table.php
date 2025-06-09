@@ -21,7 +21,7 @@ return new class () extends Migration {
     public function down(): void
     {
         Schema::table('news', function (Blueprint $table) {
-            $table->dropColumn(['html']);
+            $table->date('date');
         });
     }
 };
