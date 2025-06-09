@@ -51,6 +51,7 @@ class CarController extends Controller
         // Upload image
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'image');
+            //$validated['image'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'image');
         }
         //$car = Car::create($request->all());
         $car = Car::create($validated);
@@ -93,6 +94,7 @@ class CarController extends Controller
 
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH, 'image');
+            //$validated['image'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'image');
         }
 
         //$car->update($request->all());
@@ -125,6 +127,25 @@ class CarController extends Controller
             $car->bookings()->detach();
         }
     }
+
+    //    private function uploadYandexCloudFile(Request $request)
+    //    {
+    //        $request->validate([
+    //            'image' => 'required|image|max:10240', // Max 10Mb
+    //        ]);
+    //
+    //        // Получаем файл
+    //        $file = $request->file('image');
+    //
+    //        // Загружаем файл в Yandex Object Storage
+    //        $path = Storage::disk('yandex')->putFile('uploads', $file);
+    //
+    //        // Получаем URL загруженного файла
+    //        $url = Storage::disk('yandex')->url($path);
+    //
+    //        // Возвращаем только URL
+    //        return $url; // Здесь вы можете убедиться, что возвращается только URL
+    //    }
 
     private function getBaseValidationRules(): array
     {

@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\Car;
 use App\Models\User;
 use App\Services\ImageUploadService;
+use App\Services\YandexCloudService;
 use Illuminate\Http\Request;
 use App\Enums\EntityType;
 
@@ -16,6 +17,7 @@ class BookingController extends Controller
 
     public function __construct(
         private ImageUploadService $imageUploadService,
+        private readonly YandexCloudService $yandexCloudService
     ) {
     }
 
@@ -103,31 +105,38 @@ class BookingController extends Controller
         $validated = [];
 
         if ($request->hasFile('documents_scans')) {
-            $validated['documents_scans'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'documents_scans');
+            //$validated['documents_scans'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'documents_scans');
+            $validated['documents_scans'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'documents_scans');
         }
 
         if ($request->hasFile('broker_agreement')) {
-            $validated['broker_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'broker_agreement');
+            //$validated['broker_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'broker_agreement');
+            $validated['broker_agreement'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'broker_agreement');
         }
 
         if ($request->hasFile('passport')) {
-            $validated['passport'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'passport');
+            //$validated['passport'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'passport');
+            $validated['passport'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'passport');
         }
 
         if ($request->hasFile('inn')) {
-            $validated['inn'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'inn');
+            //$validated['inn'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'inn');
+            $validated['inn'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'inn');
         }
 
         if ($request->hasFile('invoice_payment')) {
-            $validated['invoice_payment'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'invoice_payment');
+            //$validated['invoice_payment'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'invoice_payment');
+            $validated['invoice_payment'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'invoice_payment');
         }
 
         if ($request->hasFile('payment_receipt')) {
-            $validated['payment_receipt'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'payment_receipt');
+            //$validated['payment_receipt'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'payment_receipt');
+            $validated['payment_receip'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'payment_receip');
         }
 
         if ($request->hasFile('signed_agreement')) {
-            $validated['signed_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'signed_agreement');
+            //$validated['signed_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'signed_agreement');
+            $validated['signed_agreement'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'signed_agreement');
         }
 
         return $validated;
