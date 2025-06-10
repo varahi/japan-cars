@@ -17,7 +17,7 @@
 
 <div class="form-group">
     <label for="position">{{ __('locallang.position') }}</label> *
-    <input type="number" name="position" id="position" value="{{ old('position', $news->position ?? '') }}"
+    <input type="number" name="position" id="position" value="{{ old('position', $news->position ?? '0') }}"
            style="max-width: 100px;"
            class="form-control" required>
 </div>

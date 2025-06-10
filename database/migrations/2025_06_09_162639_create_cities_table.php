@@ -13,6 +13,7 @@ return new class () extends Migration {
         Schema::create('cities', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->string('image')->nullable();
             $table->integer('position')->default(0); // Позиция по умолчанию

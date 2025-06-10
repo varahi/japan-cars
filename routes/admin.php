@@ -64,19 +64,19 @@ Route::group(['prefix' => 'admin/categories', 'as' => 'admin.categories.'], func
 });
 
 // Cars
-Route::resource('admin/cars', CarController::class);
+//Route::resource('admin/cars', CarController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('cars', CarController::class);
 });
 
 // Booking
-Route::resource('admin/bookings', BookingController::class);
+//Route::resource('admin/bookings', BookingController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('bookings', BookingController::class);
 });
 
 // Cities
-Route::resource('admin/cities', CityController::class);
+//Route::resource('admin/cities', CityController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('cities', CityController::class);
 });

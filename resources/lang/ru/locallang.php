@@ -86,4 +86,8 @@ return [
     'position' => 'Позиция',
     'content_data' => 'Контент',
     'html' => 'Чистый HTML',
+    'add_category' => 'Добавить категорию',
+    'add_city' => 'Добавить город',
+    'cities' => 'Города',
+    'city' => 'Город',
 ];

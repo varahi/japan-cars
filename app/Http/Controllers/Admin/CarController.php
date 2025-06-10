@@ -128,25 +128,6 @@ class CarController extends Controller
         }
     }
 
-    //    private function uploadYandexCloudFile(Request $request)
-    //    {
-    //        $request->validate([
-    //            'image' => 'required|image|max:10240', // Max 10Mb
-    //        ]);
-    //
-    //        // Получаем файл
-    //        $file = $request->file('image');
-    //
-    //        // Загружаем файл в Yandex Object Storage
-    //        $path = Storage::disk('yandex')->putFile('uploads', $file);
-    //
-    //        // Получаем URL загруженного файла
-    //        $url = Storage::disk('yandex')->url($path);
-    //
-    //        // Возвращаем только URL
-    //        return $url; // Здесь вы можете убедиться, что возвращается только URL
-    //    }
-
     private function getBaseValidationRules(): array
     {
         return [

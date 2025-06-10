@@ -23,7 +23,7 @@
             <th>{{ __('locallang.teaser')  }}</th>
             <th>{{ __('locallang.is_hidden')  }}</th>
             <th>{{ __('locallang.position')  }}</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.actions')  }}</th>
         </tr>
         </thead>
         <tbody>
