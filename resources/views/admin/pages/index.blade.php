@@ -23,12 +23,12 @@
             <th>{{ __('locallang.teaser')  }}</th>
             <th>{{ __('locallang.is_hidden')  }}</th>
             <th>{{ __('locallang.position')  }}</th>
-            <th>Действия</th>
+            <th>{{ __('locallang.actions')  }}</th>
         </tr>
         </thead>
         <tbody>
         @foreach($pages as $item)
-            <tr>
+            <tr @if($item->is_hidden) style="background-color: #dadada;" @endif>
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->datetime->format('d.m.Y H:i') }}</td>
                 <td>{{ $item->title }}</td>

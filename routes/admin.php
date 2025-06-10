@@ -1,17 +1,22 @@
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\StageListController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->name('admin.dashboard')
     ->middleware('admin');
 
-//// Список пользователей
+// User list
 Route::get('admin/admins', [UserController::class, 'admins'])->name('admin.users.admins');
 
 //
@@ -39,4 +44,45 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 Route::resource('admin/pages', PageController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('pages', PageController::class);
+});
+
+
+// News
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    // Standard News
+    Route::resource('news', NewsController::class);
+    // Add route for /admin/articles
+    Route::get('articles', [NewsController::class, 'articles'])->name('articles.index');
+});
+
+Route::group(['prefix' => 'admin/categories', 'as' => 'admin.categories.'], function () {
+    Route::get('/', [CategoryController::class, 'index'])->name('index');
+    Route::get('/create', [CategoryController::class, 'create'])->name('create');
+    Route::post('/', [CategoryController::class, 'store'])->name('store');
+    Route::get('/{category}/edit', [CategoryController::class, 'edit'])->name('edit');
+    Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
+    Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
+});
+
+// Cars
+//Route::resource('admin/cars', CarController::class);
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('cars', CarController::class);
+});
+
+// Booking
+//Route::resource('admin/bookings', BookingController::class);
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('bookings', BookingController::class);
+});
+
+// Cities
+//Route::resource('admin/cities', CityController::class);
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('cities', CityController::class);
+});
+
+// Stage Lists
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('stages-list', StageListController::class);
 });

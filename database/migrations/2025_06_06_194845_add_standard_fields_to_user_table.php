@@ -23,9 +23,7 @@ return new class () extends Migration {
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['position', 'is_active']);
-            $table->dropColumn(['position', 'is_hidden']);
-            $table->dropColumn(['position', 'cruser_id']);
+            $table->dropColumn(['position', 'is_hidden', 'cruser_id']);
         });
     }
 };

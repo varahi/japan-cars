@@ -4,7 +4,8 @@
 </div>
 @if(isset($booking->documents_scans))
     @if ($booking->documents_scans)
-        <img src="{{ asset('/storage/' . $booking->documents_scans) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+{{--        <img src="{{ asset('/storage/' . $booking->documents_scans) }}" alt="" class="img-thumbnail" style="max-width: 320px;">--}}
+        <img src="{{ $booking->documents_scans }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -15,7 +16,7 @@
 </div>
 @if(isset($booking->broker_agreement))
     @if ($booking->broker_agreement)
-        <img src="{{ asset('/storage/' . $booking->broker_agreement) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->broker_agreement }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -26,7 +27,7 @@
 </div>
 @if(isset($booking->passport))
     @if ($booking->broker_agreement)
-        <img src="{{ asset('/storage/' . $booking->passport) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->passport }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -37,7 +38,7 @@
 </div>
 @if(isset($booking->inn))
     @if ($booking->inn)
-        <img src="{{ asset('/storage/' . $booking->inn) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->inn }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -48,7 +49,7 @@
 </div>
 @if(isset($booking->invoice_payment))
     @if ($booking->invoice_payment)
-        <img src="{{ asset('/storage/' . $booking->invoice_payment) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->invoice_payment }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -59,7 +60,7 @@
 </div>
 @if(isset($booking->payment_receipt))
     @if ($booking->payment_receipt)
-        <img src="{{ asset('/storage/' . $booking->payment_receipt) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->payment_receipt }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 
@@ -70,7 +71,7 @@
 </div>
 @if(isset($booking->signed_agreement))
     @if ($booking->signed_agreement)
-        <img src="{{ asset('/storage/' . $booking->signed_agreement) }}" alt="" class="img-thumbnail" style="max-width: 320px;">
+        <img src="{{ $booking->signed_agreement }}" alt="" class="img-thumbnail" style="max-width: 320px;">
     @endif
 @endif
 

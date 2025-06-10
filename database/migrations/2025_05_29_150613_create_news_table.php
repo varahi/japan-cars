@@ -20,7 +20,6 @@ return new class () extends Migration {
             $table->string('author_email')->nullable();
             $table->text('bodytext')->nullable();
             $table->string('image')->nullable();
-            $table->integer('position')->nullable();
 
             $table->timestamps();
         });

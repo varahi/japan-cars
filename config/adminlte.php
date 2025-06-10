@@ -257,7 +257,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => '/',
     'logout_url' => 'logout',
     'login_url' => 'login',
     'register_url' => 'register',
@@ -360,6 +360,16 @@ return [
             'text' => 'bookings',
             'url' => 'admin/bookings',
             'icon' => 'fas fa-wallet',
+        ],
+        [
+            'text' => 'cities',
+            'url' => 'admin/cities',
+            'icon' => 'far fa-building',
+        ],
+        [
+            'text' => 'stages-list',
+            'url' => 'admin/stages-list',
+            'icon' => 'fas fa-marker',
         ],
 //        ['header' => 'users_settings'],
 //        [

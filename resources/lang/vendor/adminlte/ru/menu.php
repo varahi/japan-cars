@@ -27,4 +27,6 @@ return [
     'cars' => 'Автомобили',
     'bookings' => 'Заказы',
     'site_content' => 'КОНТЕНТ САЙТА',
+    'cities' => 'Города',
+    'stages-list' => 'Список этапов',
 ];

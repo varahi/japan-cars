@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
     use HasFactory;
+
+    use StandardFields;
 
     protected $casts = [
         'date' => 'date',
@@ -31,6 +34,9 @@ class Booking extends Model
         'logistics_information',
         'user_id',
         'car_id',
+        'position',
+        'is_hidden',
+        'cruser_id'
     ];
 
     public function cars()

@@ -22,6 +22,7 @@ class Page extends Model
         'slug',
         'teaser',
         'bodytext',
+        'html',
         'image',
         'author',
         'author_email',
