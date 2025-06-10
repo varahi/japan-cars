@@ -366,6 +366,11 @@ return [
             'url' => 'admin/cities',
             'icon' => 'far fa-building',
         ],
+        [
+            'text' => 'stages-list',
+            'url' => 'admin/stages-list',
+            'icon' => 'fas fa-marker',
+        ],
 //        ['header' => 'users_settings'],
 //        [
 //            'text' => 'users',

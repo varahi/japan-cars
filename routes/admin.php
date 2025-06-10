@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\StageListController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -79,4 +80,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 //Route::resource('admin/cities', CityController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('cities', CityController::class);
+});
+
+// Stage Lists
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('stages-list', StageListController::class);
 });

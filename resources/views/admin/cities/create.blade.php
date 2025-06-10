@@ -7,7 +7,7 @@
 @stop
 
 @section('content')
-    <form action="{{ route('admin.cities.store') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.cities.store') }}" method="POST">
         @csrf
 
         <div class="content">

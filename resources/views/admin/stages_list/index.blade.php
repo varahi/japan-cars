@@ -1,0 +1,42 @@
+@extends('admin.index')
+
+@section('title', __('locallang.stages_list'))
+
+@section('content_header')
+    <h1>{{ __('locallang.stages_list')  }}</h1><br />
+    <a href="{{ route('admin.stages-list.create') }}" class="btn btn-success mb-3">{{ __('locallang.add_stages_list')  }}</a>
+@stop
+
+@section('content')
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>{{ __('locallang.title')  }}</th>
+            <th>{{ __('locallang.is_hidden')  }}</th>
+            <th>{{ __('locallang.position')  }}</th>
+            <th>{{ __('locallang.actions')  }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach($stages as $item)
+            <tr @if($item->is_hidden) style="background-color: #dadada;" @endif>
+                <td>{{ $item->id }}</td>
+                <td>{{ $item->title }}</td>
+                <td>{{ $item->is_hidden }}</td>
+                <td>{{ $item->position }}</td>
+                <td>
+{{--                    <a href="{{ route('admin.stages-list.show', $item) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>--}}
+                    <a href="{{ route('admin.stages-list.edit', $item) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
+                    <form action="{{ route('admin.stages-list.destroy', $item) }}" method="POST" style="display:inline-block"
+                          onsubmit="confirmDelete(this);">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm">{{ __('locallang.delete') }}</button>
+                    </form>
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+@endsection
