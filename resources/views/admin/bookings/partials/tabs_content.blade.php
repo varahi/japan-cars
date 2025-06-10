@@ -7,4 +7,8 @@
         @include('admin.bookings.partials.fields_documents')
     </div>
 
+    <div class="tab-pane fade show" id="stages-data" role="tabpanel" aria-labelledby="stages-data-tab">
+        @include('admin.bookings.partials.stages')
+    </div>
+
 </div>

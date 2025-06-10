@@ -9,4 +9,9 @@
            role="tab" aria-controls="additional-data" aria-selected="true">{{ __('locallang.documents') }}
         </a>
     </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="stages-data-tab" data-bs-toggle="tab" href="#stages-data"
+           role="tab" aria-controls="stages-data" aria-selected="true">{{ __('locallang.stages') }}
+        </a>
+    </li>
 </ul>

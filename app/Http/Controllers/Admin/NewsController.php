@@ -21,7 +21,7 @@ class NewsController extends Controller
         private readonly NewsRepository $newsRepository,
         private readonly ValidationService $validationService
     ) {
-        $this->middleware('html.minify');
+        //$this->middleware('html.minify');
     }
 
     /**
