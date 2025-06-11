@@ -3,24 +3,32 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\City;
 use App\Models\StageList;
+use App\Services\StandardSortingService;
 use App\Services\ValidationService;
 use Illuminate\Http\Request;
 
 class StageListController extends Controller
 {
     public function __construct(
-        private readonly ValidationService $validationService
+        private readonly ValidationService $validationService,
+        private readonly StandardSortingService $sortingService,
     ) {
     }
 
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $stages = StageList::all();
+        $sort = $request->input('sort', 'position'); // Default sorting is by position
+        $direction = $request->input('direction', 'asc');
+
+        $query = StageList::query();
+        $sortedQuery = $this->sortingService->sort($query, $sort, $direction);
+        $stages = $sortedQuery->paginate(999);
+
+        //$stages = StageList::all();
         return view('admin.stages_list.index', compact('stages'));
     }
 

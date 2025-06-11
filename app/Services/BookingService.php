@@ -27,62 +27,60 @@ class BookingService
             $stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
             $stageArrivalCitiesIds = $request->input('stage_arrival_cities_ids');
             $stageIntermediateCitiesIds = $request->input('stage_intermediate_cities_ids');
-
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
 
             foreach ($existingStageIds as $key => $id) {
-                if (isset($stageListIds[$key])) {
-                    // Если стадия помечена для удаления
-                    if (isset($isDeleted[$key]) && $isDeleted[$key] == '1') {
-                        $stage = Stage::find($id);
-                        if ($stage) {
-                            if ($stage->image) {
-                                $this->imageUploadService->deleteImage($stage->image);
-                            }
-                            $stage->delete(); // Удалить стадию из базы данных
-                        }
-                    } else {
-                        // Обновление существующей стадии
-                        $stage = Stage::find($id);
-                        if ($stage) {
-                            $stage->update([
-                                'stage_list_id' => $stageListIds[$key], // Убрали 'title'
-                                'departure_city_id' => isset($stageDepartureCitiesIds[$key]) ? $stageDepartureCitiesIds[$key] : null, // Обновление идентификатора города
-                                'arrival_city_id' => isset($stageArrivalCitiesIds[$key]) ? $stageArrivalCitiesIds[$key] : null,
-                                'intermediate_city_id' => isset($stageIntermediateCitiesIds[$key]) ? $stageIntermediateCitiesIds[$key] : null,
-                                'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
-                            ]);
+                $stage = Stage::find($id);
+                if (!$stage) {
+                    continue; // Skip if stage not found
+                }
 
-                            // Обработка изображения
-                            if (isset($stageImages[$key]) && $stageImages[$key]) {
-                                $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
-                                $stage->image = $imagePath;
-                                $stage->save(); // Сохранить в базе данных
-                            }
-                        }
+                // If the stage is marked for deletion
+                if (isset($isDeleted[$key]) && $isDeleted[$key] == '1') {
+                    if ($stage->image) {
+                        $this->imageUploadService->deleteImage($stage->image);
                     }
+                    $stage->delete();
+                    continue; // Next identifier
+                }
+
+                // Updating an existing stage
+                $stage->update([
+                    'stage_list_id' => $stageListIds[$key], // Убрали 'title'
+                    'departure_city_id' => $stageDepartureCitiesIds[$id] ?? null, // Update city id by id
+                    'arrival_city_id' => $stageArrivalCitiesIds[$id] ?? null,
+                    'intermediate_city_id' => $stageIntermediateCitiesIds[$id] ?? null,
+                    'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
+                ]);
+
+                // Image processing
+                if (isset($stageImages[$key]) && $stageImages[$key]) {
+                    $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $id);
+                    $stage->image = $imagePath;
+                    $stage->save(); // Save to database
                 }
             }
 
             // Добавление новых этапов
-            for ($key = 0; $key < count($stageListIds); $key++) {
-                if (isset($isNew[$key]) && $isNew[$key] == '1') { // Проверка, является ли стадия новой
+            foreach ($stageListIds as $stageKey => $stageListId) {
+                if (isset($isNew[$stageKey]) && $isNew[$stageKey] == '1') {
+                    // Проверка, является ли стадия новой
                     // Создание новой стадии
                     $stage = $booking->stages()->create([
-                        'stage_list_id' => $stageListIds[$key], // Убрали 'title'
-                        'departure_city_id' => isset($stageDepartureCitiesIds[$key]) ? $stageDepartureCitiesIds[$key] : null, // Привязка идентификатора города
-                        'arrival_city_id' => isset($stageArrivalCitiesIds[$key]) ? $stageArrivalCitiesIds[$key] : null,
-                        'intermediate_city_id' => isset($stageIntermediateCitiesIds[$key]) ? $stageIntermediateCitiesIds[$key] : null,
-                        'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
+                        'stage_list_id' => $stageListId,
+                        'departure_city_id' => $stageDepartureCitiesIds[0] ?? null,
+                        'arrival_city_id' => $stageArrivalCitiesIds[0] ?? null,
+                        'intermediate_city_id' => $stageIntermediateCitiesIds[0] ?? null,
+                        'date' => isset($stageDates[0]) ? $stageDates[0] : null,
                     ]);
 
                     // Обработка изображения
-                    if (isset($stageImages[$key]) && $stageImages[$key]) {
-                        $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
-                        $stage->image = $imagePath; // Сохраните путь к изображению
-                        $stage->save(); // Сохранить в базе данных
+                    if (isset($stageImages[$stageKey]) && $stageImages[$stageKey]) {
+                        $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $stageKey);
+                        $stage->image = $imagePath; // Сохранить изображение
+                        $stage->save(); // Сохранить в базу данных
                     }
                 }
             }

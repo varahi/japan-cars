@@ -10,6 +10,7 @@
 {{--                        {{ $stage->title }}--}}
                         <span class="stage-title"> ID {{ $stage->id }} -
                             {{ optional($stageLists->firstWhere('id', $stage->stage_list_id))->title ?? __('locallang.select') }}
+                            @if($stage->date) - {{ $stage->date }}@endif
                         </span>
                     </button>
                 </h2>
