@@ -12,7 +12,7 @@ return new class () extends Migration {
     {
         Schema::create('stage_lists', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->integer('position')->default(0); // Позиция по умолчанию
             $table->boolean('is_hidden')->default(false); // Статус активности

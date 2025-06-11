@@ -95,4 +95,5 @@ return [
     'add_stage' => 'Добавить этап',
     'stages' => 'Этапы логистики',
     'select_stage_item' => 'Выбрать из списка этапов',
+    'select_departure_city' => 'Выберите город отправления',
 ];

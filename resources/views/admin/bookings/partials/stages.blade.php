@@ -7,16 +7,23 @@
                             data-bs-target="#collapse-{{ $stage->id }}"
                             aria-expanded="true"
                             aria-controls="collapse-{{ $stage->id }}">
-                        {{ $stage->title }}
+{{--                        {{ $stage->title }}--}}
+                        <span class="stage-title">
+                            {{ optional($stageLists->firstWhere('id', $stage->stage_list_id))->title ?? __('locallang.select') }}
+                        </span>
                     </button>
                 </h2>
+
                 <div id="collapse-{{ $stage->id }}" class="accordion-collapse collapse hide" aria-labelledby="heading-{{ $stage->id }}" data-bs-parent="#accordionStage">
                     <div class="accordion-body">
                         <input type="hidden" name="existing_stage_ids[]" value="{{ $stage->id }}">
 
-                        @include('admin.bookings.partials.stages.title')
-                        @include('admin.bookings.partials.stages.image')
                         @include('admin.bookings.partials.stages.stage_list')
+{{--                        @include('admin.bookings.partials.stages.departure_city')--}}
+                        @include('admin.bookings.partials.stages.image')
+
+                        @include('admin.bookings.partials.stages.title')
+                        <br /><br />
 
                         <button type="button" class="btn btn-danger remove-stage">{{ __('locallang.delete') }}</button>
                     </div>
@@ -26,6 +33,7 @@
     </div>
 </div>
 
+<br />
 <button type="button" class="btn btn-secondary" id="add-stage">{{ __('locallang.add_stage') }}</button>
 
 @include('admin.bookings.partials.js.stage_script')

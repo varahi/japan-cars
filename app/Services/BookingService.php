@@ -9,77 +9,86 @@ use Illuminate\Http\Request;
 class BookingService
 {
     private const PUBLIC_IMAGE_PATH = 'stages';
+    public $stageListIds;
+    public $existingStageIds;
+    public $stageImages;
+    public $stageDepartureCitiesIds;
+    public $isDeleted;
+    public $isNew;
 
     public function __construct(
         private readonly YandexCloudService $yandexCloudService,
         private ImageUploadService $imageUploadService,
+        Request $request
     ) {
+        //        $this->stageListIds = $request->input('stage_list_ids'); //  //stage_departure_cities_ids
+        //        $this->existingStageIds = $request->input('stage_list_ids', []);
+        //        $this->stageImages = $request->file('stage_images');
+        //        $this->stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
+        //        $this->isDeleted = $request->input('is_deleted', []);
+        //        $this->isNew  = $request->input('is_new', []);
     }
 
     public function updateStages(Request $request, Booking $booking)
     {
-        // Checking for the presence of stages
-        if ($request->has('stage_titles') && $request->has('stage_list_ids')) {
-            $stageTitles = $request->input('stage_titles');
+        // Проверка наличия этапов
+        if ($request->has('stage_list_ids')) {
             $stageImages = $request->file('stage_images');
 
             $stageListIds = $request->input('stage_list_ids');
             $existingStageIds = $request->input('existing_stage_ids', []);
-            $isNew = $request->input('is_new', []); // New field to determine if stages are new
+            $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
 
             foreach ($existingStageIds as $key => $id) {
-                if (isset($stageTitles[$key]) && isset($stageListIds[$key])) {
-
-                    // If the stage is marked for deletion
+                if (isset($stageListIds[$key])) {
+                    // Если стадия помечена для удаления
                     if (isset($isDeleted[$key]) && $isDeleted[$key] == '1') {
                         $stage = Stage::find($id);
                         if ($stage) {
                             if ($stage->image) {
                                 $this->imageUploadService->deleteImage($stage->image);
                             }
-                            $stage->delete(); // Delete stage from database
+                            $stage->delete(); // Удалить стадию из базы данных
                         }
                     } else {
-                        // Updating an existing stage
+                        // Обновление существующей стадии
                         $stage = Stage::find($id);
                         if ($stage) {
                             $stage->update([
-                                'title' => $stageTitles[$key],
-                                'stage_list_id' => $stageListIds[$key],
+                                'stage_list_id' => $stageListIds[$key], // Убрали 'title'
                             ]);
 
-                            // Image processing
+                            // Обработка изображения
                             if (isset($stageImages[$key]) && $stageImages[$key]) {
                                 $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
                                 $stage->image = $imagePath;
-                                $stage->save();
+                                $stage->save(); // Сохранить в базе данных
                             }
                         }
                     }
                 }
             }
 
-            // Add new stages
-            for ($key = 0; $key < count($stageTitles); $key++) {
-                if (isset($isNew[$key]) && $isNew[$key] == '1') { // Checking if a stage is new
-                    // Creating a new stage
+            // Добавление новых этапов
+            for ($key = 0; $key < count($stageListIds); $key++) {
+                if (isset($isNew[$key]) && $isNew[$key] == '1') { // Проверка, является ли стадия новой
+                    // Создание новой стадии
                     $stage = $booking->stages()->create([
-                        'title' => $stageTitles[$key],
-                        'stage_list_id' => $stageListIds[$key],
+                        'stage_list_id' => $stageListIds[$key], // Убрали 'title'
                     ]);
 
-                    // Image processing
+                    // Обработка изображения
                     if (isset($stageImages[$key]) && $stageImages[$key]) {
                         $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
-                        $stage->image = $imagePath; // Здесь вы сохраните путь к изображению
-                        $stage->save(); // Save to database
+                        $stage->image = $imagePath; // Сохраните путь к изображению
+                        $stage->save(); // Сохранить в базе данных
                     }
                 }
-
             }
         }
     }
+
 
     public function imageUploader(Request $request)
     {

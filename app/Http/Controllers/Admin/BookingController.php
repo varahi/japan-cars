@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\City;
 use App\Models\StageList;
 use App\Models\User;
 use App\Services\BookingService;
@@ -33,7 +34,19 @@ class BookingController extends Controller
     {
         $booking = new Booking();
         $users = User::role('user')->paginate(9999);
-        return view('admin.bookings.create', compact('booking', 'users'));
+        $stageLists = StageList::all();
+        $stages = $booking->stages;
+        $selectedUser = $booking->user;
+        $cities = City::all();
+
+        return view('admin.bookings.create', compact(
+            'booking',
+            'users',
+            'stageLists',
+            'selectedUser',
+            'stages',
+            'cities'
+        ));
     }
 
     /**
@@ -68,8 +81,16 @@ class BookingController extends Controller
         $stageLists = StageList::all();
         $stages = $booking->stages;
         $selectedUser = $booking->user;
+        $cities = City::all();
 
-        return view('admin.bookings.edit', compact('booking', 'users', 'selectedUser', 'stageLists', 'stages'));
+        return view('admin.bookings.edit', compact(
+            'booking',
+            'users',
+            'selectedUser',
+            'stageLists',
+            'stages',
+            'cities'
+        ));
     }
 
     /**

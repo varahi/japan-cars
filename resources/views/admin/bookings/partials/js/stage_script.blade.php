@@ -26,9 +26,30 @@
                 </h2>
                 <div id="collapse-${newId}" class="accordion-collapse collapse show" aria-labelledby="heading-${newId}" data-bs-parent="#accordionStage">
                     <div class="accordion-body">
+
                         <div class="form-group">
-                            <label>{{ __('locallang.title') }}</label>
-                            <input type="text" class="form-control" name="stage_titles[]" required>
+                            <label>{{ __('locallang.select_stage_item') }}</label>
+                            <select class="form-control" name="stage_list_ids[]" required>
+                                <option value="" disabled selected>{{ __('locallang.select_stage_item') }}</option>
+                                @foreach($stageLists as $stageList)
+                                    <option value="{{ $stageList->id }}">{{ $stageList->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('locallang.select_departure_city') }}</label>
+                            <select class="form-control" name="stage_departure_cities_ids[]">
+                                <option value="" disabled selected>{{ __('locallang.select_departure_city') }}</option>
+                                @foreach($cities as $departureCity)
+                                    <option value="{{ $departureCity->id }}">{{ $departureCity->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <!-- <label>{{ __('locallang.title') }}</label> -->
+                            <input type="hidden" class="form-control" name="stage_titles[]" value="default title">
                             <input type="hidden" name="is_new[]" value="1"> <!-- Новый этап -->
                             <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
                         </div>
@@ -38,20 +59,12 @@
                             <input type="file" class="form-control" name="stage_images[]">
                         </div>
 
-                        <div class="form-group">
-                            <label>{{ __('locallang.select_stage_item') }}</label>
-                            <select class="form-control" name="stage_list_ids[]" required>
-                                <option value="" disabled selected>Выберите список этапов</option>
-                                @foreach($stageLists as $stageList)
-        <option value="{{ $stageList->id }}">{{ $stageList->title }}</option>
-                                @endforeach
-        </select>
-    </div>
-    <button type="button" class="btn btn-danger remove-stage">Удалить</button>
-</div>
-</div>
-</div>
-<hr>
+
+                        <button type="button" class="btn btn-danger remove-stage">Удалить</button>
+                    </div>
+                </div>
+            </div>
+        <hr>
 `;
         container.appendChild(newStageDiv);
 
