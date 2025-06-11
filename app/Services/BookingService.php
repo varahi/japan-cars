@@ -9,33 +9,25 @@ use Illuminate\Http\Request;
 class BookingService
 {
     private const PUBLIC_IMAGE_PATH = 'stages';
-    public $stageListIds;
-    public $existingStageIds;
-    public $stageImages;
-    public $stageDepartureCitiesIds;
-    public $isDeleted;
-    public $isNew;
 
     public function __construct(
         private readonly YandexCloudService $yandexCloudService,
         private ImageUploadService $imageUploadService,
-        Request $request
     ) {
-        //        $this->stageListIds = $request->input('stage_list_ids'); //  //stage_departure_cities_ids
-        //        $this->existingStageIds = $request->input('stage_list_ids', []);
-        //        $this->stageImages = $request->file('stage_images');
-        //        $this->stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
-        //        $this->isDeleted = $request->input('is_deleted', []);
-        //        $this->isNew  = $request->input('is_new', []);
     }
 
     public function updateStages(Request $request, Booking $booking)
     {
         // Проверка наличия этапов
         if ($request->has('stage_list_ids')) {
-            $stageImages = $request->file('stage_images');
 
             $stageListIds = $request->input('stage_list_ids');
+            $stageDates = $request->input('stage_dates');
+            $stageImages = $request->file('stage_images');
+            $stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
+            $stageArrivalCitiesIds = $request->input('stage_arrival_cities_ids');
+            $stageIntermediateCitiesIds = $request->input('stage_intermediate_cities_ids');
+
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
@@ -57,6 +49,10 @@ class BookingService
                         if ($stage) {
                             $stage->update([
                                 'stage_list_id' => $stageListIds[$key], // Убрали 'title'
+                                'departure_city_id' => isset($stageDepartureCitiesIds[$key]) ? $stageDepartureCitiesIds[$key] : null, // Обновление идентификатора города
+                                'arrival_city_id' => isset($stageArrivalCitiesIds[$key]) ? $stageArrivalCitiesIds[$key] : null,
+                                'intermediate_city_id' => isset($stageIntermediateCitiesIds[$key]) ? $stageIntermediateCitiesIds[$key] : null,
+                                'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
                             ]);
 
                             // Обработка изображения
@@ -76,6 +72,10 @@ class BookingService
                     // Создание новой стадии
                     $stage = $booking->stages()->create([
                         'stage_list_id' => $stageListIds[$key], // Убрали 'title'
+                        'departure_city_id' => isset($stageDepartureCitiesIds[$key]) ? $stageDepartureCitiesIds[$key] : null, // Привязка идентификатора города
+                        'arrival_city_id' => isset($stageArrivalCitiesIds[$key]) ? $stageArrivalCitiesIds[$key] : null,
+                        'intermediate_city_id' => isset($stageIntermediateCitiesIds[$key]) ? $stageIntermediateCitiesIds[$key] : null,
+                        'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
                     ]);
 
                     // Обработка изображения
@@ -88,7 +88,6 @@ class BookingService
             }
         }
     }
-
 
     public function imageUploader(Request $request)
     {

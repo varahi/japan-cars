@@ -37,12 +37,34 @@
                             </select>
                         </div>
 
+                        @include('admin.bookings.partials.stages.date')
+
                         <div class="form-group">
                             <label>{{ __('locallang.select_departure_city') }}</label>
                             <select class="form-control" name="stage_departure_cities_ids[]">
                                 <option value="" disabled selected>{{ __('locallang.select_departure_city') }}</option>
                                 @foreach($cities as $departureCity)
                                     <option value="{{ $departureCity->id }}">{{ $departureCity->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('locallang.select_arrival_city') }}</label>
+                            <select class="form-control" name="stage_arrival_cities_ids[]">
+                                <option value="" disabled selected>{{ __('locallang.select_arrival_city') }}</option>
+                                @foreach($cities as $arrivalCity)
+                                    <option value="{{ $arrivalCity->id }}">{{ $arrivalCity->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('locallang.select_intermediate_city') }}</label>
+                            <select class="form-control" name="stage_intermediate_cities_ids[]">
+                                <option value="" disabled selected>{{ __('locallang.select_intermediate_city') }}</option>
+                                @foreach($cities as $intermediateCity)
+                                    <option value="{{ $intermediateCity->id }}">{{ $intermediateCity->title }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -58,7 +80,6 @@
                             <label for="image">{{ __('locallang.image') }}</label>
                             <input type="file" class="form-control" name="stage_images[]">
                         </div>
-
 
                         <button type="button" class="btn btn-danger remove-stage">Удалить</button>
                     </div>
