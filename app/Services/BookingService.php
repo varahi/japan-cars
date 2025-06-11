@@ -22,17 +22,26 @@ class BookingService
             $stageListIds = $request->input('stage_list_ids');
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []); // Новое поле для определения, новые ли стадии
+            $isDeleted = $request->input('is_deleted', []);
 
             // Обновляем существующие этапы
             foreach ($existingStageIds as $key => $id) {
                 if (isset($stageTitles[$key]) && isset($stageListIds[$key])) {
-                    // Обновление существующего этапа
-                    $stage = Stage::find($id);
-                    if ($stage) {
-                        $stage->update([
-                            'title' => $stageTitles[$key],
-                            'stage_list_id' => $stageListIds[$key],
-                        ]);
+                    // Если стадия помечена для удаления
+                    if (isset($isDeleted[$key]) && $isDeleted[$key] == '1') {
+                        $stage = Stage::find($id);
+                        if ($stage) {
+                            $stage->delete(); // Удаляем стадию из базы данных
+                        }
+                    } else {
+                        // Обновление существующего этапа
+                        $stage = Stage::find($id);
+                        if ($stage) {
+                            $stage->update([
+                                'title' => $stageTitles[$key],
+                                'stage_list_id' => $stageListIds[$key],
+                            ]);
+                        }
                     }
                 }
             }

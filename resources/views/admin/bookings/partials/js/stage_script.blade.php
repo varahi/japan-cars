@@ -1,0 +1,62 @@
+<script>
+    // Обработчик для кнопок удаления на существующих этапах
+    document.querySelectorAll('.remove-stage').forEach(button => {
+        button.addEventListener('click', function() {
+            const stageEntry = button.closest('.accordion-item');
+            const hiddenInput = stageEntry.querySelector('.is_deleted'); // Находим скрытое поле
+            if (hiddenInput) {
+                hiddenInput.value = '1'; // Устанавливаем значение для отметки о удалении
+            }
+            // Скрываем аккордеон элемент
+            stageEntry.style.display = 'none'; // Если хотите просто скрыть
+            // stageEntry.remove(); // Или используете, чтобы полностью удалить из DOM
+        });
+    });
+
+    document.getElementById('add-stage').addEventListener('click', function() {
+        const container = document.getElementById('stage-inline-container');
+        const newStageDiv = document.createElement('div');
+        const newId = Date.now(); // Используем уникальный идентификатор для новых этапов
+        newStageDiv.innerHTML = `
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading-${newId}">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-${newId}" aria-expanded="true" aria-controls="collapse-${newId}">
+                        Новый этап
+                    </button>
+                </h2>
+                <div id="collapse-${newId}" class="accordion-collapse collapse show" aria-labelledby="heading-${newId}" data-bs-parent="#accordionStage">
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <label>{{ __('locallang.title') }}</label>
+                            <input type="text" class="form-control" name="stage_titles[]" required>
+                            <input type="hidden" name="is_new[]" value="1"> <!-- Новый этап -->
+                            <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('locallang.select_stage_item') }}</label>
+                            <select class="form-control" name="stage_list_ids[]" required>
+                                <option value="">Выберите список этапов</option>
+                                @foreach($stageLists as $stageList)
+        <option value="{{ $stageList->id }}">{{ $stageList->title }}</option>
+                                @endforeach
+        </select>
+    </div>
+    <button type="button" class="btn btn-danger remove-stage">Удалить</button>
+</div>
+</div>
+</div>
+<hr>
+`;
+        container.appendChild(newStageDiv);
+
+        // Обработчик для удаления записи
+        newStageDiv.querySelector('.remove-stage').addEventListener('click', function() {
+            const hiddenInput = newStageDiv.querySelector('.is_deleted');
+            if (hiddenInput) {
+                hiddenInput.value = '1';
+            }
+            newStageDiv.style.display = 'none'; // Скрыть новый элемент
+            // newStageDiv.remove(); // Или удалить сам элемент из DOM
+        });
+    });
+</script>
