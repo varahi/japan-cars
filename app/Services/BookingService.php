@@ -8,52 +8,75 @@ use Illuminate\Http\Request;
 
 class BookingService
 {
+    private const PUBLIC_IMAGE_PATH = 'stages';
+
     public function __construct(
         private readonly YandexCloudService $yandexCloudService,
+        private ImageUploadService $imageUploadService,
     ) {
     }
 
     public function updateStages(Request $request, Booking $booking)
     {
-
-        // Проверка наличия этапов
+        // Checking for the presence of stages
         if ($request->has('stage_titles') && $request->has('stage_list_ids')) {
             $stageTitles = $request->input('stage_titles');
+            $stageImages = $request->file('stage_images');
+
             $stageListIds = $request->input('stage_list_ids');
             $existingStageIds = $request->input('existing_stage_ids', []);
-            $isNew = $request->input('is_new', []); // Новое поле для определения, новые ли стадии
+            $isNew = $request->input('is_new', []); // New field to determine if stages are new
             $isDeleted = $request->input('is_deleted', []);
 
-            // Обновляем существующие этапы
             foreach ($existingStageIds as $key => $id) {
                 if (isset($stageTitles[$key]) && isset($stageListIds[$key])) {
-                    // Если стадия помечена для удаления
+
+                    // If the stage is marked for deletion
                     if (isset($isDeleted[$key]) && $isDeleted[$key] == '1') {
                         $stage = Stage::find($id);
                         if ($stage) {
-                            $stage->delete(); // Удаляем стадию из базы данных
+                            if ($stage->image) {
+                                $this->imageUploadService->deleteImage($stage->image);
+                            }
+                            $stage->delete(); // Delete stage from database
                         }
                     } else {
-                        // Обновление существующего этапа
+                        // Updating an existing stage
                         $stage = Stage::find($id);
                         if ($stage) {
                             $stage->update([
                                 'title' => $stageTitles[$key],
                                 'stage_list_id' => $stageListIds[$key],
                             ]);
+
+                            // Image processing
+                            if (isset($stageImages[$key]) && $stageImages[$key]) {
+                                $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
+                                $stage->image = $imagePath;
+                                $stage->save();
+                            }
                         }
                     }
                 }
             }
 
-            // Добавляем новые этапы
+            // Add new stages
             for ($key = 0; $key < count($stageTitles); $key++) {
-                if (isset($isNew[$key]) && $isNew[$key] == '1') { // Проверяем, новый ли этап
-                    $booking->stages()->create([
+                if (isset($isNew[$key]) && $isNew[$key] == '1') { // Checking if a stage is new
+                    // Creating a new stage
+                    $stage = $booking->stages()->create([
                         'title' => $stageTitles[$key],
                         'stage_list_id' => $stageListIds[$key],
                     ]);
+
+                    // Image processing
+                    if (isset($stageImages[$key]) && $stageImages[$key]) {
+                        $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $key);
+                        $stage->image = $imagePath; // Здесь вы сохраните путь к изображению
+                        $stage->save(); // Save to database
+                    }
                 }
+
             }
         }
     }

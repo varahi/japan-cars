@@ -32,10 +32,16 @@
                             <input type="hidden" name="is_new[]" value="1"> <!-- Новый этап -->
                             <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
                         </div>
+
+                        <div class="form-group">
+                            <label for="image">{{ __('locallang.image') }}</label>
+                            <input type="file" class="form-control" name="stage_images[]">
+                        </div>
+
                         <div class="form-group">
                             <label>{{ __('locallang.select_stage_item') }}</label>
                             <select class="form-control" name="stage_list_ids[]" required>
-                                <option value="">Выберите список этапов</option>
+                                <option value="" disabled selected>Выберите список этапов</option>
                                 @foreach($stageLists as $stageList)
         <option value="{{ $stageList->id }}">{{ $stageList->title }}</option>
                                 @endforeach
