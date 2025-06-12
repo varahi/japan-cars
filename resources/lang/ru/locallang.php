@@ -97,5 +97,7 @@ return [
     'select_stage_item' => 'Выбрать из списка этапов',
     'select_departure_city' => 'Выберите город отправления',
     'select_arrival_city' => 'Выберите город прибытия',
-    'select_intermediate_city' => 'Выберите промежуточный город'
+    'select_intermediate_city' => 'Выберите промежуточный город',
+    'delete_image' => 'Удалить изображение',
+    'delete_file' => 'Удалить файл'
 ];

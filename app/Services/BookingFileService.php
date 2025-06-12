@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Http\Request;
+
+class BookingFileService
+{
+    public function __construct(
+        private readonly YandexCloudService $yandexCloudService,
+    ) {
+    }
+
+    public function uploadFiles(Request $request)
+    {
+        $validated = [];
+
+        $filesToUpload = [
+            'documents_scans',
+            'broker_agreement',
+            'passport',
+            'inn',
+            'invoice_payment',
+            'payment_receipt',
+            'signed_agreement',
+        ];
+
+        foreach ($filesToUpload as $fileKey) {
+            if ($request->hasFile($fileKey)) {
+                $validated[$fileKey] = $this->yandexCloudService->uploadYandexCloudFile($request, $fileKey);
+            }
+        }
+
+        return $validated;
+    }
+
+    public function deleteFiles(Request $request, $model)
+    {
+
+        $filesToDelete = [
+            'delete_documents_scans' => 'documents_scans',
+            'delete_broker_agreement' => 'broker_agreement',
+            'delete_passport' => 'passport',
+            'delete_inn' => 'inn',
+            'delete_invoice_payment' => 'invoice_payment',
+            'delete_payment_receipt' => 'payment_receipt',
+            'delete_signed_agreement' => 'signed_agreement',
+        ];
+
+        foreach ($filesToDelete as $requestKey => $modelKey) {
+            if ($request->has($requestKey) && $request->$requestKey == '1') {
+                // Check if the file exists in the model
+                if ($model->$modelKey) {
+                    $this->yandexCloudService->deleteYandexCloudFile($model->$modelKey);
+                    $model->$modelKey = null;
+                }
+            }
+        }
+    }
+}

@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\City;
 use App\Models\StageList;
 use App\Models\User;
+use App\Services\BookingFileService;
 use App\Services\BookingService;
 use Illuminate\Http\Request;
 use App\Enums\EntityType;
@@ -15,6 +16,7 @@ class BookingController extends Controller
 {
     public function __construct(
         private BookingService $bookingService,
+        private BookingFileService $bookingFileService
     ) {
     }
 
@@ -57,7 +59,7 @@ class BookingController extends Controller
     {
         $validated = $this->getValidatedForStore($request);
         $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
-        $validatedFiles = $this->bookingService->imageUploader($request);
+        $validatedFiles = $this->bookingFileService->uploadFiles($request);
         $validated = array_merge($validated, $validatedFiles);
 
         Booking::create($validated);
@@ -102,7 +104,8 @@ class BookingController extends Controller
 
         $validated = $this->getValidatedForUpdate($request);
         $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
-        $validatedFiles = $this->bookingService->imageUploader($request);
+        $validatedFiles =  $this->bookingFileService->uploadFiles($request);
+        $this->bookingFileService->deleteFiles($request, $booking);
         $validated = array_merge($validated, $validatedFiles);
         $booking->update($validated);
 

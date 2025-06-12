@@ -25,4 +25,9 @@ class YandexCloudService
         // Get file url
         return $url;
     }
+
+    public function deleteYandexCloudFile($path)
+    {
+        return Storage::disk('yandex')->delete($path);
+    }
 }
