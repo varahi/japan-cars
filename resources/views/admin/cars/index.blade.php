@@ -14,20 +14,30 @@
 
     <table class="table table-bordered table-hover">
         <tr>
+            <th>{{ __('locallang.id')  }}</th>
             <th>{{ __('locallang.brand')  }}</th>
             <th>{{ __('locallang.model')  }}</th>
             <th>{{ __('locallang.vin_number')  }}</th>
             <th>{{ __('locallang.price')  }}</th>
+            <th>{{ __('locallang.image')  }}</th>
             <th>{{ __('locallang.is_hidden')  }}</th>
             <th>{{ __('locallang.position')  }}</th>
             <th>{{ __('locallang.actions')  }}</th>
         </tr>
         @foreach($cars as $car)
             <tr @if($car->is_hidden) style="background-color: #dadada;" @endif>
+                <td>{{ $car->id }}</td>
                 <td>{{ $car->brand }}</td>
                 <td>{{ $car->model }}</td>
                 <td>{{ $car->vin_number }}</td>
                 <td>{{ $car->price }}</td>
+                <td>
+                    @if(isset($car->image))
+                        @if ($car->image)
+                            <img src="{{ asset('/storage/' . $car->image) }}" alt="{{ $car->brand }}" class="img-thumbnail" style="max-height: 100px;">
+                        @endif
+                    @endif
+                </td>
                 <td>{{ $car->is_hidden }}</td>
                 <td>{{ $car->position }}</td>
                 <td>
