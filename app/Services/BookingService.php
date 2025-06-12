@@ -37,7 +37,6 @@ class BookingService
             $newStageDates = $request->input('new_stage_dates');
             $newStageImages = $request->file('new_stage_images');
 
-
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
@@ -67,7 +66,7 @@ class BookingService
                 ]);
 
                 // Image processing
-                if (isset($stageImages[$key]) && $stageImages[$key]) {
+                if (isset($stageImages[$id]) && $stageImages[$id]) {
                     $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $id);
                     $stage->image = $imagePath;
                     $stage->save(); // Save to database

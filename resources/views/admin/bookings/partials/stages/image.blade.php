@@ -1,6 +1,6 @@
 <div class="form-group">
     <label>{{ __('locallang.image') }}</label>
-    <input type="file" class="form-control" name="stage_images[]" value="{{ $stage->image }}">
+    <input type="file" class="form-control" name="stage_images[{{ $stage->id }}]" value="{{ $stage->image }}">
 </div>
 
 @if(isset($stage->image))

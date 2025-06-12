@@ -16,8 +16,8 @@
 </div>
 
 <div class="form-group">
-    <label for="position">{{ __('locallang.position') }}</label> *
-    <input type="number" name="position" id="position" value="{{ old('position', $city->position ?? '0') }}"
+{{--    <label for="position">{{ __('locallang.position') }}</label> *--}}
+    <input type="hidden" name="position" id="position" value="0"
            style="max-width: 100px;"
            class="form-control" required>
 </div>

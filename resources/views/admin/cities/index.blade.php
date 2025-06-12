@@ -13,8 +13,9 @@
         <tr>
             <th>ID</th>
             <th>{{ __('locallang.title')  }}</th>
+            <th>{{ __('locallang.slug')  }}</th>
             <th>{{ __('locallang.is_hidden')  }}</th>
-            <th>{{ __('locallang.position')  }}</th>
+{{--            <th>{{ __('locallang.position')  }}</th>--}}
             <th>{{ __('locallang.actions')  }}</th>
         </tr>
         </thead>
@@ -24,7 +25,8 @@
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->title }}</td>
                 <td>{{ $item->slug }}</td>
-                <td>{{ $item->position }}</td>
+                <td>{{ $item->is_hidden }}</td>
+{{--                <td>{{ $item->position }}</td>--}}
                 <td>
                     <a href="{{ route('admin.cities.show', $item) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
                     <a href="{{ route('admin.cities.edit', $item) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
