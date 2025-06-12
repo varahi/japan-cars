@@ -34,10 +34,11 @@ class BookingController extends Controller
     {
         $booking = new Booking();
         $users = User::role('user')->paginate(9999);
-        $stageLists = StageList::all();
+        //$stageLists = StageList::all();
+        $stageLists = StageList::orderBy('position', 'asc')->get();
         $stages = $booking->stages;
         $selectedUser = $booking->user;
-        $cities = City::all();
+        $cities = City::orderBy('title', 'asc')->get();
 
         return view('admin.bookings.create', compact(
             'booking',
@@ -78,10 +79,10 @@ class BookingController extends Controller
     public function edit(Booking $booking)
     {
         $users = User::role('user')->paginate(9999);
-        $stageLists = StageList::all();
+        $stageLists = StageList::orderBy('position', 'asc')->get();
         $stages = $booking->stages;
         $selectedUser = $booking->user;
-        $cities = City::all();
+        $cities = City::orderBy('title', 'asc')->get();
 
         return view('admin.bookings.edit', compact(
             'booking',

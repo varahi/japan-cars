@@ -22,11 +22,22 @@ class BookingService
         if ($request->has('stage_list_ids')) {
 
             $stageListIds = $request->input('stage_list_ids');
-            $stageDates = $request->input('stage_dates');
-            $stageImages = $request->file('stage_images');
+
+            // input arrays for exiting stage
             $stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
             $stageArrivalCitiesIds = $request->input('stage_arrival_cities_ids');
             $stageIntermediateCitiesIds = $request->input('stage_intermediate_cities_ids');
+            $stageDates = $request->input('stage_dates');
+            $stageImages = $request->file('stage_images');
+
+            // input arrays for new stage
+            $newStageDepartureCitiesIds = $request->input('new_stage_departure_cities_ids');
+            $newStageArrivalCitiesIds = $request->input('new_stage_arrival_cities_ids');
+            $newStageIntermediateCitiesIds = $request->input('new_stage_intermediate_cities_ids');
+            $newStageDates = $request->input('new_stage_dates');
+            $newStageImages = $request->file('new_stage_images');
+
+
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
@@ -63,25 +74,29 @@ class BookingService
                 }
             }
 
-            // Добавление новых этапов
+            // Add new stages
+            $index = 0;
             foreach ($stageListIds as $stageKey => $stageListId) {
-                if (isset($isNew[$stageKey]) && $isNew[$stageKey] == '1') {
-                    // Проверка, является ли стадия новой
-                    // Создание новой стадии
+
+                if (isset($isNew[$stageKey]) && $isNew[$stageKey] == '1') { // Check if stage a new
+                    // Creation a new stage
                     $stage = $booking->stages()->create([
                         'stage_list_id' => $stageListId,
-                        'departure_city_id' => $stageDepartureCitiesIds[0] ?? null,
-                        'arrival_city_id' => $stageArrivalCitiesIds[0] ?? null,
-                        'intermediate_city_id' => $stageIntermediateCitiesIds[0] ?? null,
-                        'date' => isset($stageDates[0]) ? $stageDates[0] : null,
+                        'departure_city_id' => $newStageDepartureCitiesIds[$index] ?? null,
+                        'arrival_city_id' => $newStageArrivalCitiesIds[$index] ?? null,
+                        'intermediate_city_id' => $newStageIntermediateCitiesIds[$index] ?? null,
+                        'date' => isset($newStageImages[$index]) ? $newStageDates[$index] : null,
+
                     ]);
 
-                    // Обработка изображения
-                    if (isset($stageImages[$stageKey]) && $stageImages[$stageKey]) {
-                        $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $stageKey);
-                        $stage->image = $imagePath; // Сохранить изображение
-                        $stage->save(); // Сохранить в базу данных
+                    // Image processing
+                    if (isset($newStageImages[$index]) && $newStageImages[$index]) {
+                        $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'new_stage_images.' . $index);
+                        $stage->image = $imagePath;
+                        $stage->save();
                     }
+
+                    $index++;
                 }
             }
         }

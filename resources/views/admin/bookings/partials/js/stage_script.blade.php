@@ -37,11 +37,16 @@
                             </select>
                         </div>
 
-                        @include('admin.bookings.partials.stages.date')
+                        <div class="form-group">
+                            <label for="date">{{ __('locallang.date')  }}</label>
+                            <input type="date" name="new_stage_dates[]" value="{{ old('new_stage_dates', $stage?->date ?? '') }}" class="form-control" style="max-width: 200px;">
+                                @error('date') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
 
                         <div class="form-group">
                             <label>{{ __('locallang.select_departure_city') }}</label>
-                            <select class="form-control" name="stage_departure_cities_ids[]">
+                            <select class="form-control" name="new_stage_departure_cities_ids[]">
                                 <option value="" disabled selected>{{ __('locallang.select_departure_city') }}</option>
                                 @foreach($cities as $departureCity)
                                     <option value="{{ $departureCity->id }}">{{ $departureCity->title }}</option>
@@ -51,7 +56,7 @@
 
                         <div class="form-group">
                             <label>{{ __('locallang.select_arrival_city') }}</label>
-                            <select class="form-control" name="stage_arrival_cities_ids[]">
+                            <select class="form-control" name="new_stage_arrival_cities_ids[]">
                                 <option value="" disabled selected>{{ __('locallang.select_arrival_city') }}</option>
                                 @foreach($cities as $arrivalCity)
                                     <option value="{{ $arrivalCity->id }}">{{ $arrivalCity->title }}</option>
@@ -61,7 +66,7 @@
 
                         <div class="form-group">
                             <label>{{ __('locallang.select_intermediate_city') }}</label>
-                            <select class="form-control" name="stage_intermediate_cities_ids[]">
+                            <select class="form-control" name="new_stage_intermediate_cities_ids[]">
                                 <option value="" disabled selected>{{ __('locallang.select_intermediate_city') }}</option>
                                 @foreach($cities as $intermediateCity)
                                     <option value="{{ $intermediateCity->id }}">{{ $intermediateCity->title }}</option>
@@ -78,7 +83,7 @@
 
                         <div class="form-group">
                             <label for="image">{{ __('locallang.image') }}</label>
-                            <input type="file" class="form-control" name="stage_images[]">
+                            <input type="file" class="form-control" name="new_stage_images[]">
                         </div>
 
                         <button type="button" class="btn btn-danger remove-stage">Удалить</button>
