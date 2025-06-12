@@ -37,5 +37,9 @@
 </div>
 
 @if ($user->avatar)
-    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="max-width: 260px;"><br /><br />
+    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="img-thumbnail" style="max-width: 260px;">
+    <div class="form-group">
+        <label for="delete_avatar">{{ __('locallang.delete_image') }}</label><br />
+        <input type="checkbox" name="delete_avatar" id="delete_avatar" value="1">
+    </div>
 @endif

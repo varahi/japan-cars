@@ -13,7 +13,7 @@ use App\Models\Category;
 
 class NewsController extends Controller
 {
-    private const PUBLIC_IMAGE_PATH = 'images';
+    private const PUBLIC_IMAGE_PATH = 'news';
 
     public function __construct(
         private SeoService $seoService,

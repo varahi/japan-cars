@@ -24,6 +24,7 @@ class BookingService
             $existingStageIds = $request->input('existing_stage_ids', []);
             $isNew = $request->input('is_new', []);
             $isDeleted = $request->input('is_deleted', []);
+            $deleteImage = $request->input('delete_images', []);
 
             // input arrays for exiting stage
             $stageDepartureCitiesIds = $request->input('stage_departure_cities_ids');
@@ -52,6 +53,14 @@ class BookingService
                     }
                     $stage->delete();
                     continue; // Next identifier
+                }
+
+                // If the image is marked for deletion
+                if (isset($deleteImage[$id]) && $deleteImage[$id] == '1') {
+                    if ($stage->image) {
+                        $this->imageUploadService->deleteImage($stage->image); // Удаляем изображение
+                    }
+                    $stage->image = null;
                 }
 
                 // Updating an existing stage
