@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
-    private const PUBLIC_IMAGE_PATH = 'images';
+    private const PUBLIC_IMAGE_PATH = 'cars';
 
     public function __construct(
         private SeoService $seoService,
@@ -91,6 +91,13 @@ class CarController extends Controller
 
         $validated = $this->getValidatedForUpdate($request, $car);
         $validated = $this->validationService->transformHiddenField($validated);
+
+        if ($request->has('delete_image') && $request->delete_image == '1') {
+            if ($car->image) {
+                $this->imageUploadService::deleteImage($car->image);
+                $car->image = null;
+            }
+        }
 
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $car, self::PUBLIC_IMAGE_PATH, 'image');

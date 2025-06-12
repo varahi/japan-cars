@@ -30,5 +30,9 @@
 @if(isset($page->image))
     @if ($page->image)
         <img src="{{ $page->image_url }}" alt="{{ $page->name }}" class="img-thumbnail" style="max-width: 640px;">
+        <div class="form-group">
+            <label for="delete_image">{{ __('locallang.delete_image') }}</label><br />
+            <input type="checkbox" name="delete_image" id="delete_image" value="1">
+        </div>
     @endif
 @endif
