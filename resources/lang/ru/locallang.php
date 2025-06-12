@@ -60,7 +60,7 @@ return [
     'select_user' => 'Выберите пользователя',
     'users' => 'Пользователи',
     'inn' => 'ИНН',
-    'select' => 'Выберите',
+    'select' => 'Пожалуйста выберите',
     'registration_type' => 'Тип регистрации',
     'individual' => 'Физическое лицо',
     'legal' => 'Юридическое лицо',
@@ -92,4 +92,12 @@ return [
     'city' => 'Город',
     'stages_list' => 'Элемент этапа',
     'add_stages_list' => 'Добавить элемент этапа',
+    'add_stage' => 'Добавить этап',
+    'stages' => 'Этапы логистики',
+    'select_stage_item' => 'Выбрать из списка этапов',
+    'select_departure_city' => 'Выберите город отправления',
+    'select_arrival_city' => 'Выберите город прибытия',
+    'select_intermediate_city' => 'Выберите промежуточный город',
+    'delete_image' => 'Удалить изображение',
+    'delete_file' => 'Удалить файл'
 ];

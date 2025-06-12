@@ -21,9 +21,11 @@
                 @include('admin.bookings.partials.tabs_content', ['model' => $booking])
             </div>
         </div>
+
         <div class="button-block">
             <button type="submit" class="btn btn-primary">{{ __('locallang.update') }}</button>
             <a href="{{ route('admin.bookings.index') }}" class="btn btn-secondary">{{ __('locallang.cancel') }}</a>
         </div>
     </form>
+
 @endsection

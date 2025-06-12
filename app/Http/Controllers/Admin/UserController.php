@@ -91,6 +91,14 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $validated = $this->getValidatedForUpdate($request); // Validation and update
+
+        if ($request->has('delete_avatar') && $request->delete_avatar == '1') {
+            if ($user->avatar) {
+                $this->imageUploadService::deleteImage($user->avatar);
+                $user->avatar = null;
+            }
+        }
+
         if ($request->hasFile('avatar')) {
             $validated['avatar'] = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
         }

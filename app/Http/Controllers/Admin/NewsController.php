@@ -13,7 +13,7 @@ use App\Models\Category;
 
 class NewsController extends Controller
 {
-    private const PUBLIC_IMAGE_PATH = 'images';
+    private const PUBLIC_IMAGE_PATH = 'news';
 
     public function __construct(
         private SeoService $seoService,
@@ -21,7 +21,7 @@ class NewsController extends Controller
         private readonly NewsRepository $newsRepository,
         private readonly ValidationService $validationService
     ) {
-        $this->middleware('html.minify');
+        //$this->middleware('html.minify');
     }
 
     /**
@@ -100,6 +100,13 @@ class NewsController extends Controller
     {
         $validated = $this->getValidatedForUpdate($request, $news);
         $validated = $this->validationService->transformHiddenField($validated);
+
+        if ($request->has('delete_image') && $request->delete_image == '1') {
+            if ($news->image) {
+                $this->imageUploadService::deleteImage($news->image);
+                $news->image = null;
+            }
+        }
 
         if ($request->hasFile('image')) {
             $validated['image'] = $this->imageUploadService->uploadImage($request, $news, self::PUBLIC_IMAGE_PATH, 'image');

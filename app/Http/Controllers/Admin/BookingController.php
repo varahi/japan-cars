@@ -4,19 +4,19 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use App\Models\Car;
+use App\Models\City;
+use App\Models\StageList;
 use App\Models\User;
-use App\Services\ImageUploadService;
-use App\Services\YandexCloudService;
+use App\Services\BookingFileService;
+use App\Services\BookingService;
 use Illuminate\Http\Request;
 use App\Enums\EntityType;
 
 class BookingController extends Controller
 {
-    private const PUBLIC_IMAGE_PATH = 'bookings';
-
     public function __construct(
-        private readonly YandexCloudService $yandexCloudService
+        private BookingService $bookingService,
+        private BookingFileService $bookingFileService
     ) {
     }
 
@@ -36,7 +36,20 @@ class BookingController extends Controller
     {
         $booking = new Booking();
         $users = User::role('user')->paginate(9999);
-        return view('admin.bookings.create', compact('booking', 'users'));
+        //$stageLists = StageList::all();
+        $stageLists = StageList::orderBy('position', 'asc')->get();
+        $stages = $booking->stages;
+        $selectedUser = $booking->user;
+        $cities = City::orderBy('title', 'asc')->get();
+
+        return view('admin.bookings.create', compact(
+            'booking',
+            'users',
+            'stageLists',
+            'selectedUser',
+            'stages',
+            'cities'
+        ));
     }
 
     /**
@@ -44,11 +57,9 @@ class BookingController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-
         $validated = $this->getValidatedForStore($request);
         $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
-        $validatedFiles = $this->imageUploader($request);
+        $validatedFiles = $this->bookingFileService->uploadFiles($request);
         $validated = array_merge($validated, $validatedFiles);
 
         Booking::create($validated);
@@ -70,9 +81,19 @@ class BookingController extends Controller
     public function edit(Booking $booking)
     {
         $users = User::role('user')->paginate(9999);
+        $stageLists = StageList::orderBy('position', 'asc')->get();
+        $stages = $booking->stages;
         $selectedUser = $booking->user;
+        $cities = City::orderBy('title', 'asc')->get();
 
-        return view('admin.bookings.edit', compact('booking', 'users', 'selectedUser'));
+        return view('admin.bookings.edit', compact(
+            'booking',
+            'users',
+            'selectedUser',
+            'stageLists',
+            'stages',
+            'cities'
+        ));
     }
 
     /**
@@ -80,12 +101,16 @@ class BookingController extends Controller
      */
     public function update(Request $request, Booking $booking)
     {
+
         $validated = $this->getValidatedForUpdate($request);
         $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
-        $validatedFiles = $this->imageUploader($request);
+        $validatedFiles =  $this->bookingFileService->uploadFiles($request);
+        $this->bookingFileService->deleteFiles($request, $booking);
         $validated = array_merge($validated, $validatedFiles);
-
         $booking->update($validated);
+
+        // Update Stages
+        $this->bookingService->updateStages($request, $booking);
 
         return redirect()->route('admin.bookings.index')->with('success', __('messages.updated_successfully'));
     }
@@ -97,48 +122,6 @@ class BookingController extends Controller
     {
         $booking->delete();
         return redirect()->route('admin.bookings.index')->with('success', __('messages.deleted_successfully'));
-    }
-
-    private function imageUploader(Request $request): array
-    {
-        $validated = [];
-
-        if ($request->hasFile('documents_scans')) {
-            //$validated['documents_scans'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'documents_scans');
-            $validated['documents_scans'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'documents_scans');
-        }
-
-        if ($request->hasFile('broker_agreement')) {
-            //$validated['broker_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'broker_agreement');
-            $validated['broker_agreement'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'broker_agreement');
-        }
-
-        if ($request->hasFile('passport')) {
-            //$validated['passport'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'passport');
-            $validated['passport'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'passport');
-        }
-
-        if ($request->hasFile('inn')) {
-            //$validated['inn'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'inn');
-            $validated['inn'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'inn');
-        }
-
-        if ($request->hasFile('invoice_payment')) {
-            //$validated['invoice_payment'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'invoice_payment');
-            $validated['invoice_payment'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'invoice_payment');
-        }
-
-        if ($request->hasFile('payment_receipt')) {
-            //$validated['payment_receipt'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'payment_receipt');
-            $validated['payment_receip'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'payment_receipt');
-        }
-
-        if ($request->hasFile('signed_agreement')) {
-            //$validated['signed_agreement'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'signed_agreement');
-            $validated['signed_agreement'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'signed_agreement');
-        }
-
-        return $validated;
     }
 
     private function getBaseValidationRules(): array
