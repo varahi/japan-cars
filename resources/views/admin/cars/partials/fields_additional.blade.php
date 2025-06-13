@@ -7,7 +7,8 @@
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.purchase_date')  }}</label>
-    <input type="datetime-local" name="purchase_date" value="{{ old('purchase_date', $car?->purchase_date ?? '') }}" class="form-control">
+    <input type="datetime-local" name="purchase_date" value="{{ old('purchase_date', $car?->purchase_date ?? '') }}"
+           class="form-control date-calendar">
     @error('purchase_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
@@ -33,13 +34,13 @@
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.loading_date')  }}</label>
-    <input type="datetime-local" name="loading_date" value="{{ old('loading_date', $car?->loading_date ?? '') }}" class="form-control">
+    <input type="datetime-local" name="loading_date" value="{{ old('loading_date', $car?->loading_date ?? '') }}" class="form-control date-calendar">
     @error('loading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.unloading_date')  }}</label>
-    <input type="datetime-local" name="unloading_date" value="{{ old('unloading_date', $car?->unloading_date ?? '') }}" class="form-control">
+    <input type="datetime-local" name="unloading_date" value="{{ old('unloading_date', $car?->unloading_date ?? '') }}" class="form-control date-calendar">
     @error('unloading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
@@ -50,5 +51,5 @@
 
 <div class="form-group">
     <label for="auction">{{ __('locallang.transport_type')  }}</label>
-    <input type="text" name="transport_type" id="transport_type" value="{{ old('transport_type', $car->transport_type ?? '') }}" class="form-control">
+    <input type="text" name="transport_type" id="transport_type" value="{{ old('transport_type', $car->transport_type ?? '') }}" class="form-control date-calendar">
 </div>

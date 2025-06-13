@@ -23,7 +23,8 @@ class SitePageComposer
         $direction = $this->request->input('direction', 'asc');
 
         // Get basic query
-        $query = Page::query();
+        //$query = Page::query();
+        $query = Page::where('is_hidden', 0);
         $sortedQuery = $this->sortingService->sort($query, $sort, $direction);
         $sitePages = $sortedQuery->paginate(self::ITEMS_PER_PAGE);
         //$sitePages = Page::latest()->take(12)->get();

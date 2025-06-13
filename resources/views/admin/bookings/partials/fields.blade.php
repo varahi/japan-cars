@@ -1,6 +1,6 @@
 <div class="form-group">
     <label for="date">{{ __('locallang.date')  }}</label>
-    <input type="datetime-local" name="date" value="{{ old('date', $booking?->date ?? '') }}" class="form-control" required>
+    <input type="datetime-local" name="date" value="{{ old('date', $booking?->date ?? '') }}" class="form-control date-calendar" required>
     @error('date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
