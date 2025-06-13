@@ -13,4 +13,5 @@ return [
     'updated_successfully' => 'Запись успешно обновлена',
     'created_successfully' => 'Запись успешно создана',
     'deleted_successfully' => 'Запись успешно удалена',
+    'profile_updated_successfully' => 'Профиль успешно обновлен'
 ];

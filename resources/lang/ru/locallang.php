@@ -100,5 +100,11 @@ return [
     'select_intermediate_city' => 'Выберите промежуточный город',
     'delete_image' => 'Удалить изображение',
     'delete_file' => 'Удалить файл',
-    'id' => 'ID'
+    'id' => 'ID',
+    'new_password' => 'Новый пароль',
+    'confirm_new_password' => 'Подтвердите новый пароль',
+    'leave_blank' => 'Оставьте поле пустым, если не хотите менять',
+    'edit_profile' => 'Редактировать профиль',
+    'update_profile' => 'Обновить профиль',
+    'create_user' => 'Создать пользователя',
 ];

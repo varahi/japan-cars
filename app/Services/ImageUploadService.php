@@ -12,8 +12,8 @@ class ImageUploadService
     public function uploadImage(Request $request, $model, $path, $key)
     {
         // Delete the old image if it exists
-        if ($model->image) {
-            Storage::disk(self::PUBLIC_IMAGE_FOLDER)->delete($model->image);
+        if ($model->$key) {
+            Storage::disk(self::PUBLIC_IMAGE_FOLDER)->delete($model->$key);
         }
 
         // Load a new image and return the path
