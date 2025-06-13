@@ -29,4 +29,5 @@ return [
     'site_content' => 'КОНТЕНТ САЙТА',
     'cities' => 'Города',
     'stages-list' => 'Список этапов',
+    'contacts' => 'Контакты',
 ];

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CarController;
+use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\UserController;
@@ -90,4 +91,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 // Stage Lists
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('stages-list', StageListController::class);
+});
+
+// Contacts
+Route::get('/admin/contacts', [ContactController::class, 'index'])->name('admin.contacts.index');
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::delete('/admin/contact/delete/{contact}', [ContactController::class, 'destroy'])->name('admin.contacts.destroy');
 });

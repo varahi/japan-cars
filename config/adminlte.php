@@ -334,6 +334,13 @@ return [
             //'label' => 4,
             //'label_color' => 'success',
         ],
+        [
+            'text' => 'contacts',
+            'url' => 'admin/contacts',
+            'icon' => 'far fa-envelope-open',
+            //'label' => 4,
+            //'label_color' => 'success',
+        ],
         ['header' => 'news_settings'],
         [
             'text' => 'news',
