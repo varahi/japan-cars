@@ -19,7 +19,7 @@
 </header>
 
 <main>
-    {{ $slot }}
+{{--    {{ $slot }}--}}
     @yield('content')
 </main>
 

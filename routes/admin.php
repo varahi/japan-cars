@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\PageController;
@@ -39,6 +40,10 @@ Route::get('admin/admins', [UserController::class, 'admins'])->name('admin.users
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class);
 });
+
+// Profile
+Route::get('admin/settings', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::post('admin/settings', [ProfileController::class, 'update'])->name('profile.update');
 
 // Pages
 Route::resource('admin/pages', PageController::class);
