@@ -42,8 +42,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 });
 
 // Profile
-Route::get('admin/settings', [ProfileController::class, 'edit'])->name('profile.edit');
-Route::post('admin/settings', [ProfileController::class, 'update'])->name('profile.update');
+Route::get('admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::post('admin/profile', [ProfileController::class, 'update'])->name('profile.update');
 
 // Pages
 Route::resource('admin/pages', PageController::class);
