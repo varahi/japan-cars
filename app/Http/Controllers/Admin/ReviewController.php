@@ -4,13 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
+use App\Services\ImageUploadService;
 use App\Services\ValidationService;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
+    private const PUBLIC_IMAGE_PATH = 'reviews';
+
     public function __construct(
-        private readonly ValidationService $validationService
+        private readonly ValidationService $validationService,
+        private ImageUploadService $imageUploadService,
     ) {
     }
 
@@ -42,6 +46,11 @@ class ReviewController extends Controller
         $validated = $this->getValidatedForStore($request);
         $validated = $this->validationService->transformHiddenField($validated);
 
+        // Upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, new Review(), self::PUBLIC_IMAGE_PATH, 'image');
+        }
+
         Review::create($validated);
 
         return redirect()->route('admin.reviews.index')->with('success', __('messages.created_successfully'));
@@ -71,6 +80,17 @@ class ReviewController extends Controller
         $validated = $this->getValidatedForUpdate($request, $review);
         $validated = $this->validationService->transformHiddenField($validated);
 
+        if ($request->has('delete_image') && $request->delete_image == '1') {
+            if ($review->image) {
+                $this->imageUploadService::deleteImage($review->image);
+                $review->image = null;
+            }
+        }
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageUploadService->uploadImage($request, $review, self::PUBLIC_IMAGE_PATH, 'image');
+        }
+
         $review->update($validated);
 
         return redirect()->route('admin.reviews.index')->with('success', __('messages.updated_successfully'));
@@ -89,11 +109,11 @@ class ReviewController extends Controller
     {
         return [
             'author' => 'required|string|max:255',
-            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
             'city' => 'nullable|string',
             'car' => 'nullable|string',
             'date' => 'nullable|date',
             'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg,gif,webp|max:2048',
             'position' => 'required|integer',
             'is_hidden' => 'nullable|in:yes,no',
         ];
