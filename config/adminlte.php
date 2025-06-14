@@ -335,11 +335,14 @@ return [
             //'label_color' => 'success',
         ],
         [
-            'text' => 'contacts',
+            'text' => 'feedback',
             'url' => 'admin/contacts',
             'icon' => 'far fa-envelope-open',
-            //'label' => 4,
-            //'label_color' => 'success',
+        ],
+        [
+            'text' => 'reviews',
+            'url' => 'admin/reviews',
+            'icon' => 'far fa-thumbs-up',
         ],
         ['header' => 'news_settings'],
         [
