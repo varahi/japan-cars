@@ -8,9 +8,11 @@
     <input type="text" name="slug" id="slug" value="{{ old('slug', $review->slug ?? '') }}" class="form-control" required>
 </div>
 
+
 <div class="form-group">
-    <label for="datetime">{{ __('locallang.date') }}</label>
-    <input type="date" name="date" value="{{ old('date', $review?->date ?? '') }}" class="form-control date-calendar">
+    <label for="date">{{ __('locallang.date') }}</label>
+    <input type="date" name="date" value="{{ old('date', $review ? \Carbon\Carbon::parse($review->date)->format('Y-m-d') : '') }}"
+           class="form-control date-calendar">
     @error('date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
