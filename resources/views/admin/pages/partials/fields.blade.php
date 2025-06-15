@@ -27,7 +27,7 @@
     {{--    <input type="datetime-local" name="datetime" id="datetime"--}}
     {{--           value="{{ old('datetime', $page->datetime ? $page->datetime->format('Y-m-d\TH:i') : '') }}" class="form-control">--}}
 
-    <input type="datetime-local" name="datetime" value="{{ old('datetime', $page?->datetime ?? '') }}" class="form-control">
+    <input type="datetime-local" name="datetime" value="{{ old('datetime', $page?->datetime ?? '') }}" class="form-control date-calendar">
     @error('datetime') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 

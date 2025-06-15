@@ -334,6 +334,16 @@ return [
             //'label' => 4,
             //'label_color' => 'success',
         ],
+        [
+            'text' => 'feedback',
+            'url' => 'admin/contacts',
+            'icon' => 'far fa-envelope-open',
+        ],
+        [
+            'text' => 'reviews',
+            'url' => 'admin/reviews',
+            'icon' => 'far fa-thumbs-up',
+        ],
         ['header' => 'news_settings'],
         [
             'text' => 'news',

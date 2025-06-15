@@ -1,6 +1,6 @@
 @extends('admin.index')
 
-@section('title', 'Просмотр новости')
+@section('title', __('locallang.show') .' '.$news->title)
 
 @section('content_header')
     <h1>{{ $news->title }}</h1>
