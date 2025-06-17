@@ -8,23 +8,48 @@
     <meta name="description" content="{{ isset($page->seo->seo_description) ? $page->seo->seo_description : 'Default Description' }}">
     <meta property="og:title" content="{{ isset($page->seo->og_title) ? $page->seo->og_title : 'Default Title' }}" />
     <meta name="og:description" content="{{ isset($page->seo->og_description) ? $page->seo->og_description : 'Default Description' }}">
-    <link rel="canonical" href="">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
+    <link href="{{ asset('site/css/bootstrap.css') }}" rel="stylesheet">
+    <link href="{{ asset('site/css/style.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('site/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('site/css/owl.theme.default.min.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
+
+{{--<header>--}}
 {{--    @include('layouts.navigation')--}}
-    @include('partials.top_navigation')
-    @include('partials.login_navigation')
-</header>
+{{--    @include('partials.top_navigation')--}}
+{{--    @include('partials.login_navigation')--}}
+{{--</header>--}}
 
-<main>
+{{--<main>--}}
 {{--    {{ $slot }}--}}
-    @yield('content')
-</main>
+{{--    @yield('content')--}}
+{{--</main>--}}
 
-<footer>
-    <p>© {{ date('Y') }} Мой Сайт</p>
-</footer>
+@include('partials.header.main_page')
+@include('partials.header.header_mobile')
+@include('partials.header.main_head')
+
+<!-- Content start -->
+@include('partials.content.news_main')
+@include('partials.content.faq_main')
+@include('partials.content.main_reviews')
+@include('partials.content.scheme_work')
+@include('partials.content.main_promo')
+<!-- Content end -->
+
+@include('partials.footer.footer')
+@include('partials.footer.copyright')
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="{{ asset('site/js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('site/js/owl.carousel.min.js') }}"></script>
+<script src="{{ asset('site/js/script.js') }}"></script>
+
+
 </body>
 </html>
