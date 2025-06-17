@@ -32,8 +32,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 require __DIR__.'/auth.php';
 require __DIR__.'/admin.php';
-//require __DIR__.'/news.php';
-//require __DIR__.'/booking.php';
 require __DIR__.'/pages.php';
 require __DIR__.'/tests.php';
 

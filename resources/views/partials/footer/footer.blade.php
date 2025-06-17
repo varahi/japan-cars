@@ -5,7 +5,7 @@
 
                 <div class="footer">
                     <div class="f_logo">
-                        <img src="img/logo.svg">
+                        <img src="{{ asset('site/img/logo.svg') }}">
                         <ul>
                             <li>
                                 <a href="#">Политика конфиденциальности</a>
@@ -69,7 +69,7 @@
                     </div>
 
                     <div class="f_contacts">
-                        <div class="phone"><img src="img/phone.svg"><a href="tel:88003017770">8 800 301-77-70</a></div>
+                        <div class="phone"><img src="{{ asset('site/img/phone.svg') }}"><a href="tel:88003017770">8 800 301-77-70</a></div>
                         <div class="address">г. Владивосток, ул. Дальзаводская 1,  офис 5</div>
                         <div class="socseti">
                             <a class="tg" href="#"><i></i></a>

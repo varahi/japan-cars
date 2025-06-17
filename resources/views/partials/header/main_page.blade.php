@@ -1,11 +1,10 @@
-<header class="main_page">
+<header class="{{ $class }}">
     <div class="container">
         <div class="row">
             <div class="header">
                 <div class="logo">
-                    <a href="/"><img src="img/logo.svg"> </a>
+                    <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"></a>
                 </div>
-
 
                 <div class="head_center">
                     <div class="head_info">
@@ -29,7 +28,7 @@
                         </div>
 
                         <div class="lk">
-                            <a href="#">Личный кабинет<i></i></a>
+                            <a href="{{ route('login') }}">Личный кабинет<i></i></a>
                         </div>
                     </div>
 
@@ -57,7 +56,7 @@
                 <div class="contacts">
                     <div class="phone">
                         <div class="number">
-                            <img src="img/phone.svg">
+                            <img src="{{ asset('site/img/phone.svg') }}" alt="">
                             <a href="tel:88003017770">8 800 301-77-70</a>
                         </div>
                         <span>звонок бесплатный</span>
@@ -68,4 +67,5 @@
                 </div>
             </div>
         </div>
+    </div>
 </header>

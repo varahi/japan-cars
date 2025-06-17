@@ -19,27 +19,13 @@
 </head>
 <body>
 
-{{--<header>--}}
-{{--    @include('layouts.navigation')--}}
-{{--    @include('partials.top_navigation')--}}
-{{--    @include('partials.login_navigation')--}}
-{{--</header>--}}
-
-{{--<main>--}}
-{{--    {{ $slot }}--}}
-{{--    @yield('content')--}}
-{{--</main>--}}
-
-@include('partials.header.main_page')
+@include('partials.header.main_page', ['class' => 'page'])
 @include('partials.header.header_mobile')
-@include('partials.header.main_head')
 
 <!-- Content start -->
-@include('partials.content.news_main')
-@include('partials.content.faq_main')
-@include('partials.content.main_reviews')
-@include('partials.content.scheme_work')
-@include('partials.content.main_promo')
+<section id="content_page">
+    @yield('content')
+</section>
 <!-- Content end -->
 
 @include('partials.footer.footer')
@@ -49,7 +35,6 @@
 <script src="{{ asset('site/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('site/js/owl.carousel.min.js') }}"></script>
 <script src="{{ asset('site/js/script.js') }}"></script>
-
 
 </body>
 </html>
