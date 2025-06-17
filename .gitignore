@@ -36,6 +36,7 @@ storage/
 
 !public/admin/css
 !public/admin/js
+!public/html_sources
 
 !.ddev/config.yaml
 !.gitignore
