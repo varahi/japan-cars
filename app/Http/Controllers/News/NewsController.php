@@ -10,11 +10,9 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class NewsController extends Controller
 {
-
     public function __construct(
         private readonly NewsRepository $newsRepository,
-    )
-    {
+    ) {
         //$this->middleware('html.minify');
     }
 
@@ -24,8 +22,8 @@ class NewsController extends Controller
     public function index()
     {
         $newsCategoryId = config('categories.news_category_id');
-        $news = $this->newsRepository->getAdminNewsByCategoryId($newsCategoryId, '20', 'position', 'asc');
-        return view('site.news.index', compact('news'));
+        $newses = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '24', null, 'datetime', 'desc');
+        return view('site.news.index', compact('newses'));
     }
 
     /**

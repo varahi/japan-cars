@@ -30,7 +30,7 @@ class NewsController extends Controller
     public function index()
     {
         $newsCategoryId = config('categories.news_category_id');
-        $news = $this->newsRepository->getAdminNewsByCategoryId($newsCategoryId, '20', 'position', 'asc');
+        $news = $this->newsRepository->getAdminNewsByCategoryId($newsCategoryId, '20', 'datetime', 'desc');
         return view('admin.news.index', compact('news'));
     }
 

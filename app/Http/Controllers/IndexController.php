@@ -21,7 +21,7 @@ class IndexController extends Controller
 
         $newsCategoryId = config('categories.news_category_id');
         //$last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '', '3');
-        $last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '20', null, 'position', 'asc');
+        $last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '20', null, 'datetime', 'desc');
 
         return view('site.pages.index', compact('last_news'));
     }
