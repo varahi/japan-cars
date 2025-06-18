@@ -8,10 +8,10 @@
     <input type="text" name="slug" id="slug" value="{{ old('slug', $page->slug ?? '') }}" class="form-control" required>
 </div>
 
-<div class="form-group">
-    <label for="route_name">{{ __('locallang.route_name') }}</label>
-    <input type="text" name="route_name" id="slug" value="{{ old('route_name', $page->route_name ?? '') }}" class="form-control">
-</div>
+{{--<div class="form-group">--}}
+{{--    <label for="route_name">{{ __('locallang.route_name') }}</label>--}}
+{{--    <input type="text" name="route_name" id="slug" value="{{ old('route_name', $page->route_name ?? '') }}" class="form-control">--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />

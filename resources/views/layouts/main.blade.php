@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ isset($page->seo->seo_title) ? $page->seo->seo_title : 'Default Title' }}</title>
-    <meta name="description" content="{{ isset($page->seo->seo_description) ? $page->seo->seo_description : 'Default Description' }}">
-    <meta property="og:title" content="{{ isset($page->seo->og_title) ? $page->seo->og_title : 'Default Title' }}" />
-    <meta name="og:description" content="{{ isset($page->seo->og_description) ? $page->seo->og_description : 'Default Description' }}">
+    <title>{{ isset($page->seo->seo_title) ? $page->seo->seo_title : env('SEO_TITLE') }}</title>
+    <meta name="description" content="{{ isset($page->seo->seo_description) ? $page->seo->seo_description : env('SEO_DESCRIPTION') }}">
+    <meta property="og:title" content="{{ isset($page->seo->og_title) ? $page->seo->og_title : env('SEO_TITLE') }}" />
+    <meta name="og:description" content="{{ isset($page->seo->og_description) ? $page->seo->og_description : env('SEO_DESCRIPTION') }}">
 
     <link href="{{ asset('site/css/bootstrap.css') }}" rel="stylesheet">
     <link href="{{ asset('site/css/style.css') }}" rel="stylesheet">

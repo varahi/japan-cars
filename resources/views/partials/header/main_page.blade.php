@@ -34,10 +34,10 @@
 
                     <div class="nav">
                         <ul>
-                            <li><a href="{{ route('pages.show', 'japan_car') }}">Авто из Японии</a></li>
+                            <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Японии</a></li>
                             <li><a href="#">Отзывы</a></li>
-                            <li><a href="{{ route('pages.show', 'deposit') }}">Внесение депозита</a></li>
-                            <li><a href="{{ route('pages.show', 'car_delivery') }}">Доставка по РФ</a></li>
+                            <li><a href="{{ route('pages.show', 'vnesenie-depozita') }}">Внесение депозита</a></li>
+                            <li><a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка по РФ</a></li>
                             <li><a href="{{ route('pages.show', 'contacts') }}">Контакты</a></li>
                         </ul>
                     </div>
