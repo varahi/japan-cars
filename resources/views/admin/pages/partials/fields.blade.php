@@ -9,6 +9,11 @@
 </div>
 
 <div class="form-group">
+    <label for="route_name">{{ __('locallang.route_name') }}</label>
+    <input type="text" name="route_name" id="slug" value="{{ old('route_name', $page->route_name ?? '') }}" class="form-control">
+</div>
+
+<div class="form-group">
     <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />
     <input type="hidden" name="is_hidden" value="no">
     <input type="checkbox" name="is_hidden" id="is_hidden" value="yes"

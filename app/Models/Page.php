@@ -20,6 +20,7 @@ class Page extends Model
         'nav_title',
         'canonical_link',
         'slug',
+        'route_name',
         'teaser',
         'bodytext',
         'html',

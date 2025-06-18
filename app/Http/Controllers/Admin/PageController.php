@@ -28,8 +28,8 @@ class PageController extends Controller
      */
     public function index(Request $request)
     {
-        $sort = $request->input('sort', 'position'); // Default sorting is by position
-        $direction = $request->input('direction', 'asc');
+        $sort = $request->input('sort', 'id'); // Default sorting is by position
+        $direction = $request->input('direction', 'desc');
 
         // Get basic query
         $query = Page::query();
@@ -126,10 +126,11 @@ class PageController extends Controller
         return [
             'title' => 'required|string|max:255',
             'nav_title' => 'nullable|string|max:255',
+            'route_name' => 'nullable|string|max:255',
             'subtitle' => 'nullable|string|max:255',
             'canonical_link' => 'nullable|string|max:255',
             'teaser' => 'nullable|string',
-            'datetime' => 'required|date',
+            'datetime' => 'nullable|date',
             'author' => 'nullable|string|max:255',
             'author_email' => 'nullable|email|max:255',
             'bodytext' => 'nullable|string',
