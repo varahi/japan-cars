@@ -1,18 +1,25 @@
 @extends('layouts.app')
 @section('content')
-    @if ($page->title)
-        <h1>{{ $page->title }}</h1>
-        <div class="content">
-            {{ $page->teaser }}
-            @if(isset($page->image))
-                @if ($page->image)
-                    <div class="image" style="float: left; margin-right: 15px;">
-                        <img src="{{ $page->image_url }}" alt="{{ $page->name }}" class="img-thumbnail" style="max-width: 640px;">
-                    </div>
-                    <div style="clear: both"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                @if(isset($page->image))
+                    @if ($page->image)
+                        <div class="image" style="float: left; margin-right: 15px;">
+                            <img src="{{ $page->image_url }}" alt="{{ $page->name }}">
+                        </div>
+                        <div style="clear: both"></div>
+                    @endif
                 @endif
-            @endif
-            {!! $page->bodytext !!}
+                @if ($page->title)
+                    <h1>{{ $page->title }}</h1>
+                @endif
+                @if ($page->teaser)
+                        <p>{{ $page->teaser }}</p>
+                        {!! $page->bodytext !!}
+                @endif
+            </div>
         </div>
-    @endif
+    </div>
+
 @endsection

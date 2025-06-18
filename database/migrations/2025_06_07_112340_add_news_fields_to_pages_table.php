@@ -12,6 +12,7 @@ return new class () extends Migration {
     {
         Schema::table('pages', function (Blueprint $table) {
             $table->text('html')->nullable();
+            $table->string('route_name')->unique()->nullable();
         });
     }
 
@@ -21,7 +22,7 @@ return new class () extends Migration {
     public function down(): void
     {
         Schema::table('pages', function (Blueprint $table) {
-            $table->dropColumn(['html']);
+            $table->dropColumn(['html', 'route_name']);
         });
     }
 };
