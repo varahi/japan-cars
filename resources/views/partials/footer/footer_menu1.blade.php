@@ -1,10 +1,10 @@
 <div class="f_menu_1">
     <ul>
         <li>
-            <a href="{{ route('pages.show', 'japan_car') }}">Авто из Япония</a>
+            <a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Япония</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'car_delivery') }}">Доставка авто по РФ</a>
+            <a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка авто по РФ</a>
         </li>
         <li>
             <a href="{{ route('news.index') }}">Новости</a>
@@ -13,10 +13,10 @@
             <a href="">Отзывы</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'agreements') }}">Договора</a>
+            <a href="{{ route('pages.show', 'dogovora') }}">Договора</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'deposit') }}">Внесение депозита</a>
+            <a href="{{ route('pages.show', 'vnesenie-depozita') }}">Внесение депозита</a>
         </li>
         <li>
             <a href="{{ route('pages.show', 'contacts') }}">Контакты</a>

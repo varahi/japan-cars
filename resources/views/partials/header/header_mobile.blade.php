@@ -22,21 +22,21 @@
                             <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"> </a>
                         </div>
                         <ul>
-                            <li><a href="{{ route('pages.show', 'japan_car') }}">Авто из Япония</a></li>
-                            <li><a href="{{ route('pages.show', 'car_delivery') }}">Доставка авто по РФ</a></li>
+                            <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Япония</a></li>
+                            <li><a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка авто по РФ</a></li>
                             <li><a href="{{ route('news.index') }}">Новости</a></li>
                             <li><a href="#">Отзывы</a></li>
-                            <li><a href="{{ route('pages.show', 'agreements') }}">Договора</a></li>
-                            <li><a href="{{ route('pages.show', 'deposit') }}">Внесение депозита</a></li>
+                            <li><a href="{{ route('pages.show', 'dogovora') }}">Договора</a></li>
+                            <li><a href="{{ route('pages.show', 'vnesenie-depozita') }}">Внесение депозита</a></li>
                             <li><a href="{{ route('pages.show', 'contacts') }}">Контакты</a></li>
                         </ul>
                         <ul>
                             <li><a href="#">Часто задаваемые Вопросы</a></li>
-                            <li><a href="{{ route('pages.show', 'traffic_map') }}">Карта движения судов</a></li>
-                            <li><a href="{{ route('pages.show', 'flight_schedule') }}">Расписание рейсов</a></li>
-                            <li><a href="{{ route('pages.show', 'duty_rates') }}">Ставки таможенных пошлин</a></li>
-                            <li><a href="{{ route('pages.show', 'business_partners') }}">Оптимальные условия для бизнеса партнеров</a></li>
-                            <li><a href="{{ route('pages.show', 'office_work') }}">Работа офиса</a></li>
+                            <li><a href="{{ route('pages.show', 'karta-dvizheniya-sudov') }}">Карта движения судов</a></li>
+                            <li><a href="{{ route('pages.show', 'raspisanie-reysov') }}">Расписание рейсов</a></li>
+                            <li><a href="{{ route('pages.show', 'stavki-tamozhennyh-poshlin') }}">Ставки таможенных пошлин</a></li>
+                            <li><a href="{{ route('pages.show', 'optimalnye-usloviya-dlya-biznesa-partnerov') }}">Оптимальные условия для бизнеса партнеров</a></li>
+                            <li><a href="{{ route('pages.show', 'rabota-ofisa') }}">Работа офиса</a></li>
                         </ul>
                         <div class="lk">
                             <a href="{{ route('login') }}">Личный кабинет<i></i></a>

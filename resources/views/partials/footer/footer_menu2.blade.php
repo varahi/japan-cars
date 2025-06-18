@@ -4,19 +4,19 @@
             <a href="#">Часто задаваемые Вопросы</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'traffic_map') }}">Карта движения судов</a>
+            <a href="{{ route('pages.show', 'karta-dvizheniya-sudov') }}">Карта движения судов</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'flight_schedule') }}">Расписание рейсов</a>
+            <a href="{{ route('pages.show', 'raspisanie-reysov') }}">Расписание рейсов</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'duty_rates') }}">Ставки таможенных пошлин</a>
+            <a href="{{ route('pages.show', 'stavki-tamozhennyh-poshlin') }}">Ставки таможенных пошлин</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'business_partners') }}">Оптимальные условия для бизнеса партнеров</a>
+            <a href="{{ route('pages.show', 'optimalnye-usloviya-dlya-biznesa-partnerov') }}">Оптимальные условия для бизнеса партнеров</a>
         </li>
         <li>
-            <a href="{{ route('pages.show', 'office_work') }}">Работа офиса</a>
+            <a href="{{ route('pages.show', 'rabota-ofisa') }}">Работа офиса</a>
         </li>
         <li>
             <a href="{{ route('login') }}">Личный кабинет</a>
