@@ -22,7 +22,6 @@
             </div>
         </div>
     </section>
-
     <section id="faq_main">
         <div class="container">
             <div class="row">
@@ -32,33 +31,15 @@
                     </div>
                 </div>
 
-                @foreach($faqs as $item)
-                    <div class="col-md-6">
-                        <button class="accordion_faq">{{ $item->question }}</button>
-                        <div class="panel_faq">
-                            {!! $item->answer !!}
-                        </div>
-                    </div>
-
-                    @if ($loop->iteration % 2 == 0)
-            </div><div class="row"> <!-- Закрываем текущий ряд и открываем новый, каждые 2 элемента -->
-                @endif
-                @endforeach
-
-                {{-- Закрываем последний ряд, если он неполный --}}
-                @if ($faqs->count() % 2 != 0)
-            </div>
-            @endif
-
-                <div class="col-md-12">
-                    <div class="btn_block dark">
-                        <a href="#">Задать вопрос</a>
-                    </div>
+            @include('partials.content.faqs.faq_item')
+            <div class="col-md-12">
+                <div class="btn_block dark">
+                    <a href="#">{{ __('site.ask_question')  }}</a>
                 </div>
-
             </div>
+            </div>
+        </div>
     </section>
-
     <section id="main_reviews">
         <div class="container">
             <div class="row">
@@ -78,7 +59,6 @@
             </div>
         </div>
     </section>
-
     @include('partials.content.scheme_work')
     @include('partials.content.main_promo')
 @endsection
