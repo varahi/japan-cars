@@ -124,7 +124,7 @@ class ReviewController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:reviews,slug,' . $review->id,
+                //'slug' => 'nullable|string|unique:reviews,slug,' . $review->id,
             ]
         ));
     }
@@ -135,7 +135,7 @@ class ReviewController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:reviews,slug',
+                //'slug' => 'nullable|string|unique:reviews,slug',
             ]
         ));
     }

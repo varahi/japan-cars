@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\News;
+namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\News;
-use App\Models\Page;
 use App\Repositories\NewsRepository;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 

@@ -14,7 +14,6 @@ return new class () extends Migration {
             $table->id();
 
             $table->string('author');
-            $table->string('slug')->unique();
             $table->string('image')->nullable();
             $table->string('car')->nullable();
             $table->string('city')->nullable();

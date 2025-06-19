@@ -25,11 +25,6 @@
 
 <!-- Content start -->
 @yield('content')
-
-@include('partials.content.faq_main')
-@include('partials.content.main_reviews')
-@include('partials.content.scheme_work')
-@include('partials.content.main_promo')
 <!-- Content end -->
 
 @include('partials.footer.footer')
@@ -39,7 +34,6 @@
 <script src="{{ asset('site/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('site/js/owl.carousel.min.js') }}"></script>
 <script src="{{ asset('site/js/script.js') }}"></script>
-
 
 </body>
 </html>

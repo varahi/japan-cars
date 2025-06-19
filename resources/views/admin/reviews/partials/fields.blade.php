@@ -3,11 +3,10 @@
     <input type="text" name="author" id="author" value="{{ old('author', $review->author ?? '') }}" class="form-control" required>
 </div>
 
-<div class="form-group">
-    <label for="slug">{{ __('locallang.slug') }}</label> *
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $review->slug ?? '') }}" class="form-control" required>
-</div>
-
+{{--<div class="form-group">--}}
+{{--    <label for="slug">{{ __('locallang.slug') }}</label> *--}}
+{{--    <input type="text" name="slug" id="slug" value="{{ old('slug', $review->slug ?? '') }}" class="form-control" required>--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="date">{{ __('locallang.date') }}</label>

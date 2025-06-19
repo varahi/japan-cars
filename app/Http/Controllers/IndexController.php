@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Review;
 use App\Repositories\NewsRepository;
+use Carbon\Carbon;
 
 //use App\Models\Post;
 
@@ -16,11 +18,13 @@ class IndexController extends Controller
 
     public function index()
     {
+        setlocale(LC_TIME, 'ru_RU.UTF-8');
+        Carbon::setLocale('ru');
 
         $newsCategoryId = config('categories.news_category_id');
-        //$last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '', '3');
         $last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '20', null, 'datetime', 'desc');
+        $reviews = Review::where('is_hidden', 0)->orderBy('position')->get();
 
-        return view('site.pages.index', compact('last_news'));
+        return view('site.pages.index', compact('last_news', 'reviews'));
     }
 }
