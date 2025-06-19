@@ -1212,6 +1212,75 @@ text-decoration: underline;
   top: -60px;
 }
 
+.content_block table {
+	width: 100% !important;
+}
+
+.content_block table tr:first-child td {
+	text-align: center;
+}
+
+.content_block table tr td {
+	height: auto !important;
+	text-align: center !important;	
+	border: 1px solid #d9c66c !important;
+	padding: 5px !important;
+}
+
+.content_block table tr td p {
+	margin-bottom: 0px !important;
+	font-size: 14px;
+}
+
+.content_block table tr td p br {
+	display: none !important;
+}
+
+.content_block table tbody tr:nth-child(even){
+	background: #333;
+}
+
+.content_block table tbody tr:hover {
+	background: #ca8d57;
+}
+
+/*.content_block table {
+	width: 100%;
+	border: none;
+	margin-bottom: 20px;
+}
+.content_block table thead th {
+	font-weight: bold;
+	text-align: left;
+	border: none;
+	padding: 10px 15px;
+	background: #d8d8d8;
+	font-size: 14px;
+}
+.content_block table thead tr th:first-child {
+	border-radius: 8px 0 0 8px;
+}
+.content_block table thead tr th:last-child {
+	border-radius: 0 8px 8px 0;
+}
+.content_block table tbody td {
+	text-align: left;
+	border: none;
+	padding: 10px 15px;
+	font-size: 14px;
+	vertical-align: top;
+}
+.content_block table tbody tr:nth-child(even){
+	background: #f3f3f3;
+}
+.content_block table tbody tr td:first-child {
+	border-radius: 8px 0 0 8px;
+}
+.content_block table tbody tr td:last-child {
+	border-radius: 0 8px 8px 0;
+}*/
+
+
 @media (max-width: 600px) {
     #main_head h1 {
 font-size: 23px;
@@ -1971,6 +2040,16 @@ display: flex;
   display: block;
   position: absolute;
   top: -50px;
+}
+
+.content_block table {
+	overflow-x: scroll !important;
+	display: block;
+}
+
+.content_block table tr td p {
+	margin-bottom: 0px !important;
+	font-size: 12px;
 }
 
 }
