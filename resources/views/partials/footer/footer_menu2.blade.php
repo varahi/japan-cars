@@ -1,7 +1,7 @@
 <div class="f_menu_2">
     <ul>
         <li>
-            <a href="#">Часто задаваемые Вопросы</a>
+            <a href="{{ route('faqs.index') }}">Часто задаваемые Вопросы</a>
         </li>
         <li>
             <a href="{{ route('pages.show', 'karta-dvizheniya-sudov') }}">Карта движения судов</a>

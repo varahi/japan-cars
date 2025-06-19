@@ -2,7 +2,6 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-
                 <div class="promo_block">
                     <div class="info">
                         <h3>Хотите заказать автомобиль?</h3>
@@ -15,10 +14,9 @@
                         </div>
                     </div>
                     <div class="image">
-                        <img src="img/promo_img.png">
+                        <img src="{{ asset('site/img/promo_img.png') }}" alt="Автомобиль">
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\FaqController;
+
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -103,4 +105,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 // Reviews
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('reviews', ReviewController::class);
+});
+
+// FAQS
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('faqs', FaqController::class);
 });

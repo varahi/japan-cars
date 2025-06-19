@@ -10,7 +10,7 @@
             <a href="{{ route('news.index') }}">Новости</a>
         </li>
         <li>
-            <a href="">Отзывы</a>
+            <a href="{{ route('reviews.index') }}">Отзывы</a>
         </li>
         <li>
             <a href="{{ route('pages.show', 'dogovora') }}">Договора</a>
