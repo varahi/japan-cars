@@ -22,16 +22,13 @@
                             <a class="rt" href="#"><i></i></a>
                             <a class="yt" href="#"><i></i></a>
                         </div>
-
                         <div class="currencies">
-                            Курсы валют
+                            <button id="currencies">Курсы валют</button>
                         </div>
-
                         <div class="lk">
                             <a href="{{ route('login') }}">Личный кабинет<i></i></a>
                         </div>
                     </div>
-
                     <div class="nav">
                         <ul>
                             <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Японии</a></li>
@@ -52,7 +49,7 @@
                         <span>звонок бесплатный</span>
                     </div>
                     <div class="head_btn">
-                        <a href="#">Заказать звонок</a>
+                        <button id="backcall">Заказать звонок</button>
                     </div>
                 </div>
             </div>

@@ -10,7 +10,7 @@
                     <li>Работаем с 2008 года!</li>
                 </ul>
                 <div class="head_btn">
-                    <a href="#">Оставить заявку</a>
+                    <button id="request">Оставить заявку</button>
                 </div>
             </div>
         </div>

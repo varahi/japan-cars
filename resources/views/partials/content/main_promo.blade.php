@@ -7,7 +7,7 @@
                         <h3>Хотите заказать автомобиль?</h3>
                         <span>Мы всегда на связи</span>
                         <p>Напишите нам, ответим в течение 5 минут<br> и расчитаем вам стоимость</p>
-                        <div class="promo_btn"><a href="#">Расчитать стоимость</a></div>
+                        <div class="promo_btn"><button id="calculate">Расчитать стоимость</button></div>
                         <div class="promo_wa">
                             <span>Можем начать с переписки в WhatsApp, это удобно и быстро</span>
                             <a href="#"><i></i>Написать в WhatsApp</a>
