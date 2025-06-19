@@ -344,6 +344,11 @@ return [
             'url' => 'admin/reviews',
             'icon' => 'far fa-thumbs-up',
         ],
+        [
+            'text' => 'faqs',
+            'url' => 'admin/faqs',
+            'icon' => 'fas fa-question',
+        ],
         ['header' => 'news_settings'],
         [
             'text' => 'news',

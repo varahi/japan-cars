@@ -23,7 +23,41 @@
         </div>
     </section>
 
-    @include('partials.content.faq_main')
+    <section id="faq_main">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title_block">
+                        <h2>{{ __('site.frequently_asked_questions')  }}</h2>
+                    </div>
+                </div>
+
+                @foreach($faqs as $item)
+                    <div class="col-md-6">
+                        <button class="accordion_faq">{{ $item->question }}</button>
+                        <div class="panel_faq">
+                            {!! $item->answer !!}
+                        </div>
+                    </div>
+
+                    @if ($loop->iteration % 2 == 0)
+            </div><div class="row"> <!-- Закрываем текущий ряд и открываем новый, каждые 2 элемента -->
+                @endif
+                @endforeach
+
+                {{-- Закрываем последний ряд, если он неполный --}}
+                @if ($faqs->count() % 2 != 0)
+            </div>
+            @endif
+
+                <div class="col-md-12">
+                    <div class="btn_block dark">
+                        <a href="#">Задать вопрос</a>
+                    </div>
+                </div>
+
+            </div>
+    </section>
 
     <section id="main_reviews">
         <div class="container">
