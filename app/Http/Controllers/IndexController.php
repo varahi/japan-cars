@@ -29,4 +29,9 @@ class IndexController extends Controller
 
         return view('site.pages.index', compact('last_news', 'reviews', 'faqs'));
     }
+
+    public function testEnv()
+    {
+        dd(getenv());
+    }
 }
