@@ -10,4 +10,6 @@ class Controller extends BaseController
 {
     use AuthorizesRequests;
     use ValidatesRequests;
+
+    public const APPEAL_TYPE_FEEDBACK_CALL = '1';
 }
