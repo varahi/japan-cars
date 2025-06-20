@@ -19,6 +19,8 @@ class CalculateController extends Controller
     public function store(Request $request)
     {
         $previousUrl = url()->previous();
+        $calculateTypeId = config('appeal_types.calculate_id');
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255',
@@ -28,14 +30,9 @@ class CalculateController extends Controller
             'phone' => 'nullable|string',
         ]);
 
-        $feedback = Feedback::create($request->only(
-            'name',
-            'email',
-            'city',
-            'brand',
-            'year',
-            'phone',
-            ['appeal_type' => self::APPEAL_TYPE_CALCULATE]
+        $feedback = Feedback::create(array_merge(
+            $request->only('name', 'email', 'city', 'brand', 'year', 'phone'),
+            ['appeal_type' => $calculateTypeId]
         ));
 
         Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(

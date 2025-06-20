@@ -3,63 +3,51 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Feedback;
 
 class FeedbackController extends Controller
 {
+    private const PAGINATION = 20;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function callbackIndex()
     {
-        //
+        $typeId = config('appeal_types.feedback_call_id');
+        $feedbacks = Feedback::where('appeal_type', $typeId)
+            ->orderBy('id', 'desc')
+            ->paginate(self::PAGINATION);
+
+        return view('admin.feedbacks.callbacks', compact('feedbacks'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function calculateIndex()
     {
-        //
+        $typeId = config('appeal_types.calculate_id');
+        $feedbacks = Feedback::where('appeal_type', $typeId)
+            ->orderBy('id', 'desc')
+            ->paginate(self::PAGINATION);
+
+        return view('admin.feedbacks.calculates', compact('feedbacks'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function requestIndex()
     {
-        //
-    }
+        $typeId = config('appeal_types.request_id');
+        $feedbacks = Feedback::where('appeal_type', $typeId)
+            ->orderBy('id', 'desc')
+            ->paginate(self::PAGINATION);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+        return view('admin.feedbacks.requests', compact('feedbacks'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Feedback $feedback)
     {
-        //
+        $feedback->delete();
+        return redirect()->route('admin.feedbacks.callbacks')->with('success', __('messages.deleted_successfully'));
     }
 }

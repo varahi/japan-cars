@@ -19,6 +19,7 @@ class RequestController extends Controller
     {
         // Store previous url
         $previousUrl = url()->previous();
+        $typeId = config('appeal_types.request_id');
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -29,7 +30,7 @@ class RequestController extends Controller
 
         $feedback = Feedback::create(array_merge(
             $request->only('name', 'email', 'city', 'message'),
-            ['appeal_type' => self::APPEAL_TYPE_REQUEST]
+            ['appeal_type' => $typeId]
         ));
 
         Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(

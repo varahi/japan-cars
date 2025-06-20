@@ -19,13 +19,14 @@ class FeedbackCallController extends Controller
     {
         // Store previous url
         $previousUrl = url()->previous();
+        $callbackTypeId = config('appeal_types.feedback_call_id');
 
         $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:255',
         ]);
 
-        $feedback = Feedback::create(array_merge($request->only('name', 'phone'), ['appeal_type' => self::APPEAL_TYPE_FEEDBACK_CALL]));
+        $feedback = Feedback::create(array_merge($request->only('name', 'phone'), ['appeal_type' => $callbackTypeId]));
 
         Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(
             $feedback,

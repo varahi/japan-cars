@@ -127,5 +127,10 @@ return [
     'get_calculate' => 'Получить расчет',
     'calculate_auto' => 'Расчет авто',
     'leave_request' => 'Оставить заявку',
-    'send_request' => 'Отправить заявку'
+    'send_request' => 'Отправить заявку',
+    'callbacks' => 'Обратные звонки',
+    'phone' => 'Телефон',
+    'year' => 'Город',
+    'calculates' => 'Заявки на расчет',
+    'requests' => 'Заявки на связь'
 ];

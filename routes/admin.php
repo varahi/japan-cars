@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\FeedbackController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -53,7 +54,6 @@ Route::resource('admin/pages', PageController::class);
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('pages', PageController::class);
 });
-
 
 // News
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
@@ -99,6 +99,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 Route::get('/admin/contacts', [ContactController::class, 'index'])->name('admin.contacts.index');
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/contact/delete/{contact}', [ContactController::class, 'destroy'])->name('admin.contacts.destroy');
+});
+
+// Feedbacks
+Route::get('/admin/callbacks', [FeedbackController::class, 'callbackIndex'])->name('admin.feedbacks.callbacks');
+Route::get('/admin/calculates', [FeedbackController::class, 'calculateIndex'])->name('admin.feedbacks.calculates');
+Route::get('/admin/requests', [FeedbackController::class, 'requestIndex'])->name('admin.feedbacks.requests');
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::delete('/admin/feedbacks/delete/{feedback}', [FeedbackController::class, 'destroy'])->name('admin.feedbacks.destroy');
 });
 
 // Reviews
