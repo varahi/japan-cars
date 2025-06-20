@@ -23,6 +23,7 @@ Route::resource('reviews', ReviewController::class);
 
 // Front-end faqs
 Route::resource('faqs', FaqController::class);
+Route::get('/test-env', [\App\Http\Controllers\IndexController::class, 'testEnv'])->name('page.test-env');
 
 // Contact form
 Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
