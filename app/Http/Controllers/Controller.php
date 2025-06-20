@@ -12,4 +12,6 @@ class Controller extends BaseController
     use ValidatesRequests;
 
     public const APPEAL_TYPE_FEEDBACK_CALL = '1';
+
+    public const APPEAL_TYPE_CALCULATE = '2';
 }

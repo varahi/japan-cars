@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Form;
 
 use App\Http\Controllers\Controller;
-use App\Mail\FeedbackCallFormMail;
+use App\Mail\FeedbackFormMail;
 use App\Models\Feedback;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
 class FeedbackCallController extends Controller
 {
-    //    public function create()
-    //    {
-    //        return view('site.feedback.feedback_call_create');
-    //    }
+    public function create()
+    {
+        return view('partials.forms.backcall_modal');
+    }
 
     public function store(Request $request)
     {
@@ -27,7 +27,11 @@ class FeedbackCallController extends Controller
 
         $feedback = Feedback::create(array_merge($request->only('name', 'phone'), ['appeal_type' => self::APPEAL_TYPE_FEEDBACK_CALL]));
 
-        Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackCallFormMail($feedback));
+        Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(
+            $feedback,
+            'Новое обращение из формы заказа звонка',
+            'emails.feedback_call_form'
+        ));
 
         return redirect($previousUrl)->with('success', __('locallang.message_sent'));
     }

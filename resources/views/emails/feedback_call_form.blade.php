@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Новое обращение из формы заказа звонка</h1>
-<p><strong>Имя:</strong> {{ $contact->name }}</p>
-<p><strong>Телефон:</strong> {{ $contact->phone }}</p>
+<p><strong>Имя:</strong> {{ $feedback->name }}</p>
+<p><strong>Телефон:</strong> {{ $feedback->phone }}</p>
 </body>
 </html>

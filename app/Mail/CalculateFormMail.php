@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\Feedback;
+use App\Models\Contact;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -10,22 +10,21 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class FeedbackCallFormMail extends Mailable
+class CalculateFormMail extends Mailable
 {
     use Queueable;
     use SerializesModels;
 
-    public Feedback $feedback;
+    public Contact $contact;
     public string $fromEmail; // новое поле для динамического email
 
     /**
      * Create a new message instance.
      */
-    public function __construct(Feedback $feedback)
+    public function __construct(Contact $contact)
     {
-        $this->feedback = $feedback;
-        //$this->fromEmail = $feedback->email ?: env('MAIL_FROM_ADDRESS');
-        $this->fromEmail = env('MAIL_FROM_ADDRESS');
+        $this->contact = $contact;
+        $this->fromEmail = $contact->email ?: env('MAIL_FROM_ADDRESS');
     }
 
     /**
@@ -34,8 +33,8 @@ class FeedbackCallFormMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Новое обращение из формы заказа звонка',
-            from: new Address($this->fromEmail, $this->feedback->name),
+            subject: 'Новое обращение с формы обратной связи',
+            from: new Address($this->fromEmail, $this->contact->name),
         );
     }
 
@@ -45,9 +44,9 @@ class FeedbackCallFormMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.feedback_call_form',
+            view: 'emails.contact_form',
             with: [
-                'contact' => $this->feedback,
+                'contact' => $this->contact,
             ],
         );
     }

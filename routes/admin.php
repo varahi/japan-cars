@@ -15,7 +15,6 @@ use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\FaqController;
 
-
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->name('admin.dashboard')

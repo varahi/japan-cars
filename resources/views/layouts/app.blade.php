@@ -20,6 +20,9 @@
 </head>
 <body>
 
+@if(session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
 @include('partials.header.main_page', ['class' => 'page'])
 @include('partials.header.header_mobile')
 
