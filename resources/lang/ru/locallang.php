@@ -126,4 +126,6 @@ return [
     'order_call' => 'Заказать звонок',
     'get_calculate' => 'Получить расчет',
     'calculate_auto' => 'Расчет авто',
+    'leave_request' => 'Оставить заявку',
+    'send_request' => 'Отправить заявку'
 ];

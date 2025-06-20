@@ -29,8 +29,11 @@ Route::get('/contact', [ContactController::class, 'create'])->name('contact.crea
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 // Feedback form
-Route::get('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'create'])->name('feedback_form.create');
+//Route::get('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'create'])->name('feedback_form.create');
 Route::post('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'store'])->name('feedback_form.store');
 
-Route::get('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'create'])->name('calculate_form.create');
+//Route::get('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'create'])->name('calculate_form.create');
 Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'store'])->name('calculate_form.store');
+
+//Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
+Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');

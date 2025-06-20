@@ -14,4 +14,6 @@ class Controller extends BaseController
     public const APPEAL_TYPE_FEEDBACK_CALL = '1';
 
     public const APPEAL_TYPE_CALCULATE = '2';
+
+    public const APPEAL_TYPE_REQUEST = '3';
 }
