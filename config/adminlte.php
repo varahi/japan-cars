@@ -334,11 +334,11 @@ return [
             //'label' => 4,
             //'label_color' => 'success',
         ],
-        [
-            'text' => 'feedback',
-            'url' => 'admin/contacts',
-            'icon' => 'far fa-envelope-open',
-        ],
+//        [
+//            'text' => 'feedback',
+//            'url' => 'admin/contacts',
+//            'icon' => 'far fa-envelope-open',
+//        ],
         [
             'text' => 'reviews',
             'url' => 'admin/reviews',
@@ -397,6 +397,47 @@ return [
 //            'url' => 'admin/admins',
 //            'icon' => 'far fa-fw fa-user',
 //        ],
+
+//        ['header' => 'feedbacks'],
+//        [
+//            'text' => 'callbacks',
+//            'url' => 'admin/callbacks',
+//            'icon' => 'fas fa-envelope-open',
+//        ],
+//        [
+//            'text' => 'calculates',
+//            'url' => 'admin/calculates',
+//            'icon' => 'fas fa-fax',
+//        ],
+//        [
+//            'text' => 'requests',
+//            'url' => 'admin/requests',
+//            'icon' => 'fas fa-envelope-square',
+//        ],
+
+        ['header' => 'site_requests'],
+        [
+            'text' => 'site_requests',
+            'icon' => 'fas fa-fw fa-share',
+            'submenu' => [
+                [
+                    'text' => 'callbacks',
+                    'url' => 'admin/callbacks',
+                    'icon' => 'fas fa-envelope-open',
+                ],
+                [
+                    'text' => 'calculates',
+                    'url' => 'admin/calculates',
+                    'icon' => 'fas fa-fax',
+                ],
+                [
+                    'text' => 'requests',
+                    'url' => 'admin/requests',
+                    'icon' => 'fas fa-envelope-square',
+                ],
+            ],
+        ],
+
         ['header' => 'users_settings'],
         [
             'text' => 'users',

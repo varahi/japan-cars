@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Form\ContactController;
+use App\Http\Controllers\Site\FaqController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ReviewController;
-use App\Http\Controllers\Site\FaqController;
 use Illuminate\Support\Facades\Route;
 
 // Front-end pages
@@ -27,3 +27,13 @@ Route::resource('faqs', FaqController::class);
 // Contact form
 Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+// Feedback form
+//Route::get('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'create'])->name('feedback_form.create');
+Route::post('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'store'])->name('feedback_form.store');
+
+//Route::get('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'create'])->name('calculate_form.create');
+Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'store'])->name('calculate_form.store');
+
+//Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
+Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');

@@ -1,6 +1,8 @@
 @extends('layouts.main')
 
 @section('content')
+    @include('partials.content.main_promo')
+    @include('partials.content.scheme_work')
     <section id="news_main">
         <div class="container">
             <div class="row">
@@ -59,6 +61,4 @@
             </div>
         </div>
     </section>
-    @include('partials.content.scheme_work')
-    @include('partials.content.main_promo')
 @endsection

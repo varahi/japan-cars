@@ -85,3 +85,100 @@ $(function() {
         });
     });
 })
+
+
+
+
+
+var backcall_modal = document.getElementById("backcall_modal");
+
+var backcall_btn = document.getElementById("backcall");
+
+var backcall_span = document.getElementsByClassName("backcall_close")[0];
+
+backcall_btn.onclick = function() {
+  backcall_modal.style.display = "block";
+}
+
+backcall_span.onclick = function() {
+  backcall_modal.style.display = "none";
+}
+
+window.onclick = function(event) {
+  if (event.target == backcall_modal) {
+    backcall_modal.style.display = "none";
+  }
+}
+
+
+var request_modal = document.getElementById("request_modal");
+var request_btn = document.getElementById("request");
+var request_span = document.getElementsByClassName("request_close")[0];
+
+if (request_btn) {
+    request_btn.onclick = function() {
+        request_modal.style.display = "block";
+    }
+}
+
+if(request_span) {
+    request_span.onclick = function() {
+        request_modal.style.display = "none";
+    }
+}
+
+window.onclick = function(event) {
+  if (event.target == request_modal) {
+    request_modal.style.display = "none";
+  }
+}
+
+
+var calculate_modal = document.getElementById("calculate_modal");
+
+var calculate_btn = document.getElementById("calculate");
+
+var calculate_span = document.getElementsByClassName("calculate_close")[0];
+
+if(calculate_btn) {
+    calculate_btn.onclick = function() {
+        calculate_modal.style.display = "block";
+    }
+}
+
+if(calculate_span) {
+    calculate_span.onclick = function() {
+        calculate_modal.style.display = "none";
+    }
+}
+
+window.onclick = function(event) {
+  if (event.target == calculate_modal) {
+    calculate_modal.style.display = "none";
+  }
+}
+
+
+var currencies_modal = document.getElementById("currencies_modal");
+
+var currencies_btn = document.getElementById("currencies");
+
+var currencies_span = document.getElementsByClassName("currencies_close")[0];
+
+if(currencies_modal) {
+    currencies_btn.onclick = function() {
+        currencies_modal.style.display = "block";
+    }
+}
+
+if(currencies_span) {
+    currencies_span.onclick = function() {
+        currencies_modal.style.display = "none";
+    }
+}
+
+window.onclick = function(event) {
+  if (event.target == currencies_modal) {
+    currencies_modal.style.display = "none";
+  }
+}

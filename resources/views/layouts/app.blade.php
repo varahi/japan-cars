@@ -20,6 +20,9 @@
 </head>
 <body>
 
+@if(session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
 @include('partials.header.main_page', ['class' => 'page'])
 @include('partials.header.header_mobile')
 
@@ -31,6 +34,11 @@
 
 @include('partials.footer.footer')
 @include('partials.footer.copyright')
+
+@include('partials.forms.backcall_modal')
+@include('partials.forms.request_modal')
+@include('partials.forms.calculate_modal')
+@include('partials.forms.currencies_modal')
 
 <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 <script src="{{ asset('site/js/bootstrap.min.js') }}"></script>
