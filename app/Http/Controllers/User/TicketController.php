@@ -30,7 +30,21 @@ class TicketController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'priority' => 'required|integer',
+        ]);
+
+        $ticket = Ticket::create([
+            'title' => $request->title,
+            'description' => $request->description,
+            'user_id' => auth()->id(), // Если администраторы создают тикеты
+            'priority' => $request->priority,
+            'status' => 0
+        ]);
+
+        return redirect()->route('user.tickets.index')->with('success', __('messages.ticket_created'));
     }
 
     /**
