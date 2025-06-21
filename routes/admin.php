@@ -110,3 +110,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('faqs', FaqController::class);
 });
+
+// Tickets
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('tickets', \App\Http\Controllers\Admin\TicketController::class);
+});
+
+// Answers
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('answers', \App\Http\Controllers\Admin\AnswerController::class);
+});

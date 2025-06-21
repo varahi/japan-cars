@@ -9,6 +9,8 @@
                 <h2>{{ __('Profile') }}</h2>
             </div>
 
+            <a href="{{ route('user.tickets.index') }}">Тикеты пользователя</a>
+
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <div class="head_btn">

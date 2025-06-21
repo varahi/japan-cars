@@ -7,8 +7,6 @@ use App\Models\Review;
 use App\Repositories\NewsRepository;
 use Carbon\Carbon;
 
-//use App\Models\Post;
-
 class IndexController extends Controller
 {
     public function __construct(
