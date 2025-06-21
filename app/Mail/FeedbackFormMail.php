@@ -28,7 +28,8 @@ class FeedbackFormMail extends Mailable
         } elseif (env('MAIL_TO_ADDRESS') !== null) {
             $this->fromEmail = env('MAIL_FROM_ADDRESS'); // Email from .env
         } else {
-            $this->fromEmail = config('mail.mail_from_address'); // Email from config
+            //$this->fromEmail = config('mail.mail_from_address'); // Email from config
+            $this->fromEmail = 'info@t3dev.ru';
         }
 
         $this->feedback = $feedback;
