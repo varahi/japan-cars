@@ -31,8 +31,7 @@ class FeedbackCallController extends Controller
         if (env('MAIL_TO_ADDRESS') !== null) {
             $mailToAddress = env('MAIL_TO_ADDRESS');
         } else {
-            //$mailToAddress = config('mail.mail_to_address');
-            $mailToAddress = 'info@t3dev.ru';
+            $mailToAddress = config('mail.mail_to_address');
         }
 
         Mail::to($mailToAddress)->send(new FeedbackFormMail(
