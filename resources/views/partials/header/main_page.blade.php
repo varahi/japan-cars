@@ -26,7 +26,11 @@
                             <button id="currencies">Курсы валют</button>
                         </div>
                         <div class="lk">
-                            <a href="{{ route('login') }}">Личный кабинет<i></i></a>
+                            @if (auth()->check())
+                                <a href="{{ route('profile.edit') }}">{{ __('locallang.profile') }}<i></i></a>
+                            @else
+                                <a href="{{ route('login') }}">{{ __('locallang.lk') }}<i></i></a>
+                            @endif
                         </div>
                     </div>
                     <div class="nav">
