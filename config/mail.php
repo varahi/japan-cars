@@ -115,4 +115,9 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    //'mail_to_address' => 'no-reply@narodnyyavto.ru',
+    //'mail_from_address' => 'no-reply@narodnyyavto.ru',
+    'mail_to_address' => 'info@t3dev.ru',
+    'mail_from_address' => 'info@t3dev.ru',
+
 ];

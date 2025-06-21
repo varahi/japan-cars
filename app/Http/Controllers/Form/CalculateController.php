@@ -35,7 +35,13 @@ class CalculateController extends Controller
             ['appeal_type' => $calculateTypeId]
         ));
 
-        Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(
+        if (env('MAIL_TO_ADDRESS') !== null) {
+            $mailToAddress = env('MAIL_TO_ADDRESS');
+        } else {
+            $mailToAddress = config('mail.mail_to_address');
+        }
+
+        Mail::to($mailToAddress)->send(new FeedbackFormMail(
             $feedback,
             'Новое обращение на расчет стоимости авто',
             'emails.calculate_form'

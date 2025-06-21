@@ -33,7 +33,13 @@ class RequestController extends Controller
             ['appeal_type' => $typeId]
         ));
 
-        Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(
+        if (env('MAIL_TO_ADDRESS') !== null) {
+            $mailToAddress = env('MAIL_TO_ADDRESS');
+        } else {
+            $mailToAddress = config('mail.mail_to_address');
+        }
+
+        Mail::to($mailToAddress)->send(new FeedbackFormMail(
             $feedback,
             'Новое обращение на заявку авто',
             'emails.request_form'
