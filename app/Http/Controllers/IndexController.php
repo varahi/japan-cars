@@ -32,6 +32,6 @@ class IndexController extends Controller
 
     public function testEnv()
     {
-        dd(getenv());
+        //dd(getenv());
     }
 }

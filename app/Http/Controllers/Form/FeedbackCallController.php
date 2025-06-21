@@ -28,7 +28,13 @@ class FeedbackCallController extends Controller
 
         $feedback = Feedback::create(array_merge($request->only('name', 'phone'), ['appeal_type' => $callbackTypeId]));
 
-        Mail::to(env('MAIL_TO_ADDRESS'))->send(new FeedbackFormMail(
+        if (env('MAIL_TO_ADDRESS') !== null) {
+            $mailToAddress = env('MAIL_TO_ADDRESS');
+        } else {
+            $mailToAddress = config('mail.mail_to_address');
+        }
+
+        Mail::to($mailToAddress)->send(new FeedbackFormMail(
             $feedback,
             'Новое обращение из формы заказа звонка',
             'emails.feedback_call_form'
