@@ -25,13 +25,7 @@
                                 <td>{{ $ticket->title }}</td>
                                 <td>{{ Str::limit($ticket->description, 150) }}</td>
                                 <td>
-                                    @if ($ticket->priority == config('ticket.priority.low'))
-                                        Низкий
-                                    @elseif ($ticket->priority == config('ticket.priority.middle'))
-                                        Средний
-                                    @elseif ($ticket->priority == config('ticket.priority.high'))
-                                        Высокий
-                                    @endif
+                                    @include('partials.content.tickets.priority')
                                 </td>
                                 <td>
                                     @if ($ticket->status == config('ticket.status.open'))

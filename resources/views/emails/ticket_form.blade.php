@@ -12,13 +12,7 @@
 <p><strong>Заголовок сообщения:</strong> {{ $ticket->title }}</p>
 <p><strong>Текст сообщения:</strong>  {!! nl2br(e($ticket->description)) !!}</p>
 <p><strong>Приоритет:</strong>
-    @if ($ticket->priority == config('ticket.priority.low'))
-        Низкий
-    @elseif ($ticket->priority == config('ticket.priority.middle'))
-        Средний
-    @elseif ($ticket->priority == config('ticket.priority.high'))
-        Высокий
-    @endif
+    @include('partials.content.tickets.priority')
 </p>
 </body>
 </html>

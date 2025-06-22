@@ -3,18 +3,22 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Answer;
 use App\Models\Ticket;
+use Composer\XdebugHandler\Status;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TicketController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $tickets = Ticket::with('user')->get();
-        return view('admin.tickets.index', compact('tickets'));
+        $status = $request->query('status');
+        $tickets = Ticket::where('status', $status)->get();
+        return view('admin.tickets.index', compact('tickets', 'status'));
     }
 
     /**
@@ -33,20 +37,49 @@ class TicketController extends Controller
         //
     }
 
+    public function storeResponse(Request $request, Ticket $ticket)
+    {
+        $request->validate([
+            'answer' => 'nullable|string|max:1000',
+        ]);
+
+        // Создайте новый ответ для тикета
+        $response = new Answer();
+        $response->answer = $request->input('answer');
+        $response->ticket_id = $ticket->id;
+        $response->user_id = auth()->id(); // ID текущего пользователяб т.е. админа
+        $response->save();
+
+        if ($request->has('close_ticket')) {
+            $ticket->status = 1;
+            $response->answer = 'Тикет закрыт администратором ' . Auth::user()->name;
+        } elseif ($request->has('open_ticket')) {
+            $ticket->status = 0;
+            $response->answer = 'Тикет открыт администратором ' . Auth::user()->name;
+        }
+
+        $response->save();
+        $ticket->save();
+
+        return redirect()->route('admin.tickets.edit', ['ticket' => $ticket, 'status' => $ticket->status])
+            ->with('success', __('locallang.answer_added'));
+    }
+
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Ticket $ticket)
     {
-        //
+        return view('admin.tickets.show', compact('ticket'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Request $request, Ticket $ticket)
     {
-        //
+        $status = $request->query('status');
+        return view('admin.tickets.edit', compact('ticket', 'status'));
     }
 
     /**
@@ -60,8 +93,12 @@ class TicketController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, Ticket $ticket)
     {
-        //
+        $status = $request->query('status');
+        $ticket->answers()->delete();
+        $ticket->delete();
+
+        return redirect()->route('admin.tickets.index', ['status' => $status])->with('success', __('locallang.ticket_deleted'));
     }
 }

@@ -16,7 +16,8 @@ class TicketController extends Controller
      */
     public function index()
     {
-        $tickets = Ticket::with('user')->get();
+        //$tickets = Ticket::with('user')->get();
+        $tickets = Ticket::with('user')->where('status', 0)->get();
         return view('site.tickets.index', compact('tickets'));
     }
 

@@ -12,7 +12,7 @@ return new class () extends Migration {
     {
         Schema::create('answers', function (Blueprint $table) {
             $table->id();
-            $table->text('answer');
+            $table->text('answer')->nullable();
             $table->foreignId('ticket_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->integer('position')->default(0); // Позиция по умолчанию

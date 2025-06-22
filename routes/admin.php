@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeedbackController;
+use App\Http\Controllers\Admin\TicketController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -113,7 +114,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
 // Tickets
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    Route::resource('tickets', \App\Http\Controllers\Admin\TicketController::class);
+    Route::resource('tickets', TicketController::class);
+    Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('tickets.responses.store');
+
+    //Route::get('tickets', [TicketController::class, 'index'])->name('admin.tickets.index');
+    //Route::get('tickets-closed', [TicketController::class, 'indexClosed'])->name('admin.tickets.indexClosed');
+    //Route::get('/admin/tickets', [TicketController::class, 'indexOpen'])->name('tickets.indexOpen');
+    //Route::get('/admin/tickets/show/{ticket}', [TicketController::class, 'show'])->name('admin.tickets.show');
 });
 
 // Answers

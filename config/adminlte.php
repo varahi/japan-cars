@@ -466,15 +466,18 @@ return [
         ['header' => '---'],
         ['header' => 'ticket_system'],
         [
-            'text' => 'tickets',
-            'url' => 'admin/tickets',
+            'text' => 'open_tickets',
+            'url' => 'admin/tickets?status=0',
             'icon' => 'far fa-comments',
         ],
         [
-            'text' => 'answers',
-            'url' => 'admin/answers',
+            'text' => 'closed_tickets',
+            'url' => 'admin/tickets?status=1',
             'icon' => 'fas fa-comment-slash',
         ],
+        ['header' => '---'],
+
+
 //        [
 //            'text' => 'change_password',
 //            'url' => 'admin/settings',

@@ -21,7 +21,9 @@ class Ticket extends Model
         'status',
         'position',
         'is_hidden',
-        'cruser_id'
+        'cruser_id',
+        'close_ticket',
+        'open_ticket'
     ];
 
     public function user()
