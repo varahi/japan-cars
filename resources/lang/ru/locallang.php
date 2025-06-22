@@ -143,5 +143,6 @@ return [
     'process' => 'Обработать',
     'answer_added' => 'Ответ добавлен',
     'close_ticket' => 'Закрыть тикет',
-    'open_ticket' => 'Открыть тикет'
+    'open_ticket' => 'Открыть тикет',
+    'ticket_deleted' => 'Тикет удален'
 ];

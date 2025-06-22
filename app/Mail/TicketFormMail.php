@@ -13,6 +13,7 @@ use Illuminate\Queue\SerializesModels;
 class TicketFormMail extends Mailable
 {
     use Queueable;
+
     use SerializesModels;
 
     public Ticket $ticket;
@@ -37,7 +38,7 @@ class TicketFormMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Новое обращение из системы тиектов',
+            subject: 'Новое обращение в службу поддержки',
             from: new Address($this->fromEmail, $this->fromName),
         );
     }

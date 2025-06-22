@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AnswerFormMail;
 use App\Models\Answer;
 use App\Models\Ticket;
-use Composer\XdebugHandler\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class TicketController extends Controller
 {
@@ -60,6 +61,8 @@ class TicketController extends Controller
 
         $response->save();
         $ticket->save();
+
+        Mail::to($ticket->user->email, $ticket->user->name)->send(new AnswerFormMail($ticket, $response->answer));
 
         return redirect()->route('admin.tickets.edit', ['ticket' => $ticket, 'status' => $ticket->status])
             ->with('success', __('locallang.answer_added'));

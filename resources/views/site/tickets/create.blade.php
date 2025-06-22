@@ -30,7 +30,7 @@
                             <label for="priority">Приоритет</label>
                             <select id="priority" name="priority" class="form-control" required>
                                 <option value="{{ config('ticket.priority.low') }}">Низкий</option>
-                                <option value="{{ config('ticket.priority.low') }}">Средний</option>
+                                <option value="{{ config('ticket.priority.middle') }}">Средний</option>
                                 <option value="{{ config('ticket.priority.high') }}">Высокий</option>
                             </select>
                         </div>

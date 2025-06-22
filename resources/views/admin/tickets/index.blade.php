@@ -39,11 +39,11 @@
                     @include('partials.content.tickets.priority')
                 </td>
                 <td>
-                    <a href="{{ route('admin.tickets.show', $ticket) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
-                    <a href="{{ route('admin.tickets.edit', ['ticket' => $ticket->id, 'status' => $status]) }}" class="btn btn-primary btn-sm">
+{{--                    <a href="{{ route('admin.tickets.show', $ticket) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>--}}
+                    <a href="{{ route('admin.tickets.edit', ['ticket' => $ticket->id, 'status' => $ticket->status]) }}" class="btn btn-primary btn-sm">
                         {{ __('locallang.process')  }}
                     </a>
-                    <form action="{{ route('admin.tickets.destroy', $ticket) }}" method="POST" style="display:inline-block"
+                    <form action="{{ route('admin.tickets.destroy', ['ticket' => $ticket->id, 'status' => $ticket->status]) }}" method="POST" style="display:inline-block"
                           onsubmit="confirmDelete(this);">
                         @csrf
                         @method('DELETE')
