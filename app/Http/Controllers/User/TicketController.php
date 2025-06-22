@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\TicketFormMail;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
 
 class TicketController extends Controller
 {
@@ -36,13 +39,17 @@ class TicketController extends Controller
             'priority' => 'required|integer',
         ]);
 
+        $user = Auth::user();
         $ticket = Ticket::create([
             'title' => $request->title,
             'description' => $request->description,
-            'user_id' => auth()->id(), // Если администраторы создают тикеты
+            'user_id' => auth()->id(), // If of user
             'priority' => $request->priority,
             'status' => 0
         ]);
+
+        // Send email to admin
+        Mail::to(env('MAIL_TO_ADDRESS'))->send(new TicketFormMail($ticket, $user));
 
         return redirect()->route('user.tickets.index')->with('success', __('messages.ticket_created'));
     }
