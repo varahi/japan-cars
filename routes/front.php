@@ -43,7 +43,9 @@ Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::clas
 // User tickets
 Route::group(['middleware' => ['auth', 'user']], function () {
     Route::get('/tickets', [TicketController::class, 'index'])->name('user.tickets.index');
-    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('user.tickets.show');
+    Route::get('/tickets/show/{ticket}', [TicketController::class, 'show'])->name('user.tickets.show');
+    Route::get('/tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('user.tickets.edit');
     Route::post('/tickets', [TicketController::class, 'store'])->name('user.tickets.store');
     Route::get('/ticket-create', [TicketController::class, 'create'])->name('user.tickets.create');
+    Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('user.tickets.responses.store');
 });

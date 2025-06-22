@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AnswerFormMail;
+use App\Mail\AnswerToAdminFormMail;
 use App\Mail\TicketFormMail;
+use App\Models\Answer;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -55,6 +58,33 @@ class TicketController extends Controller
         return redirect()->route('user.tickets.index')->with('success', __('messages.ticket_created'));
     }
 
+    public function storeResponse(Request $request, Ticket $ticket)
+    {
+        $request->validate([
+            'answer' => 'nullable|string|max:1000',
+        ]);
+
+        // Создайте новый ответ для тикета
+        $response = new Answer();
+        $response->answer = $request->input('answer');
+        $response->ticket_id = $ticket->id;
+        $response->user_id = auth()->id(); // ID текущего пользователяб т.е. front-end user
+        $response->save();
+
+        $response->save();
+        $ticket->save();
+
+        if (env('MAIL_TO_ADDRESS') !== null) {
+            $mailToAddress = env('MAIL_TO_ADDRESS');
+        } else {
+            $mailToAddress = config('mail.mail_to_address');
+        }
+
+        Mail::to($mailToAddress)->send(new AnswerToAdminFormMail($ticket, $response->answer));
+
+        return redirect()->route('user.tickets.index')->with('success', __('messages.your_answer_added'));
+    }
+
     /**
      * Display the specified resource.
      */
@@ -66,9 +96,9 @@ class TicketController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Ticket $ticket)
     {
-        //
+        return view('site.tickets.edit', compact('ticket'));
     }
 
     /**

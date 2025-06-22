@@ -34,7 +34,7 @@
                                         Закрыт
                                     @endif
                                 </td>
-                                <td><a href="{{ route('user.tickets.show', $ticket->id) }}" class="btn btn-primary">Показать</a></td>
+                                <td><a href="{{ route('user.tickets.edit', $ticket->id) }}" class="btn btn-primary">Показать</a></td>
                             </tr>
                         @endforeach
                         </tbody>

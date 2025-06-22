@@ -107,7 +107,6 @@ return [
     'edit_profile' => 'Редактировать профиль',
     'update_profile' => 'Обновить профиль',
     'create_user' => 'Создать пользователя',
-    'message_sent' => 'Ваше сообщение отправлено!',
     'contact_form' => 'Контактная форма',
     'message' => 'Сообщение',
     'contacts' => 'Контакты',
@@ -144,5 +143,6 @@ return [
     'answer_added' => 'Ответ добавлен',
     'close_ticket' => 'Закрыть тикет',
     'open_ticket' => 'Открыть тикет',
-    'ticket_deleted' => 'Тикет удален'
+    'ticket_deleted' => 'Тикет удален',
+    'ticket_list' => 'Список заявок'
 ];
