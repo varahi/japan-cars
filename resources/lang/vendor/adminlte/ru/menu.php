@@ -36,5 +36,10 @@ return [
     'site_requests' => 'ЗАЯВКИ С САЙТА',
     'callbacks' => 'Обратные звонки',
     'calculates' => 'Заявки на расчет',
-    'requests' => 'Заявки на связь'
+    'requests' => 'Заявки на связь',
+    'ticket_system' => 'СИСТЕМА ЗАЯВОК',
+    'tickets' => 'Тикеты',
+    'open_tickets' => 'Открытые тикеты',
+    'closed_tickets' => 'Закрытые тикеты',
+    'answers' => 'Ответы'
 ];

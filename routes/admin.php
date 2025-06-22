@@ -15,39 +15,28 @@ use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeedbackController;
+use App\Http\Controllers\Admin\TicketController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->name('admin.dashboard')
     ->middleware('admin');
 
-// User list
-Route::get('admin/admins', [UserController::class, 'admins'])->name('admin.users.admins');
+// Admins list
+Route::get('admin/admins', [UserController::class, 'admins'])
+    ->name('admin.users.admins')
+    ->middleware('admin');
 
-//
-//// Просмотр пользователя
-//Route::get('admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');
-//
-//// Create user
-////Route::get('admin/users/create', [UserController::class, 'create'])->name('admin.users.create');
-//
-//// Форма редактирования пользователя
-//Route::get('admin/users/{user}/edit', [UserController::class, 'edit'])->name('admin.users.edit');
-//
-//// Обновление пользователя
-//Route::put('admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
-//
-//// Delete user
-//Route::delete('admin/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
-
-// Users
+// Users list
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class);
 });
 
 // Profile
-Route::get('admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-Route::post('admin/profile', [ProfileController::class, 'update'])->name('profile.update');
+Route::group(['middleware' => ['auth', 'admin']], function () {
+    Route::get('admin/profile', [ProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::post('admin/profile', [ProfileController::class, 'update'])->name('admin.profile.update');
+});
 
 // Pages
 Route::resource('admin/pages', PageController::class);
@@ -63,7 +52,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('articles', [NewsController::class, 'articles'])->name('articles.index');
 });
 
-Route::group(['prefix' => 'admin/categories', 'as' => 'admin.categories.'], function () {
+// Categories
+Route::group(['prefix' => 'admin/categories', 'as' => 'admin.categories.', 'middleware' => ['auth', 'admin']], function () {
     Route::get('/', [CategoryController::class, 'index'])->name('index');
     Route::get('/create', [CategoryController::class, 'create'])->name('create');
     Route::post('/', [CategoryController::class, 'store'])->name('store');
@@ -102,9 +92,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 // Feedbacks
-Route::get('/admin/callbacks', [FeedbackController::class, 'callbackIndex'])->name('admin.feedbacks.callbacks');
-Route::get('/admin/calculates', [FeedbackController::class, 'calculateIndex'])->name('admin.feedbacks.calculates');
-Route::get('/admin/requests', [FeedbackController::class, 'requestIndex'])->name('admin.feedbacks.requests');
+Route::group(['middleware' => ['auth', 'admin']], function () {
+    Route::get('/admin/callbacks', [FeedbackController::class, 'callbackIndex'])->name('admin.feedbacks.callbacks');
+    Route::get('/admin/calculates', [FeedbackController::class, 'calculateIndex'])->name('admin.feedbacks.calculates');
+    Route::get('/admin/requests', [FeedbackController::class, 'requestIndex'])->name('admin.feedbacks.requests');
+});
+
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/feedbacks/delete/{feedback}', [FeedbackController::class, 'destroy'])->name('admin.feedbacks.destroy');
 });
@@ -117,4 +110,20 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 // FAQS
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('faqs', FaqController::class);
+});
+
+// Tickets
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('tickets', TicketController::class);
+    Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('tickets.responses.store');
+
+    //Route::get('tickets', [TicketController::class, 'index'])->name('admin.tickets.index');
+    //Route::get('tickets-closed', [TicketController::class, 'indexClosed'])->name('admin.tickets.indexClosed');
+    //Route::get('/admin/tickets', [TicketController::class, 'indexOpen'])->name('tickets.indexOpen');
+    //Route::get('/admin/tickets/show/{ticket}', [TicketController::class, 'show'])->name('admin.tickets.show');
+});
+
+// Answers
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('answers', \App\Http\Controllers\Admin\AnswerController::class);
 });

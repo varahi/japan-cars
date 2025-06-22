@@ -45,6 +45,6 @@ class RequestController extends Controller
             'emails.request_form'
         ));
 
-        return redirect($previousUrl)->with('success', __('locallang.message_sent'));
+        return redirect($previousUrl)->with('success', __('messages.message_sent'));
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ReviewController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\User\TicketController;
 
 // Front-end pages
 //Route::resource('pages', IndexController::class)->parameters([
@@ -23,7 +24,7 @@ Route::resource('reviews', ReviewController::class);
 
 // Front-end faqs
 Route::resource('faqs', FaqController::class);
-Route::get('/test-env', [\App\Http\Controllers\IndexController::class, 'testEnv'])->name('page.test-env');
+//Route::get('/test-env', [\App\Http\Controllers\IndexController::class, 'testEnv'])->name('page.test-env');
 
 // Contact form
 Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
@@ -38,3 +39,13 @@ Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::
 
 //Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
 Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');
+
+// User tickets
+Route::group(['middleware' => ['auth', 'user']], function () {
+    Route::get('/tickets', [TicketController::class, 'index'])->name('user.tickets.index');
+    Route::get('/tickets/show/{ticket}', [TicketController::class, 'show'])->name('user.tickets.show');
+    Route::get('/tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('user.tickets.edit');
+    Route::post('/tickets', [TicketController::class, 'store'])->name('user.tickets.store');
+    Route::get('/ticket-create', [TicketController::class, 'create'])->name('user.tickets.create');
+    Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('user.tickets.responses.store');
+});
