@@ -462,6 +462,22 @@ return [
             'url' => 'admin/profile',
             'icon' => 'fas fa-fw fa-user',
         ],
+
+        ['header' => '---'],
+        ['header' => 'ticket_system'],
+        [
+            'text' => 'open_tickets',
+            'url' => 'admin/tickets?status=0',
+            'icon' => 'far fa-comments',
+        ],
+        [
+            'text' => 'closed_tickets',
+            'url' => 'admin/tickets?status=1',
+            'icon' => 'fas fa-comment-slash',
+        ],
+        ['header' => '---'],
+
+
 //        [
 //            'text' => 'change_password',
 //            'url' => 'admin/settings',

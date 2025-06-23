@@ -18,8 +18,9 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         $user = Auth::user();
+
         if ($user && !$user->hasRole('admin')) {
-            return redirect()->route('profile.edit');
+            return redirect()->route('profile.edit')->withErrors('У вас нет доступа к этой странице.');
         }
         return $next($request);
     }

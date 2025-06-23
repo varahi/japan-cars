@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Form;
 
 use App\Http\Controllers\Controller;
-use App\Mail\ContactFormMail;
 use App\Mail\FeedbackFormMail;
 use App\Models\Feedback;
 use Illuminate\Http\Request;
@@ -47,7 +46,7 @@ class CalculateController extends Controller
             'emails.calculate_form'
         ));
 
-        return redirect($previousUrl)->with('success', __('locallang.message_sent'));
+        return redirect($previousUrl)->with('success', __('messages.message_sent'));
     }
 
 }

@@ -39,7 +39,11 @@
                             <li><a href="{{ route('pages.show', 'rabota-ofisa') }}">Работа офиса</a></li>
                         </ul>
                         <div class="lk">
-                            <a href="{{ route('login') }}">Личный кабинет<i></i></a>
+                            @if (auth()->check())
+                                <a href="{{ route('profile.edit') }}">{{ __('locallang.profile') }}<i></i></a>
+                            @else
+                                <a href="{{ route('login') }}">{{ __('locallang.lk') }}<i></i></a>
+                            @endif
                         </div>
                         <div class="socseti">
                             <a class="tg" href="#"><i></i></a>
