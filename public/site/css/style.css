@@ -1375,6 +1375,152 @@ text-align: center;
   border: 0;
 }
 
+.auth {
+	background: #333333;
+  border-radius: 20px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 300px;
+  position: relative;
+}
+
+.auth input {
+	width: 100%;
+  background: #333;
+  border: 1px solid #ddd;
+  border-radius: 60px;
+  padding: 7px 10px;
+  margin: 15px 0;
+}
+
+.auth button  {
+	width: 100%;
+  border: 0;
+  padding: 7px;
+  border-radius: 60px;
+  background: #CA8D57;
+  color: #fff;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.auth button:hover {
+  text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.auth input:focus-visible {
+	outline: 1px solid #CA8D57;
+	border-color: #CA8D57;
+}
+
+.link_reg {
+	width: 300px;
+  margin: 0 auto;
+    margin-top: 0px;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+.link_reg a {
+color: #ca8d57;
+  text-decoration: underline;
+}
+
+.link_reg a:hover {
+	color: #d9c66c;
+  text-decoration: underline;
+}
+
+
+.reg_block {
+	background: #333333;
+  border-radius: 20px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 340px;
+  position: relative;
+}
+
+.reg_block input {
+	width: 100%;
+  background: #333;
+  border: 1px solid #ddd;
+  border-radius: 60px;
+  padding: 7px 10px;
+  margin: 15px 0;
+}
+
+.reg_block button  {
+	width: 100%;
+  border: 0;
+  padding: 7px;
+  border-radius: 60px;
+  background: #CA8D57;
+  color: #fff;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.reg_block button:hover {
+  text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.reg_block input:focus-visible {
+	outline: 1px solid #CA8D57;
+	border-color: #CA8D57;
+}
+
+.check_pd {
+display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.check_pd input[type="checkbox"] {
+      accent-color: #CA8D57;
+      -ms-transform: scale(1.5); /* IE */
+  -moz-transform: scale(1.5); /* FF */
+  -webkit-transform: scale(1.5); /* Safari and Chrome */
+  -o-transform: scale(1.5); /* Opera */
+  transform: scale(1.5);
+  padding: 10px;
+  width: 80px;
+    }
+
+.check_pd input[type="checkbox"]:checked {
+      accent-color: #CA8D57;
+      -ms-transform: scale(1.5); /* IE */
+  -moz-transform: scale(1.5); /* FF */
+  -webkit-transform: scale(1.5); /* Safari and Chrome */
+  -o-transform: scale(1.5); /* Opera */
+  transform: scale(1.5);
+  padding: 10px;
+    }
+
+.check_pd input {
+	
+}
+
+.check_pd span {
+	font-size: 12px;
+}
+
+.check_pd span a {
+	color: #ca8d57;
+  text-decoration: underline;
+}
+
+.check_pd span a:hover {
+	color: #d9c66c;
+  text-decoration: underline;
+}
 
 @media (max-width: 600px) {
     #main_head h1 {
