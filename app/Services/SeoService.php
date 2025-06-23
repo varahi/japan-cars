@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Page;
-use App\Models\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -42,7 +41,14 @@ class SeoService
 
     public function prepareSeoData($page): array
     {
-        $seoTitle = $page->title . ' - ';
+        // Seo title
+        if($page->seo->seo_title) {
+            $seoTitle = $page->title;
+        } else {
+            $seoTitle = $page->title . ' - '. env('SEO_TITLE');
+        }
+
+        // Seo description
         if($page instanceof Page) {
             $seoDescription = Str::limit(strip_tags($page->teaser ?? $page->bodytext ?? ''), 160);
         } else {

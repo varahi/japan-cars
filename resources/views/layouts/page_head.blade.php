@@ -2,9 +2,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $page->seo->seo_title ?? $seoTitle ?? ''}} {{ env('SEO_TITLE') }}</title>
+    <title>{{ $page->seo->seo_title ?? $seoTitle ?? env('SEO_TITLE')}}</title>
     <meta name="description" content="{{ $page->seo->seo_description ?? $seoDescription}}">
-    <meta property="og:title" content="{{ $page->seo->seo_title ?? $seoTitle ?? ''}} {{ env('SEO_TITLE') }}" />
+    <meta property="og:title" content="{{ $page->seo->seo_title ?? $seoTitle ?? env('SEO_TITLE')}}" />
     <meta name="og:description" content="{{ $page->seo->seo_description ?? $seoDescription}}">
     @if(isset($seoImage))
     @if($seoImage)

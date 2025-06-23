@@ -17,6 +17,7 @@ class ReviewController extends Controller
         return view('site.reviews.index', [
             'reviews' => $reviews,
             'seoDescription' => env('SEO_DESCRIPTION'),
+            'seoTitle' => 'Отзывы наших клиентов' .' - '. env('SEO_TITLE'),
         ]);
     }
 
