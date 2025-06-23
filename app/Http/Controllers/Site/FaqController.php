@@ -15,7 +15,10 @@ class FaqController extends Controller
     {
         $faqs = Faq::where('is_hidden', 0)->orderBy('position')->get();
 
-        return view('site.faqs.index', compact('faqs'));
+        return view('site.faqs.index', [
+            'faqs' => $faqs,
+            'seoDescription' => env('SEO_DESCRIPTION'),
+        ]);
     }
 
     /**

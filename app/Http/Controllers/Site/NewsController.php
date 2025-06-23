@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\News;
 use App\Repositories\NewsRepository;
+use App\Services\SeoService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class NewsController extends Controller
 {
     public function __construct(
         private readonly NewsRepository $newsRepository,
+        private SeoService $seoService,
     ) {
         //$this->middleware('html.minify');
     }
@@ -32,7 +34,18 @@ class NewsController extends Controller
     {
         try {
             $news = News::where('slug', $slug)->firstOrFail();
-            return view('site.news.show', compact('news'));
+            $seoData = $this->seoService->prepareSeoData($news);
+            $seoImage = $this->seoService->getAbsoluteImageUrl($news->image);
+
+            return view(
+                'site.news.show',
+                [
+                'news' => $news,
+                'seoTitle' => $seoData['title'],
+                'seoDescription' => $seoData['description'],
+                'seoImage' => $seoImage,
+            ]
+            );
         } catch (ModelNotFoundException $e) {
             return redirect()->route('pages.index')->with('error', __('locallang.page_not_found'));
         }

@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\Page;
 use App\Models\Seo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SeoService
 {
@@ -35,5 +38,33 @@ class SeoService
             // If an SEO entry does not exist, create a new one and link it to the model.
             $model->seo()->create($seoData);
         }
+    }
+
+    public function prepareSeoData($page): array
+    {
+        $seoTitle = $page->title . ' - ';
+        if($page instanceof Page) {
+            $seoDescription = Str::limit($page->teaser ?? $page->bodytext ?? '', 150);
+        } else {
+            $seoDescription = Str::limit($page->teaser ?? $page->description ?? '', 150);
+        }
+        if(empty($seoDescription)) {
+            $seoDescription = env('SEO_DESCRIPTION');
+        }
+
+        return [
+            'title' => $seoTitle,
+            'description' => $seoDescription,
+        ];
+    }
+
+    public function getAbsoluteImageUrl(?string $imagePath): ?string
+    {
+        if ($imagePath) {
+            $relativeImage = $imagePath ? Storage::url($imagePath) : '';
+            return config('app.url') . $relativeImage;
+        }
+
+        return null;
     }
 }
