@@ -10,7 +10,8 @@
                     </div>
                     <div class="content_block">
                         <div class="reg_block">
-                            <form method="POST" action="{{ route('password.store') }}" id="reg_form">
+                            <form method="POST" action="{{ route('register') }}" id="reg_form">
+                                @csrf
 
                                 <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')"
                                               required autofocus autocomplete="name" placeholder="ФИО *" />
@@ -27,6 +28,21 @@
                                 <x-text-input id="city" class="block mt-1 w-full" type="text" name="city" :value="old('city')"
                                               autocomplete="city" placeholder="Город *" required />
                                 <x-input-error :messages="$errors->get('city')" class="mt-2" />
+
+                                <x-text-input id="password" class="block mt-1 w-full"
+                                              type="password"
+                                              name="password"
+                                              placeholder="Введите пароль *"
+                                              required autocomplete="new-password" />
+
+                                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+
+                                <x-text-input id="password_confirmation" class="block mt-1 w-full"
+                                              type="password"
+                                              placeholder="Подтвердите пароль *"
+                                              name="password_confirmation" required autocomplete="new-password" />
+
+                                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
 
                                 <button type="submit">Зарегистрироваться</button>
                                 <div class="check_pd">
