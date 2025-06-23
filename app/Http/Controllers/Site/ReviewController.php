@@ -14,7 +14,10 @@ class ReviewController extends Controller
         Carbon::setLocale('ru');
         $reviews = Review::where('is_hidden', 0)->orderBy('position')->get();
 
-        return view('site.reviews.index', compact('reviews'));
+        return view('site.reviews.index', [
+            'reviews' => $reviews,
+            'seoDescription' => env('SEO_DESCRIPTION'),
+        ]);
     }
 
 }

@@ -3,15 +3,29 @@
 namespace App\Http\Controllers\Site;
 
 use App\Models\Page;
+use App\Services\SeoService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class PageController
 {
+    public function __construct(
+        private SeoService $seoService,
+    ) {
+    }
+
     public function show($slug)
     {
         try {
             $page = Page::where('slug', $slug)->firstOrFail();
-            return view('site.pages.show', compact('page'));
+            $seoData = $this->seoService->prepareSeoData($page);
+            $seoImage = $this->seoService->getAbsoluteImageUrl($page->image);
+
+            return view('site.pages.show', [
+                'page' => $page,
+                'seoTitle' => $seoData['title'],
+                'seoDescription' => $seoData['description'],
+                'seoImage' => $seoImage,
+            ]);
         } catch (ModelNotFoundException $e) {
             return redirect()->route('pages.index')->with('error', __('locallang.page_not_found'));
         }

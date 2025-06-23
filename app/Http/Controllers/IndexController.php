@@ -24,8 +24,12 @@ class IndexController extends Controller
         $last_news = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '20', null, 'datetime', 'desc');
         $reviews = Review::where('is_hidden', 0)->orderBy('position')->get();
         $faqs = Faq::where('is_hidden', 0)->orderBy('position')->get();
-
-        return view('site.pages.index', compact('last_news', 'reviews', 'faqs'));
+        return view('site.pages.index', [
+            'last_news' => $last_news,
+            'reviews' => $reviews,
+            'faqs' => $faqs,
+            'seoDescription' => env('SEO_DESCRIPTION'),
+        ]);
     }
 
     public function testEnv()
