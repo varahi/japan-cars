@@ -13,6 +13,7 @@
                             @include('partials.content.news.news_item')
                         @endforeach
                     </div>
+                    {{ $newses->links() }}
                 </div>
             </div>
         </div>

@@ -23,8 +23,13 @@ class NewsController extends Controller
     public function index()
     {
         $newsCategoryId = config('categories.news_category_id');
-        $newses = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '24', null, 'datetime', 'desc');
-        return view('site.news.index', compact('newses'));
+        $newses = $this->newsRepository->getNewsByCategoryId($newsCategoryId, '12', null, 'datetime', 'desc');
+
+        return view('site.news.index', [
+            'newses' => $newses,
+            'seoDescription' => env('SEO_DESCRIPTION'),
+            'seoTitle' => 'Новости' .' - '. env('SEO_TITLE'),
+        ]);
     }
 
     /**
