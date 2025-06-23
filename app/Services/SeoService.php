@@ -44,9 +44,9 @@ class SeoService
     {
         $seoTitle = $page->title . ' - ';
         if($page instanceof Page) {
-            $seoDescription = Str::limit($page->teaser ?? $page->bodytext ?? '', 150);
+            $seoDescription = Str::limit(strip_tags($page->teaser ?? $page->bodytext ?? ''), 160);
         } else {
-            $seoDescription = Str::limit($page->teaser ?? $page->description ?? '', 150);
+            $seoDescription = Str::limit(strip_tags($page->teaser ?? $page->description ?? ''), 160);
         }
         if(empty($seoDescription)) {
             $seoDescription = env('SEO_DESCRIPTION');
