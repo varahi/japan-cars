@@ -18,6 +18,7 @@ class FaqController extends Controller
         return view('site.faqs.index', [
             'faqs' => $faqs,
             'seoDescription' => env('SEO_DESCRIPTION'),
+            'seoTitle' => 'Часто задаваемые Вопросы' .' - '. env('SEO_TITLE'),
         ]);
     }
 
