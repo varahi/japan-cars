@@ -1,58 +1,61 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.app')
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+@section('content')
+    <section id="content_page">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title_block">
+                        <h2>Регистрация</h2>
+                    </div>
+                    <div class="content_block">
+                        <div class="reg_block">
+                            <form method="POST" action="{{ route('register') }}" id="reg_form">
+                                @csrf
+
+                                <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')"
+                                              required autofocus autocomplete="name" placeholder="ФИО *" />
+                                <x-input-error :messages="$errors->get('name')" class="mt-2" />
+
+                                <x-text-input id="phone" class="block mt-1 w-full" type="text" name="phone" :value="old('phone')"
+                                              autocomplete="phone" placeholder="Телефон *" required />
+                                <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+
+                                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
+                                              required autocomplete="username" placeholder="Email *" />
+                                <x-input-error :messages="$errors->get('email')" class="mt-2" />
+
+                                <x-text-input id="city" class="block mt-1 w-full" type="text" name="city" :value="old('city')"
+                                              autocomplete="city" placeholder="Город *" required />
+                                <x-input-error :messages="$errors->get('city')" class="mt-2" />
+
+                                <x-text-input id="password" class="block mt-1 w-full"
+                                              type="password"
+                                              name="password"
+                                              placeholder="Введите пароль *"
+                                              required autocomplete="new-password" />
+
+                                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+
+                                <x-text-input id="password_confirmation" class="block mt-1 w-full"
+                                              type="password"
+                                              placeholder="Подтвердите пароль *"
+                                              name="password_confirmation" required autocomplete="new-password" />
+
+                                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+
+                                <button type="submit">Зарегистрироваться</button>
+                                <div class="check_pd">
+                                    <input type="checkbox" checked="checked" required >
+                                    <span>Даю своё согласие на
+                                        <a href="/pages/obrabotka-personalnyh-dannyh">обработку персональных данных</a> в соответствии с Федеральным Законом №152-ФЗ от 27.07.2006 "О персональных данных"</span>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="link_reg">Если у вас есть доступ к личному кабинету вы можете <a href="{{ route('login') }}">авторизоваться</a></div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Phone -->
-        <div class="mt-4">
-            <x-input-label for="phone" :value="__('Phone')" />
-            <x-text-input id="phone" class="block mt-1 w-full" type="text" name="phone" :value="old('phone')" autocomplete="phone" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    </section>
+@endsection
