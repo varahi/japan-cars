@@ -3,14 +3,12 @@
 @include('layouts.page_head')
 
 <body>
-@if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
 @include('partials.header.main_page', ['class' => 'page'])
 @include('partials.header.header_mobile')
 
 <!-- Content start -->
 <section id="content_page">
+    @include('partials.messages.message')
     @yield('content')
 </section>
 <!-- Content end -->

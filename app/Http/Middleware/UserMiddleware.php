@@ -12,7 +12,8 @@ class UserMiddleware
     {
         $user = Auth::user();
         if ($user && !$user->hasRole('user')) {
-            return redirect()->route('home')->withErrors('У вас нет доступа к этой странице.');
+            //return redirect()->route('profile.edit')->withErrors('У вас нет доступа к этой странице.');
+            return redirect()->route('profile.edit')->with('success', __('messages.verify_email'));
         }
 
         return $next($request);

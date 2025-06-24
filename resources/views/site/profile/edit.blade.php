@@ -5,6 +5,13 @@
 <div class="container">
     <div class="row">
         <div class="col-md-12">
+
+            @if (session('status'))
+                <div class="alert alert-success">
+                    {{ session('status') }}
+                </div>
+            @endif
+
             <div class="title_block">
                 <h2>{{ __('profile.user_profile') }}</h2>
             </div>
