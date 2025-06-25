@@ -20,6 +20,8 @@
             <th>ID</th>
             <th>{{ __('locallang.name') }}</th>
             <th>{{ __('locallang.email') }}</th>
+            <th>{{ __('locallang.phone') }}</th>
+            <th>{{ __('locallang.image')  }}</th>
             <th>{{ __('locallang.actions') }}</th>
         </tr>
         </thead>
@@ -29,6 +31,14 @@
                 <td>{{ $user->id }}</td>
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
+                <td>{{ $user->phone }}</td>
+                <td>
+                    @if(isset($user->avatar))
+                        @if ($user->avatar)
+                            <img src="{{ asset('/storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="img-thumbnail" style="max-height: 100px;">
+                        @endif
+                    @endif
+                </td>
                 <td>
                     <a href="{{ route('admin.users.show', $user) }}" class="btn btn-info btn-sm">{{ __('locallang.show') }}</a>
                     <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit') }}</a>

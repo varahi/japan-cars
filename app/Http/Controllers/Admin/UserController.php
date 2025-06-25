@@ -123,6 +123,7 @@ class UserController extends Controller
     {
         return [
             'name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:255',
             'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ];
     }

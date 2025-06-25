@@ -7,6 +7,7 @@ use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\TicketController;
+use App\Http\Controllers\User\ProfileController;
 
 // Front-end pages
 //Route::resource('pages', IndexController::class)->parameters([
@@ -49,3 +50,18 @@ Route::group(['middleware' => ['auth', 'user']], function () {
     Route::get('/ticket-create', [TicketController::class, 'create'])->name('user.tickets.create');
     Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('user.tickets.responses.store');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+//Route::group(['middleware' => ['auth', 'user']], function () {
+//    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
+//    Route::get('/profile/edit/{user}', [ProfileController::class, 'edit'])->name('profile.edit');
+//    Route::patch('/profile/edit/{user}', [ProfileController::class, 'update'])->name('profile.update');
+//    //Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+//    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+//});
