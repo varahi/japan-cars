@@ -1522,6 +1522,527 @@ display: flex;
   text-decoration: underline;
 }
 
+.claim_add {
+text-align: center;
+}
+
+.claim_add a {
+font-size: 16px;
+  background: #CA8D57;
+  border-radius: 60px;
+  color: #fff;
+  padding: 5px 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 0;
+}
+
+.claim_add a:hover {
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.claims_items {
+margin-top: 50px;
+}
+
+.claims_items .item {
+	display: flex;
+  justify-content: space-between;
+  background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.claims_items .item .name {
+	width: 700px;
+}
+
+.claims_items .item .status {
+	color: #d9c66c;
+}
+
+.claims_items .item .open {
+	
+}
+
+.claims_items .item .open a {
+	font-size: 16px;
+  background: #CA8D57;
+  border-radius: 60px;
+  color: #fff;
+  padding: 5px 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 0;
+}
+
+.claims_items .item .open a:hover {
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.claim_detail {
+
+}
+
+.claim_detail .topic_question {
+	background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 15px 0;
+  display: inline-block;
+}
+
+.claim_detail .topic_question .info {
+	display: flex;
+  justify-content: space-between;
+}
+
+.claim_detail .topic_question .info .date {
+	display: flex;
+  gap: 10px;
+}
+
+.claim_detail .topic_question .info .date span {
+	
+}
+
+.claim_detail .topic_question .info .date p {
+	
+}
+
+
+.claim_detail .topic_question .author {
+	display: flex;
+  gap: 10px;
+}
+
+.claim_detail .topic_question .author span {
+	
+}
+
+.claim_detail .topic_question .author p {
+	
+}
+
+.claim_detail .topic_question .topic_name {
+	margin-bottom: 30px;
+}
+
+.claim_detail .topic_question .topic_name h4 {
+	color: #ca8d57;
+  font-weight: 600;
+  border-bottom: 1px solid #ca8d57;
+  padding-bottom: 10px;
+}
+
+.claim_detail .topic_question .topic_name p {
+	
+}
+
+.claim_detail .topic_question .topic_desc {
+	
+}
+
+.claim_detail .topic_question .topic_desc h4 {
+	color: #ca8d57;
+  font-weight: 600;
+  border-bottom: 1px solid #ca8d57;
+  padding-bottom: 10px;
+}
+
+.claim_detail .topic_question .topic_desc p {
+	
+}
+
+.claim_detail .topic_answer {
+	background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 15px 0;
+  display: inline-block;
+}
+
+.claim_detail .topic_answer span {
+	color: #ca8d57;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  display: block;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.claim_detail .topic_answer p {
+	
+}
+
+
+.claim_detail .add_claim {
+	margin: 30px 0;
+}
+
+.claim_detail .add_claim p {
+	text-align: center;
+}
+
+.claim_detail .add_claim textarea {
+	width: 100%;
+  min-height: 150px;
+  background: #333;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  color: #fff;
+  padding: 15px;
+}
+
+.claim_detail .add_claim .btn_claim {
+	display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.claim_detail .add_claim .btn_claim .add_answer {
+	
+}
+
+.claim_detail .add_claim .btn_claim .add_answer button {
+	font-size: 16px;
+  background: #CA8D57;
+  border-radius: 60px;
+  color: #fff;
+  padding: 5px 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 0;
+}
+
+.claim_detail .add_claim .btn_claim .add_answer button:hover{
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.claim_detail .add_claim .btn_claim .claim_list {
+	
+}
+
+.claim_detail .add_claim .btn_claim .claim_list a {
+	font-size: 16px;
+  background: #CA8D57;
+  border-radius: 60px;
+  color: #fff;
+  padding: 5px 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 0;
+}
+
+.claim_detail .add_claim .btn_claim .claim_list a:hover{
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.claim_detail .add_claim textarea:focus-visible {
+	outline: 1px solid #CA8D57;
+	border-color: #CA8D57;
+}
+
+#auth_form .flex.items-center {
+text-align: center;
+}
+
+#auth_form .flex.items-center a {
+	color: #ca8d57;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+#auth_form .flex.items-center a:hover {
+	color: #d9c66c;
+  text-decoration: underline;
+}
+
+.profile_block {
+display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+}
+
+.profile_block .deposit {
+	background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  width: 350px;
+  height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.profile_block .deposit .dep {
+	display: flex;
+}
+
+.profile_block .deposit .dep span {
+	width: 90px;
+	font-weight: 700;
+}
+
+.profile_block .deposit .dep p {
+	margin: 0;
+	color: #d9c66c;
+  font-weight: 600;
+  font-size: 18px;
+
+}
+
+.profile_block .deposit .contract {
+	margin: 15px 0;
+}
+
+.profile_block .deposit .contract span {
+	width: 90px;
+	display: inline-block;
+	font-weight: 600;
+}
+
+.profile_block .deposit .contract a.open {
+	color: #d9c66c;
+  text-decoration: underline;
+}
+
+.profile_block .deposit .contract a.upload {
+	color: #CA8D57;
+  text-decoration: underline;
+}
+
+.profile_block .deposit .receipt {
+	
+}
+
+.profile_block .deposit .receipt span {
+	width: 90px;
+	display: inline-block;
+	font-weight: 600;
+}
+
+.profile_block .deposit .receipt a.open {
+	color: #d9c66c;
+  text-decoration: underline;
+}
+
+.profile_block .deposit .receipt a.upload {
+	color: #CA8D57;
+  text-decoration: underline;
+}
+
+.profile_block .deposit .receipt a.upload:hover,
+.profile_block .deposit .receipt a.open:hover,
+.profile_block .deposit .contract a.upload:hover,
+.profile_block .deposit .contract a.open:hover {
+	color: #fff;
+  text-decoration: underline;
+}
+
+.profile_block .info {
+	background: #333;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  height: 150px;
+}
+
+.profile_block .info .left {
+	padding: 20px;
+	display: flex;
+  flex-wrap: wrap;
+}
+
+.profile_block .info .left span {
+	width: 100%;
+	font-weight: 600;
+	margin: 8px 0;
+}
+
+.profile_block .info .right {
+	
+}
+
+.profile_block .info .right .avatar {
+	height: 150px;
+  width: 150px;
+}
+
+.profile_block .info .right .avatar img {
+	border-radius: 20px;
+	height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.profile_block .links {
+	background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  height: 150px;
+  width: 300px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.profile_block .links a {
+	color: #CA8D57;
+  width: 100%;
+  display: block;
+  text-decoration: underline;
+}
+
+.profile_block .links a:hover {
+	color: #d9c66c;
+}
+
+.logout {
+display: flex;
+  justify-content: end;
+  margin-top: 15px;
+}
+
+.logout button {
+  border: 0;
+  padding: 7px 30px;
+  border-radius: 60px;
+  background: #CA8D57;
+  color: #fff;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.logout button:hover {
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.title_center {
+	text-align: center;
+	font-size: 32px;
+	text-transform: uppercase;
+	font-weight: 800;
+	margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.my_order {
+
+}
+
+.my_order .item {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #333;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.my_order .item .num {
+	display: flex;
+	gap: 10px;
+	width: 140px;
+}
+
+.my_order .item .num span {
+	
+}
+
+.my_order .item .num p {
+	margin: 0;
+	color: #D9C66C;
+}
+
+.my_order .item .date {
+	display: flex;
+	gap: 10px;
+}
+
+.my_order .item .date span {
+	
+}
+
+.my_order .item .date p {
+	margin: 0;
+	color: #D9C66C;
+}
+
+.my_order .item .auto {
+	display: flex;
+	gap: 10px;
+	width: 340px;
+	align-items: center;
+}
+
+.my_order .item .auto span {
+	
+}
+
+.my_order .item .auto p {
+	margin: 0;
+	color: #D9C66C;
+}
+
+.my_order .item .body {
+	display: flex;
+	gap: 10px;
+}
+
+.my_order .item .body span {
+	
+}
+
+.my_order .item .body p {
+	margin: 0;
+	color: #D9C66C;
+}
+
+.my_order .item .btn {
+	padding: 0;
+}
+
+.my_order .item .btn a {
+	border: 0;
+  padding: 7px 20px;
+  border-radius: 60px;
+  background: #CA8D57;
+  color: #fff;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.my_order .item .btn a:hover {
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.no_order {
+text-align: center;
+margin-bottom: 30px;
+}
+
+.no_order p {
+	font-size: 18px;
+}
+
+
 @media (max-width: 600px) {
     #main_head h1 {
 font-size: 23px;
@@ -2289,6 +2810,169 @@ display: flex;
   display: block;
   position: absolute;
   top: -50px;
+}
+
+.claims_items .item {
+	flex-wrap: wrap;
+}
+
+.claims_items .item .name {
+  width: 100%;
+}
+
+.claims_items .item .status {
+	width: 100%;
+  text-align: center;
+  margin: 15px;
+}
+
+.claims_items .item .open {
+	text-align: center;
+  width: 100%;
+}
+
+.claim_detail .topic_question .info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.claim_detail .topic_question {
+	padding: 15px;
+}
+
+.claim_detail .topic_question .topic_name h4,
+.claim_detail .topic_question .topic_desc h4 {
+	font-size: 16px;
+}
+
+.claim_detail .topic_answer {
+	padding: 15px;
+}
+
+.claim_detail .add_claim .btn_claim .add_answer button,
+.claim_detail .add_claim .btn_claim .claim_list a {
+	font-size: 14px;
+	padding: 5px 20px;
+}
+
+.profile_block {
+	gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile_block .deposit {
+	width: 100%;
+  height: auto;
+  padding: 10px;
+}
+
+.profile_block .deposit .dep p {
+	font-size: 14px;
+}
+
+.profile_block .info {
+	flex-wrap: wrap;
+	height: auto;
+}
+
+.profile_block .info .right {
+	display: none;
+}
+
+.profile_block .info .left span {
+	text-align: center;
+	width: 100%;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.profile_block .info .left {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.profile_block .deposit .dep {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 15px;
+}
+
+.profile_block .deposit .contract {
+  margin: 9px 0;
+  width: 50%;
+  text-align: center;
+}
+
+.profile_block .deposit .receipt {
+  margin: 9px 0;
+  width: 50%;
+  text-align: center;
+}
+
+.profile_block .deposit .contract span {
+	width: auto;
+	margin-right: 10px;
+}
+
+.profile_block .deposit .receipt span {
+	width: auto;
+	margin-right: 10px;
+}
+
+.profile_block .deposit .dep span {
+  width: auto;
+  font-weight: 700;
+}
+
+.profile_block .links {
+	height: auto;
+  width: 100%;
+  padding: 10px;
+}
+
+.profile_block .links a {
+	text-align: center;
+	margin: 3px 0;
+}
+
+.logout {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.my_order .item {
+	justify-content: center;
+	flex-wrap: wrap;
+	padding: 10px;
+	margin-bottom: 20px;
+}
+
+.my_order .item .num {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.my_order .item .auto {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.my_order .item .btn {
+  padding: 0;
+  display: flex;
+}
+
+.my_order .item .btn a {
+	padding: 5px 20px;
 }
 
 }
