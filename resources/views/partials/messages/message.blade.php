@@ -1,9 +1,9 @@
+@if(session('success'))
 <div class="container">
     <div class="row">
         <div class="col-md-12">
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
+            <div class="alert alert-success">{{ session('success') }}</div>
         </div>
     </div>
 </div>
+@endif
