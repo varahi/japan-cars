@@ -40,7 +40,7 @@
                         </ul>
                         <div class="lk">
                             @if (auth()->check())
-                                <a href="{{ route('profile.edit') }}">{{ __('locallang.profile') }}<i></i></a>
+                                <a href="{{ route('profile.profile') }}">{{ __('locallang.profile') }}<i></i></a>
                             @else
                                 <a href="{{ route('login') }}">{{ __('locallang.lk') }}<i></i></a>
                             @endif

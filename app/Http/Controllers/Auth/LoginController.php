@@ -54,7 +54,7 @@ class LoginController extends Controller
         } elseif ($user->hasRole('editor')) {
             return redirect()->route('editor.dashboard'); // перенаправление для редакторов
         } else {
-            return redirect()->route('profile.edit'); // перенаправление для обычных пользователей
+            return redirect()->route('profile.profile'); // перенаправление для обычных пользователей
         }
     }
 }

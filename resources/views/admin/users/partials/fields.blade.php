@@ -9,6 +9,12 @@
     <input type="email" id="email" value="{{ $user->email }}" class="form-control" readonly>
 </div>
 
+<div class="form-group">
+    <label for="phone">{{ __('locallang.phone') }}</label>
+    <input type="tel" id="phone" name="phone" value="{{ $user->phone }}" class="form-control">
+</div>
+
+
 {{--<div class="form-group">--}}
 {{--    <label for="password">{{ __('locallang.password') }}</label>--}}
 {{--    <input type="password" id="password" name="password" class="form-control" required>--}}
