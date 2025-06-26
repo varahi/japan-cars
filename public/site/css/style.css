@@ -2042,6 +2042,177 @@ margin-bottom: 30px;
 	font-size: 18px;
 }
 
+.order_info {
+display: flex;
+gap: 30px;
+width: 100%;
+margin-bottom: 60px;
+}
+
+.order_info .left {
+	width: 70%;
+}
+
+.order_info .left .img {
+	width: 100%;
+	height: 500px;
+}
+
+.order_info .left .img img {
+	width: 100%;
+	border-radius: 20px;
+	height: 100%;
+	object-fit: cover;
+}
+
+.order_info .right {
+	background: #333;
+	border-radius: 20px;
+	padding: 20px;
+	width: 28%;
+}
+
+.order_info .right .info {
+	
+}
+
+.order_info .right .info div {
+	display: flex;
+  gap: 10px;
+  margin: 7px 0;
+}
+
+.order_info .right .info div span {
+	
+}
+
+.order_info .right .info div p {
+	margin: 0;
+	color: #D9C66C;
+}
+
+.order_info .right .claims {
+	margin: 30px 0;
+}
+
+.order_info .right .claims a {
+	font-size: 16px;
+  background: #CA8D57;
+  border-radius: 60px;
+  color: #fff;
+  padding: 5px 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 0;
+}
+
+.order_info .right .claims a:hover {
+	text-decoration: none;
+  background: #D9C66C;
+  transition: all 0.3s ease;
+}
+
+.order_info {
+	
+}
+
+.order_info {
+	
+}
+
+.chat_form {
+    position: fixed;
+    right: 13px;
+    bottom: 90px;
+    transform: translate(-50%, -50%);
+    background: #CA8D57; /*цвет кнопки*/
+    border-radius: 50%;
+    width: 55px; /*ширина кнопки*/
+    height: 55px; /*высота кнопки*/
+    color: #fff;
+    text-align: center;
+    line-height: 53px; /*центровка иконки в кнопке*/
+    font-size: 35px; /*размер иконки*/
+    z-index: 9999;
+}
+.chat_form button {
+    color: #fff;
+}
+
+.chat_form i {
+    background: url(../img/chat.svg);
+    background-size: auto;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto;
+  background-size: cover;
+}
+
+.chat_form:before,
+.chat_form:after {
+    content: " ";
+    display: block;
+    position: absolute;
+    border: 50%;
+    border: 1px solid #CA8D57; /*цвет анимированных волн от кнопки*/
+    left: -20px;
+    right: -20px;
+    top: -20px;
+    bottom: -20px;
+    border-radius: 50%;
+    animation: animate 1.5s linear infinite;
+    opacity: 0;
+    backface-visibility: hidden; 
+}
+ 
+.chat_form:after{
+    animation-delay: .5s;
+}
+ 
+@keyframes animate
+{
+    0%
+    {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50%
+    {
+        opacity: 1;
+    }
+    100%
+    {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+@media (max-width : 800px) {  
+.chat_form {   
+    bottom: 0px; 
+    right: 0px;
+    width: 40px;
+  height: 40px;
+  }
+
+.chat_form i {
+  background: url(../img/chat.svg);
+    background-size: auto;
+  background-size: auto;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto;
+  background-size: cover;
+}
+
+}
+
 
 @media (max-width: 600px) {
     #main_head h1 {
