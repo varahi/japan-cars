@@ -1505,7 +1505,7 @@ display: flex;
     }
 
 .check_pd input {
-	
+
 }
 
 .check_pd span {
@@ -1566,7 +1566,7 @@ margin-top: 50px;
 }
 
 .claims_items .item .open {
-	
+
 }
 
 .claims_items .item .open a {
@@ -1609,11 +1609,11 @@ margin-top: 50px;
 }
 
 .claim_detail .topic_question .info .date span {
-	
+
 }
 
 .claim_detail .topic_question .info .date p {
-	
+
 }
 
 
@@ -1623,11 +1623,11 @@ margin-top: 50px;
 }
 
 .claim_detail .topic_question .author span {
-	
+
 }
 
 .claim_detail .topic_question .author p {
-	
+
 }
 
 .claim_detail .topic_question .topic_name {
@@ -1642,11 +1642,11 @@ margin-top: 50px;
 }
 
 .claim_detail .topic_question .topic_name p {
-	
+
 }
 
 .claim_detail .topic_question .topic_desc {
-	
+
 }
 
 .claim_detail .topic_question .topic_desc h4 {
@@ -1657,7 +1657,7 @@ margin-top: 50px;
 }
 
 .claim_detail .topic_question .topic_desc p {
-	
+
 }
 
 .claim_detail .topic_answer {
@@ -1678,7 +1678,7 @@ margin-top: 50px;
 }
 
 .claim_detail .topic_answer p {
-	
+
 }
 
 
@@ -1707,7 +1707,7 @@ margin-top: 50px;
 }
 
 .claim_detail .add_claim .btn_claim .add_answer {
-	
+
 }
 
 .claim_detail .add_claim .btn_claim .add_answer button {
@@ -1728,7 +1728,7 @@ margin-top: 50px;
 }
 
 .claim_detail .add_claim .btn_claim .claim_list {
-	
+
 }
 
 .claim_detail .add_claim .btn_claim .claim_list a {
@@ -1824,7 +1824,7 @@ display: flex;
 }
 
 .profile_block .deposit .receipt {
-	
+
 }
 
 .profile_block .deposit .receipt span {
@@ -1872,7 +1872,7 @@ display: flex;
 }
 
 .profile_block .info .right {
-	
+
 }
 
 .profile_block .info .right .avatar {
@@ -1961,7 +1961,7 @@ display: flex;
 }
 
 .my_order .item .num span {
-	
+
 }
 
 .my_order .item .num p {
@@ -1975,7 +1975,7 @@ display: flex;
 }
 
 .my_order .item .date span {
-	
+
 }
 
 .my_order .item .date p {
@@ -1991,7 +1991,7 @@ display: flex;
 }
 
 .my_order .item .auto span {
-	
+
 }
 
 .my_order .item .auto p {
@@ -2005,7 +2005,7 @@ display: flex;
 }
 
 .my_order .item .body span {
-	
+
 }
 
 .my_order .item .body p {
@@ -3152,4 +3152,17 @@ display: flex;
 	.mobile_menu_container{
 		width: 240px;
 	}
+}
+
+
+/* Added by D.Vasilev */
+.custom-button button {
+    max-width: 640px;
+    border: 0;
+    padding: 7px 30px;
+    border-radius: 60px;
+    background: #CA8D57;
+    color: #fff;
+    transition: all 0.3s ease;
+    margin-top: 10px;
 }
