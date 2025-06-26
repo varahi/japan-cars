@@ -47,6 +47,49 @@ class ProfileController extends Controller
     }
 
     /**
+     * Display the user's profile form.
+     */
+    public function changePassword(Request $request): View
+    {
+        return view('site.profile.change_password', [
+            'user' => $request->user(),
+        ]);
+    }
+
+    public function updatePassword(Request $request)
+    {
+
+        $user = Auth::user();
+
+        // Valid data
+        $validated = Validator::make($request->all(), [
+            'password' => 'nullable|string|min:8|confirmed',
+        ]);
+
+        if ($validated->fails()) {
+            return redirect()->back()->withErrors($validated)->withInput();
+            //return back()->withErrors('status', 'Пароли не совпадают');
+            //return back()->with('status', 'Пароли не совпадают');
+        }
+
+        if (!empty($request->password)) {
+            $user->password = bcrypt($request->password); // Hash new pass
+        }
+
+        $user->save(); // Save changes
+
+        return redirect()->route('profile.edit')->with('success', __('messages.profile_updated_successfully'));
+    }
+
+    public function messages()
+    {
+        return [
+            'password.confirmed' => 'Ваши пароли не совпадают.', // Кастомное сообщение
+            'password.min' => 'Пароль должен содержать минимум 8 символов.', // Кастомное сообщение
+        ];
+    }
+
+    /**
      * Update the user's profile information.
      */
     public function update(Request $request)
@@ -68,6 +111,8 @@ class ProfileController extends Controller
         // Update profile
         $user->name = $request->name;
         $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->city = $request->city;
 
         if ($request->hasFile('avatar')) {
             $user->avatar = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');

@@ -24,16 +24,16 @@
                                     @csrf
                                     @method('put')
 
-                                    <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}">
+                                    <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" placeholder="ФИО *" required>
                                     @error('name') <div class="text-danger">{{ $message }}</div> @enderror
 
                                     <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" readonly>
                                     @error('email') <div class="text-danger">{{ $message }}</div> @enderror
 
-                                    <input type="tel" name="phone" id="phone" value="{{ old('phone', $user->phone) }}">
+                                    <input type="tel" name="phone" id="phone" value="{{ old('phone', $user->phone) }}" placeholder="Телефон">
                                     @error('phone') <div class="text-danger">{{ $message }}</div> @enderror
 
-                                    <input type="text" name="city" id="city" value="{{ old('city', $user->city) }}">
+                                    <input type="text" name="city" id="city" value="{{ old('city', $user->city) }}" placeholder="Город">
                                     @error('city') <div class="text-danger">{{ $message }}</div> @enderror
 
                                     <input type="file" name="avatar" class="form-control">
