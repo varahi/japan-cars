@@ -37,13 +37,13 @@
                                         <input type="tel" id="phone" name="phone" value="{{ $user->phone }}">
 {{--                                        <input type="text" id="city" name="city" value="{{ $user->city }}">--}}
 
-{{--                                        @if ($user->avatar)--}}
-{{--                                            <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" style="max-width: 200px;">--}}
-{{--                                            <div class="form-group">--}}
-{{--                                                <label for="delete_avatar">{{ __('locallang.delete_image') }}</label><br />--}}
-{{--                                                <input type="checkbox" name="delete_avatar" id="delete_avatar" value="1" style="width: 20px;">--}}
-{{--                                            </div>--}}
-{{--                                        @endif--}}
+                                        @if ($user->avatar)
+                                            <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" style="max-width: 200px;">
+                                            <div class="form-group">
+                                                <label for="delete_avatar">{{ __('locallang.delete_image') }}</label><br />
+                                                <input type="checkbox" name="delete_avatar" id="delete_avatar" value="1" style="width: 20px;">
+                                            </div>
+                                        @endif
 
                                         <button>{{ __('profile.save') }}</button>
                                     </form>

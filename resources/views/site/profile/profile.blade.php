@@ -35,6 +35,7 @@
                         @include('site.profile.partials.side_menu')
                     </div>
                     @include('site.profile.partials.logout')
+                    @include('site.profile.partials.verify_email')
                     @include('site.profile.partials.orders')
                 </div>
             </div>

@@ -5,21 +5,33 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
+use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class ProfileController extends Controller
 {
+    private const PUBLIC_IMAGE_PATH = 'avatars';
+
+    public function __construct(
+        private ImageUploadService $imageUploadService,
+    ) {
+    }
+
     /**
      * Display the user's profile form.
      */
     public function edit(Request $request): View
     {
+        $roles = Role::all();
         return view('site.profile.edit', [
             'user' => $request->user(),
+            'roles' => $roles,
         ]);
     }
 
@@ -37,16 +49,46 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request, User $user): RedirectResponse
+    public function update(Request $request)
     {
+        $user = Auth::user();
 
-        $request->user()->fill($request->validated());
+        // Valid data
+        $validated = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'password' => 'nullable|string|min:8|confirmed',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+        ]);
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        if ($validated->fails()) {
+            return redirect()->back()->withErrors($validated)->withInput();
         }
 
-        $request->user()->save();
+        // Update profile
+        $user->name = $request->name;
+        $user->email = $request->email;
+
+        if ($request->hasFile('avatar')) {
+            $user->avatar = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
+        }
+
+        if (!empty($request->password)) {
+            $user->password = bcrypt($request->password); // Hash new pass
+        }
+
+        if ($request->has('delete_avatar') && $request->delete_avatar == '1') {
+            if ($user->avatar) {
+                $this->imageUploadService::deleteImage($user->avatar);
+                $user->avatar = null;
+            }
+        }
+
+        if ($request->hasFile('avatar')) {
+            $this->imageUploadService->uploadImage($request, $user, self::PUBLIC_IMAGE_PATH, 'avatar');
+        }
+
+        $user->save(); // Save changes
 
         return Redirect::route('profile.profile')->with('success', __('messages.profile_updated'));
     }

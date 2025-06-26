@@ -27,6 +27,7 @@ class ProfileUpdateRequest extends FormRequest
             ],
             'phone' => 'nullable|string|max:25',
             'city' => 'nullable|string|max:255',
+            'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ];
     }
 }
