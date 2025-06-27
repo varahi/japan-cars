@@ -2074,7 +2074,7 @@ margin-bottom: 60px;
 }
 
 .order_info .right .info {
-	
+
 }
 
 .order_info .right .info div {
@@ -2084,7 +2084,7 @@ margin-bottom: 60px;
 }
 
 .order_info .right .info div span {
-	
+
 }
 
 .order_info .right .info div p {
@@ -2114,11 +2114,11 @@ margin-bottom: 60px;
 }
 
 .order_info {
-	
+
 }
 
 .order_info {
-	
+
 }
 
 .chat_form {
@@ -2166,13 +2166,13 @@ margin-bottom: 60px;
     border-radius: 50%;
     animation: animate 1.5s linear infinite;
     opacity: 0;
-    backface-visibility: hidden; 
+    backface-visibility: hidden;
 }
- 
+
 .chat_form:after{
     animation-delay: .5s;
 }
- 
+
 @keyframes animate
 {
     0%
@@ -2191,9 +2191,9 @@ margin-bottom: 60px;
     }
 }
 
-@media (max-width : 800px) {  
-.chat_form {   
-    bottom: 0px; 
+@media (max-width : 800px) {
+.chat_form {
+    bottom: 0px;
     right: 0px;
     width: 40px;
   height: 40px;
@@ -3166,4 +3166,21 @@ display: flex;
     color: #fff;
     transition: all 0.3s ease;
     margin-top: 10px;
+}
+
+.claim-group {
+    width: 100%;
+}
+
+.input-group input,
+.select-group select {
+    width: 100%;
+    background: #333;
+    border: 1px solid #ddd;
+    border-radius: 60px;
+    padding: 7px 10px;
+    margin: 15px 0;
+}
+.select-group select {
+    height: 38px;
 }
