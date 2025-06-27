@@ -1791,7 +1791,7 @@ display: flex;
 }
 
 .profile_block .deposit .dep span {
-	width: 90px;
+	width: 100px;
 	font-weight: 700;
 }
 
@@ -1808,7 +1808,7 @@ display: flex;
 }
 
 .profile_block .deposit .contract span {
-	width: 90px;
+	width: 100px;
 	display: inline-block;
 	font-weight: 600;
 }
@@ -1828,7 +1828,7 @@ display: flex;
 }
 
 .profile_block .deposit .receipt span {
-	width: 90px;
+	width: 100px;
 	display: inline-block;
 	font-weight: 600;
 }
@@ -1863,6 +1863,7 @@ display: flex;
 	padding: 20px;
 	display: flex;
   flex-wrap: wrap;
+  width: 350px;
 }
 
 .profile_block .info .left span {
