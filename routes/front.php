@@ -60,15 +60,9 @@ Route::group(['middleware' => ['auth', 'user']], function () {
 
 Route::group(['middleware' => ['auth', 'user']], function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile/change-password', [ProfileController::class, 'changePassword'])->name('profile.change_password');
+    Route::put('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('profile.update_password');
     Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
-//Route::group(['middleware' => ['auth', 'user']], function () {
-//    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
-//    Route::get('/profile/edit/{user}', [ProfileController::class, 'edit'])->name('profile.edit');
-//    Route::patch('/profile/edit/{user}', [ProfileController::class, 'update'])->name('profile.update');
-//    //Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
-//    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-//});

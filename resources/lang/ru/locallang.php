@@ -145,5 +145,5 @@ return [
     'open_ticket' => 'Открыть тикет',
     'ticket_deleted' => 'Тикет удален',
     'ticket_list' => 'Список заявок',
-    'reset_password' => 'Восстановить пароль'
+    'reset_password' => 'Восстановить пароль',
 ];

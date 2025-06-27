@@ -4,41 +4,33 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <div class="container-fluid">
-                    <div class="title_block">
-                        <h2>Список тикетов</h2>
+                <div class="title_block">
+                    <h2>Претензии</h2>
+                </div>
+                <div class="content_block">
+                    <div class="claim_add">
+                        <a href="{{ route('user.tickets.create') }}">Создать претензию</a>
                     </div>
-                    <a href="{{ route('user.tickets.create') }}" class="btn btn-primary">Создать новый тикет</a><br /><br />
-                    <table class="table table-bordered _table-hover">
-                        <thead>
-                        <tr>
-                            <th>Название</th>
-                            <th>Описание</th>
-                            <th>Приоритет</th>
-                            <th>Статус</th>
-                            <th>Действия</th>
-                        </tr>
-                        </thead>
-                        <tbody>
+                    <div class="claims_items">
                         @foreach($tickets as $ticket)
-                            <tr>
-                                <td>{{ $ticket->title }}</td>
-                                <td>{{ Str::limit($ticket->description, 150) }}</td>
-                                <td>
-                                    @include('partials.content.tickets.priority')
-                                </td>
-                                <td>
+                            <div class="item">
+                                <div class="name">
+                                    {{ $ticket->title }}
+{{--                                    {{ Str::limit($ticket->description, 150) }}--}}
+                                </div>
+                                <div class="status">
                                     @if ($ticket->status == config('ticket.status.open'))
-                                        Открыт
+                                        Идет беседа
                                     @elseif ($ticket->status == config('ticket.status.close'))
-                                        Закрыт
+                                        Заыершено
                                     @endif
-                                </td>
-                                <td><a href="{{ route('user.tickets.edit', $ticket->id) }}" class="btn btn-primary">Показать</a></td>
-                            </tr>
+                                </div>
+                                <div class="open">
+                                    <a href="{{ route('user.tickets.edit', $ticket->id) }}">Открыть претензию</a>
+                                </div>
+                            </div>
                         @endforeach
-                        </tbody>
-                    </table>
+                    </div>
                 </div>
             </div>
         </div>
