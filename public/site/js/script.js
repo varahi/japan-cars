@@ -93,11 +93,16 @@ $(function() {
 var backcall_modal = document.getElementById("backcall_modal");
 
 var backcall_btn = document.getElementById("backcall");
+var backcall_btn_footer = document.getElementById("backcall_footer");
 
 var backcall_span = document.getElementsByClassName("backcall_close")[0];
 
 backcall_btn.onclick = function() {
   backcall_modal.style.display = "block";
+}
+
+backcall_btn_footer.onclick = function() {
+    backcall_modal.style.display = "block";
 }
 
 backcall_span.onclick = function() {
@@ -109,7 +114,6 @@ window.onclick = function(event) {
     backcall_modal.style.display = "none";
   }
 }
-
 
 var request_modal = document.getElementById("request_modal");
 var request_btn = document.getElementById("request");
@@ -133,11 +137,9 @@ window.onclick = function(event) {
   }
 }
 
-
+// Calculate on main page
 var calculate_modal = document.getElementById("calculate_modal");
-
 var calculate_btn = document.getElementById("calculate");
-
 var calculate_span = document.getElementsByClassName("calculate_close")[0];
 
 if(calculate_btn) {
@@ -145,24 +147,40 @@ if(calculate_btn) {
         calculate_modal.style.display = "block";
     }
 }
-
 if(calculate_span) {
     calculate_span.onclick = function() {
         calculate_modal.style.display = "none";
     }
 }
-
 window.onclick = function(event) {
   if (event.target == calculate_modal) {
     calculate_modal.style.display = "none";
   }
 }
 
+// Calculate on footer
+var calculate_modal_footer = document.getElementById("calculate_modal_footer");
+var calculate_btn_footer = document.getElementById("calculate_footer");
+var calculate_span_footer = document.getElementsByClassName("calculate_close_footer")[0];
+
+if(calculate_btn_footer) {
+    calculate_btn_footer.onclick = function() {
+        calculate_modal_footer.style.display = "block";
+    }
+}
+if(calculate_span_footer) {
+    calculate_span_footer.onclick = function() {
+        calculate_modal_footer.style.display = "none";
+    }
+}
+window.onclick = function(event) {
+    if (event.target == calculate_modal_footer) {
+        calculate_modal_footer.style.display = "none";
+    }
+}
 
 var currencies_modal = document.getElementById("currencies_modal");
-
 var currencies_btn = document.getElementById("currencies");
-
 var currencies_span = document.getElementsByClassName("currencies_close")[0];
 
 if(currencies_modal) {

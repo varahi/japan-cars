@@ -11,10 +11,10 @@
         <a class="yt" href="#"><i></i></a>
     </div>
     <div class="f_btn">
-        <button id="backcall">Заказать звонок</button>
+        <button id="backcall_footer">Заказать звонок</button>
     </div>
 
     <div class="weather">
-        <a href="#"><i></i>Прогноз погоды</a>
+        <a href="https://www.vl.ru/weather" target="_blank"><i></i>Прогноз погоды</a>
     </div>
 </div>
