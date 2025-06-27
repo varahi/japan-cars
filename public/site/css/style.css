@@ -1596,6 +1596,7 @@ margin-top: 50px;
   border-radius: 20px;
   margin: 15px 0;
   display: inline-block;
+  width: 100%;
 }
 
 .claim_detail .topic_question .info {
@@ -1666,6 +1667,7 @@ margin-top: 50px;
   border-radius: 20px;
   margin: 15px 0;
   display: inline-block;
+  width: 100%;
 }
 
 .claim_detail .topic_answer span {
@@ -2190,6 +2192,62 @@ margin-bottom: 60px;
         opacity: 0;
     }
 }
+
+.add_claim.new_claim input:focus-visible  {
+		outline: 1px solid #CA8D57;
+  border-color: #CA8D57;
+}
+
+.add_claim.new_claim select:focus-visible  {
+		outline: 1px solid #CA8D57;
+  border-color: #CA8D57;
+}
+
+/* Added by D.Vasilev */
+.custom-button button {
+    max-width: 640px;
+    border: 0;
+    padding: 7px 30px;
+    border-radius: 60px;
+    background: #CA8D57;
+    color: #fff;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.claim-group {
+    width: 100%;
+}
+
+.input-group input,
+.select-group select {
+    width: 100%;
+    background: #333;
+    border: 1px solid #ddd;
+    border-radius: 60px;
+    padding: 7px 20px;
+    margin: 15px 0;
+    color: #fff;
+}
+.select-group select {
+    height: 38px;
+}
+
+.verify_mail {
+	text-align: center;
+}
+
+.verify_mail span {
+	color: #d9c66c !important;
+  font-weight: 600;
+  font-size: 20px;
+  border: 2px solid;
+  padding: 10px 30px;
+  border-radius: 60px;
+  margin-bottom: 30px;
+  display: inline-block;
+}
+
 
 @media (max-width : 800px) {
 .chat_form {
@@ -3156,31 +3214,3 @@ display: flex;
 }
 
 
-/* Added by D.Vasilev */
-.custom-button button {
-    max-width: 640px;
-    border: 0;
-    padding: 7px 30px;
-    border-radius: 60px;
-    background: #CA8D57;
-    color: #fff;
-    transition: all 0.3s ease;
-    margin-top: 10px;
-}
-
-.claim-group {
-    width: 100%;
-}
-
-.input-group input,
-.select-group select {
-    width: 100%;
-    background: #333;
-    border: 1px solid #ddd;
-    border-radius: 60px;
-    padding: 7px 10px;
-    margin: 15px 0;
-}
-.select-group select {
-    height: 38px;
-}

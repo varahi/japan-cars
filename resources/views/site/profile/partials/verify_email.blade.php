@@ -1,4 +1,4 @@
-<div style="margin-top: 30px;" class="">
+<div style="margin-top: 30px;" class="verify_mail">
     @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
         <span style="color: #ff0000">{{ __('messages.email_not_verified') }}</span>
         <div class="custom-button">
