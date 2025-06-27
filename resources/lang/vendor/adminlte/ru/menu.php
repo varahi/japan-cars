@@ -38,8 +38,8 @@ return [
     'calculates' => 'Заявки на расчет',
     'requests' => 'Заявки на связь',
     'ticket_system' => 'СИСТЕМА ЗАЯВОК',
-    'tickets' => 'Тикеты',
-    'open_tickets' => 'Открытые тикеты',
-    'closed_tickets' => 'Закрытые тикеты',
+    'tickets' => 'Претензии',
+    'open_tickets' => 'Открытые претензии',
+    'closed_tickets' => 'Закрытые претензии',
     'answers' => 'Ответы'
 ];

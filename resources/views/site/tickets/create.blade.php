@@ -4,7 +4,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <div class="title_block"><h2>Создать новый тикет</h2></div>
+                <div class="title_block"><h2>Создать новую претензию</h2></div>
                 @if ($errors->any())
                     <div class="alert alert-danger">
                         <ul>
