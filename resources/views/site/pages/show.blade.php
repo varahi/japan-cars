@@ -20,7 +20,7 @@
                             <div class="news_content">
                                 <p>{{ $page->teaser }}</p>
                                 {!! $page->bodytext !!}
-                                {{ $page->html  }}
+                                {!! $page->html !!}
                             </div>
                     </div>
                 </div>

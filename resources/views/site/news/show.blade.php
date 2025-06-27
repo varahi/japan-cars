@@ -20,6 +20,7 @@
                         <div class="news_content">
                             @if($news->teaser)<p>{{ $news->teaser }}</p>@endif
                             @if($news->bodytext){!! $news->bodytext !!}@endif
+                                {!! $news->html !!}
                         </div>
                     </div>
                 </div>

@@ -12,7 +12,10 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        CKEDITOR.replace('bodytext'); // 'bodytext' — id textarea
+        CKEDITOR.replace('bodytext', {
+            filebrowserUploadUrl: "{{ route('ckeditor.upload', ['_token' => csrf_token()]) }}",
+            filebrowserUploadMethod: 'form'
+        });
     });
 </script>
 

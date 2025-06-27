@@ -40,7 +40,10 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        CKEDITOR.replace('description'); // 'description' — id textarea
+        CKEDITOR.replace('description', {
+            filebrowserUploadUrl: "{{ route('ckeditor.upload', ['_token' => csrf_token()]) }}",
+            filebrowserUploadMethod: 'form'
+        });
     });
 </script>
 
