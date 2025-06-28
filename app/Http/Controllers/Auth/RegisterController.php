@@ -59,7 +59,7 @@ class RegisterController extends Controller
     protected function registered(Request $request, $user)
     {
         $user->sendEmailVerificationNotification();
-        session()->flash('status', __('check_email'));
+        session()->flash('status', __('messages.check_email'));
 
         return redirect($this->redirectTo);
     }
