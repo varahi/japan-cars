@@ -1068,6 +1068,7 @@ border-top: 1px solid #ddd;
   align-items: end;
   gap: 15px;
   transition: all 0.3s ease;
+  justify-content: end;
 }
 
 .weather a:hover {
@@ -2246,6 +2247,104 @@ margin-bottom: 60px;
   border-radius: 60px;
   margin-bottom: 30px;
   display: inline-block;
+}
+
+.schedule {
+margin-bottom: 30px;
+}
+
+.weather {
+width: 100%;
+}
+
+.weather iframe {
+width: 100%;
+}
+
+#calculate_footer {
+	position: absolute;
+	border: 0px;
+}
+
+.steps_logistic {
+
+}
+
+.steps_logistic .items {
+	background: #333;
+	border-radius: 20px;
+	padding: 40px;
+}
+
+.steps_logistic .items .item {
+	display: flex;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.steps_logistic .items .item .point {
+	position: relative;
+}
+
+.steps_logistic .items .item .point:after {
+	content: '';
+  border-bottom: 30px solid #ca8d57;
+  height: 30px;
+  width: 3px;
+  display: flex;
+  z-index: 9999;
+  position: absolute;
+  justify-content: center;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+}
+
+.steps_logistic .items .item:last-child {
+	margin-bottom: 0px;
+}
+
+.steps_logistic .items .item:last-child .point:after {
+	border-bottom: 0px solid #ca8d57;
+}
+
+.steps_logistic .items .item:hover {
+	background: #515151;
+  border-radius: 60px;
+  cursor: pointer;
+}
+
+.steps_logistic .items .item .point span {
+	width: 30px;
+  height: 30px;
+  display: block;
+  background: #ca8d57;
+  border-radius: 60px;
+}
+
+.steps_logistic .items .item:last-child .point span {
+	width: 30px;
+  height: 30px;
+  display: block;
+  background: #d9c66c;
+  border-radius: 60px;
+}
+
+.steps_logistic .items .item .date {
+	
+}
+
+.steps_logistic .items .item .date span {
+	font-weight: 600;
+}
+
+.steps_logistic .items .item .name {
+	
+}
+
+.steps_logistic .items .item .name span {
+	font-weight: 600;
 }
 
 
