@@ -87,8 +87,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Answer::class);
     }
 
-//    public function sendEmailVerificationNotification()
-//    {
-//        $this->notify(new CustomVerifyEmail());
-//    }
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new CustomVerifyEmail());
+    }
 }
