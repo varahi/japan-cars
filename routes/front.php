@@ -41,8 +41,9 @@ Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::
 //Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
 Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');
 
+
 // User tickets
-Route::group(['middleware' => ['auth', 'user']], function () {
+Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () {
     Route::get('/tickets', [TicketController::class, 'index'])->name('user.tickets.index');
     Route::get('/tickets/show/{ticket}', [TicketController::class, 'show'])->name('user.tickets.show');
     Route::get('/tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('user.tickets.edit');
@@ -51,18 +52,17 @@ Route::group(['middleware' => ['auth', 'user']], function () {
     Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('user.tickets.responses.store');
 });
 
-//Route::middleware('auth')->group(function () {
-//    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-//    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
-//    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-//});
 
-Route::group(['middleware' => ['auth', 'user']], function () {
+// Profile
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
+    Route::post('/profile/logout', [\App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'logout'])->name('profile.logout');
+});
+
+Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::get('/profile/change-password', [ProfileController::class, 'changePassword'])->name('profile.change_password');
     Route::put('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('profile.update_password');
-    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    //Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });

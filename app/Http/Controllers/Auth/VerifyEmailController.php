@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Redirect;
 
 class VerifyEmailController extends Controller
 {
@@ -17,7 +18,8 @@ class VerifyEmailController extends Controller
         $user = $request->user();
 
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
+            //return redirect()->intended(route('profile.profile', absolute: false).'?verified=1')->with('verified', true);
+            return Redirect::route('profile.profile')->with('success', __('messages.email_verified'));
         }
 
         if ($request->user()->markEmailAsVerified()) {
@@ -25,6 +27,7 @@ class VerifyEmailController extends Controller
             $user->assignRole('user');
         }
 
-        return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
+        return Redirect::route('profile.profile')->with('success', __('messages.email_verified'));
+        //return redirect()->intended(route('profile.profile', absolute: false).'?verified=1');
     }
 }

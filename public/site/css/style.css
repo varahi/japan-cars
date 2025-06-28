@@ -2332,7 +2332,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .date {
-	
+
 }
 
 .steps_logistic .items .item .date span {
@@ -2340,7 +2340,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .name {
-	
+
 }
 
 .steps_logistic .items .item .name span {
@@ -3312,4 +3312,8 @@ display: flex;
 	}
 }
 
+ul.text-red-600 li {
+    color: #ff0000;
+    list-style: none;
+}
 
