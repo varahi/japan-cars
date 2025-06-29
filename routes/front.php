@@ -65,4 +65,6 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     Route::put('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('profile.update_password');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     //Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::put('/profile/upload-agreement', [ProfileController::class, 'uploadAgreement'])->name('profile.upload_agreement');
+    Route::put('/profile/upload-receipt', [ProfileController::class, 'uploadReceipt'])->name('profile.upload_receipt');
 });

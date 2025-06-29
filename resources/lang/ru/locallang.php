@@ -146,4 +146,9 @@ return [
     'ticket_deleted' => 'Претензия удалена',
     'ticket_list' => 'Список заявок',
     'reset_password' => 'Восстановить пароль',
+    'deposit' => 'Депозит',
+    'agreement' => 'Договор',
+    'delete_agreement' => 'Удалить договор',
+    'receipt' => 'Квитанция',
+    'delete_receipt' => 'Удалить квитанцию',
 ];

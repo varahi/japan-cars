@@ -16,6 +16,8 @@ class UserController extends Controller
 {
     private const PUBLIC_IMAGE_PATH = 'avatars';
 
+    private const DOCUMETS_IMAGE_PATH = 'documents';
+
     public function __construct(
         private ImageUploadService $imageUploadService,
     ) {
@@ -55,8 +57,20 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request); // Validation
+
+        // Avatar file
         if ($request->hasFile('avatar')) {
             $validated['avatar'] = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
+        }
+
+        // Agreement file
+        if ($request->hasFile('agreement')) {
+            $validated['agreement'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'agreement');
+        }
+
+        // Receipt file
+        if ($request->hasFile('receipt')) {
+            $validated['receipt'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'receipt');
         }
 
         $user = User::create($validated);
@@ -99,8 +113,31 @@ class UserController extends Controller
             }
         }
 
+        // Avatar file
         if ($request->hasFile('avatar')) {
             $validated['avatar'] = $this->imageUploadService->uploadImage($request, new User(), self::PUBLIC_IMAGE_PATH, 'avatar');
+        }
+
+        // Agreement file
+        if ($request->hasFile('agreement')) {
+            $validated['agreement'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'agreement');
+        }
+        if ($request->has('delete_agreement') && $request->delete_agreement == '1') {
+            if ($user->agreement) {
+                $this->imageUploadService::deleteImage($user->agreement);
+                $user->agreement = null;
+            }
+        }
+
+        // Receipt file
+        if ($request->hasFile('receipt')) {
+            $validated['receipt'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'receipt');
+        }
+        if ($request->has('delete_receipt') && $request->delete_receipt == '1') {
+            if ($user->receipt) {
+                $this->imageUploadService::deleteImage($user->receipt);
+                $user->receipt = null;
+            }
         }
 
         $user->syncRoles($request->roles); // update user roles
@@ -124,6 +161,9 @@ class UserController extends Controller
         return [
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:255',
+            'deposit' => 'nullable|string|max:255',
+            'agreement' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'receipt' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
             'avatar' => 'nullable|image|mimes:jpg,png,jpeg,gif|max:2048',
         ];
     }

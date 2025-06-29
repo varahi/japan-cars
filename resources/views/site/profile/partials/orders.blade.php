@@ -1,44 +1,33 @@
 <h3 class="title_center">Мои заказы</h3>
 
-<div class="no_order">
-    <p>В данный момент у вас нет заказов</p>
-</div>
-
-<div class="my_order">
-    <div class="item">
-        <div class="num">
-            <span>Заказ №:</span><p>123123</p>
-        </div>
-        <div class="date">
-            <span>Дата заказа:</span><p>12.06.2025</p>
-        </div>
-        <div class="auto">
-            <span>Автомобиль:</span><p>Toyota Yaris Cross</p>
-        </div>
-        <div class="body">
-            <span>Номер кузова:</span><p>12123123</p>
-        </div>
-        <div class="btn">
-            <a href="#">Смотреть заказ</a>
-        </div>
+@if($bookings->count() > 0)
+    <div class="my_order">
+        @foreach($bookings as $booking)
+            <div class="item">
+                <div class="num">
+                    <span>Заказ №:</span><p>{{ $booking->id }}</p>
+                </div>
+                <div class="date">
+                    <span>Дата заказа:</span><p>{{ $booking->date->format('d.m.Y')  }}</p>
+                </div>
+                <div class="auto">
+                    <span>Автомобиль:</span>
+                    <p>@foreach($booking->cars as $car){{ $car->brand }} {{ $car->model }}@endforeach</p>
+                </div>
+                <div class="body">
+                    <span>Номер кузова:</span><p>@foreach($booking->cars as $car){{ $car->vin_number }}@endforeach</p>
+                </div>
+                <div class="btn">
+                    <a href="#">Смотреть заказ</a>
+                </div>
+            </div>
+        @endforeach
     </div>
-
-
-    <div class="item">
-        <div class="num">
-            <span>Заказ №:</span><p>123123</p>
-        </div>
-        <div class="date">
-            <span>Дата заказа:</span><p>12.06.2025</p>
-        </div>
-        <div class="auto">
-            <span>Автомобиль:</span><p>Toyota Yaris</p>
-        </div>
-        <div class="body">
-            <span>Номер кузова:</span><p>12123123</p>
-        </div>
-        <div class="btn">
-            <a href="#">Смотреть заказ</a>
-        </div>
+@else
+    <div class="no_order">
+        <p>В данный момент у вас нет заказов</p>
     </div>
-</div>
+@endif
+
+
+
