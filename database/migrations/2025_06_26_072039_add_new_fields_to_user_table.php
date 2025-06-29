@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('city')->nullable();
+            $table->string('deposit')->nullable();
+            $table->string('agreement')->nullable();
+            $table->string('receipt')->nullable();
         });
     }
 
@@ -23,6 +26,9 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn(['city']);
+            $table->dropColumn(['deposit']);
+            $table->dropColumn(['agreement']);
+            $table->dropColumn(['receipt']);
         });
     }
 };

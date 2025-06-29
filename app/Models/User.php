@@ -39,6 +39,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'phone',
         'city',
         'avatar',
+        'deposit',
+        'agreement',
+        'receipt',
         'position',
         'is_hidden',
         'cruser_id'

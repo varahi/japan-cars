@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Booking;
 use App\Models\User;
 use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +17,8 @@ use Spatie\Permission\Models\Role;
 class ProfileController extends Controller
 {
     private const PUBLIC_IMAGE_PATH = 'avatars';
+
+    private const DOCUMETS_IMAGE_PATH = 'documents';
 
     public function __construct(
         private ImageUploadService $imageUploadService,
@@ -41,8 +43,15 @@ class ProfileController extends Controller
      */
     public function profile(Request $request): View
     {
+        $user = Auth::user();
+        $bookings = Booking::with('user')
+            ->where('user_id', $user->id)
+            //->where('status', 0)
+            ->get();
+
         return view('site.profile.profile', [
             'user' => $request->user(),
+            'bookings' => $bookings,
         ]);
     }
 
@@ -158,5 +167,49 @@ class ProfileController extends Controller
         $request->session()->regenerateToken();
 
         return Redirect::to('/login')->with('success', __('messages.profile_deleted_successfully'));
+    }
+
+    public function uploadAgreement(Request $request)
+    {
+        $user = Auth::user();
+        $validated = $request->validate([
+            'agreement' => 'nullable|file|mimes:pdf,jpeg,jpg,png|max:2048',
+            //'delete_agreement' => 'nullable|boolean',
+        ]);
+
+        if ($request->hasFile('agreement')) {
+            $validated['agreement'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'agreement');
+        }
+        if ($request->has('delete_agreement') && $request->delete_agreement == '1') {
+            if ($user->agreement) {
+                $this->imageUploadService::deleteImage($user->agreement);
+                $user->agreement = null;
+            }
+        }
+        $user->update($validated);
+
+        return redirect()->route('profile.profile')->with('success', __('messages.agreement_updated'));
+    }
+
+    public function uploadReceipt(Request $request)
+    {
+        $user = Auth::user();
+        $validated = $request->validate([
+            'receipt' => 'nullable|file|mimes:pdf,jpeg,jpg,png|max:2048',
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt'] = $this->imageUploadService->uploadImage($request, new User(), self::DOCUMETS_IMAGE_PATH, 'receipt');
+        }
+        if ($request->has('delete_receipt') && $request->delete_receipt == '1') {
+            if ($user->receipt) {
+                $this->imageUploadService::deleteImage($user->receipt);
+                $user->receipt = null;
+            }
+        }
+
+        $user->update($validated);
+
+        return redirect()->route('profile.profile')->with('success', __('messages.receipt_updated'));
     }
 }
