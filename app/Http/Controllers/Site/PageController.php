@@ -27,7 +27,7 @@ class PageController
                 'seoImage' => $seoImage,
             ]);
         } catch (ModelNotFoundException $e) {
-            return redirect()->route('pages.index')->with('error', __('locallang.page_not_found'));
+            return redirect()->route('site.pages.index')->with('error', __('locallang.page_not_found'));
         }
     }
 }

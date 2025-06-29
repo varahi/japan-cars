@@ -19,8 +19,12 @@ class TicketController extends Controller
      */
     public function index()
     {
-        //$tickets = Ticket::with('user')->get();
-        $tickets = Ticket::with('user')->where('status', 0)->get();
+        $user = Auth::user();
+        $tickets = Ticket::with('user')
+            ->where('user_id', $user->id)
+            ->where('status', 0)
+            ->get();
+
         return view('site.tickets.index', compact('tickets'));
     }
 
@@ -98,6 +102,7 @@ class TicketController extends Controller
      */
     public function edit(Ticket $ticket)
     {
+        $this->authorize('edit', $ticket);
         return view('site.tickets.edit', compact('ticket'));
     }
 
