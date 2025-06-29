@@ -173,7 +173,7 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
         $validated = $request->validate([
-            'agreement' => 'nullable|file|mimes:pdf,jpeg,jpg,png|max:2048',
+            'agreement' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:40960',
             //'delete_agreement' => 'nullable|boolean',
         ]);
 
@@ -195,7 +195,7 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
         $validated = $request->validate([
-            'receipt' => 'nullable|file|mimes:pdf,jpeg,jpg,png|max:2048',
+            'receipt' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:40960',
         ]);
 
         if ($request->hasFile('receipt')) {
