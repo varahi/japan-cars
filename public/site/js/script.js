@@ -200,3 +200,9 @@ window.onclick = function(event) {
     currencies_modal.style.display = "none";
   }
 }
+
+
+$('.input-file input[type=file]').on('change', function(){
+    let file = this.files[0];
+    $(this).next().html(file.name);
+});

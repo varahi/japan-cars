@@ -14,8 +14,11 @@
             @if ($user->agreement)
                 <a class="open" target="_blank" download="" href="{{ asset('/storage/' . $user->agreement) }}">Открыть</a>
             @else
-                <input type="file" name="agreement" class="form-control">
-                <button>Обновить</button>
+                <label class="input-file">
+                    <input type="file" name="agreement">
+                    <span>Выберите файл</span>
+                </label>
+                <button><i></i></button>
             @endif
         </form>
     </div>
@@ -28,8 +31,11 @@
             @if ($user->receipt)
                 <a class="upload" target="_blank" download="" href="{{ asset('/storage/' . $user->receipt) }}">Открыть</a>
             @else
-                <input type="file" name="receipt" class="form-control">
-                <button>Обновить</button>
+                <label class="input-file">
+                    <input type="file" name="receipt">
+                    <span>Выберите файл</span>
+                </label>
+                <button><i></i></button>
             @endif
         </form>
     </div>
