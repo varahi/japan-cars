@@ -18,7 +18,7 @@
                     <span>Номер кузова:</span><p>@foreach($booking->cars as $car){{ $car->vin_number }}@endforeach</p>
                 </div>
                 <div class="btn">
-                    <a href="#">Смотреть заказ</a>
+                    <a href="{{ route('profile.booking.show', $booking) }}">Смотреть заказ</a>
                 </div>
             </div>
         @endforeach
