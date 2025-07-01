@@ -10,7 +10,8 @@ class YandexCloudService
     public function uploadYandexCloudFile(Request $request, $key)
     {
         $request->validate([
-            $key => 'required|image|max:10240', // Max 10Mb
+            //$key => 'required|image|max:10240', // Max 10Mb
+            $key => 'required|file|mimes:pdf,doc,docx,xls,xlsx,jpg,zip,rar|max:20480',
         ]);
 
         // Get fiel

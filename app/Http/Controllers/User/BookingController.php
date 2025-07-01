@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+
 class BookingController extends Controller
 {
     /**
@@ -11,7 +12,7 @@ class BookingController extends Controller
      */
     public function show(Booking $booking)
     {
-        //$this->authorize('edit', $ticket);
+        $this->authorize('show', $booking);
         return view('site.bookings.show', compact('booking'));
     }
 

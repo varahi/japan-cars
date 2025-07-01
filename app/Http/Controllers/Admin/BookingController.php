@@ -102,9 +102,9 @@ class BookingController extends Controller
      */
     public function update(Request $request, Booking $booking)
     {
-
         $validated = $this->getValidatedForUpdate($request);
         $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
+
         $validatedFiles =  $this->bookingFileService->uploadFiles($request);
         $this->bookingFileService->deleteFiles($request, $booking);
         $validated = array_merge($validated, $validatedFiles);
@@ -140,6 +140,8 @@ class BookingController extends Controller
             'glonass_button' => 'nullable|in:yes,no', // Кнопка глонасс – да/нет
             //'logistics_information' => 'nullable|string', // Доп. Логистическая информация
             // 'agreement' => 'nullable|file', // ??
+            'direction' => 'nullable|string',
+            'shipping_cost' => 'nullable|string',
         ];
     }
 

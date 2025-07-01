@@ -1,7 +1,7 @@
 <div class="f_menu_1">
     <ul>
         <li>
-            <a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Япония</a>
+            <a href="https://auc.narodnyyavto.ru/" target="_blank">Авто из Япония</a>
         </li>
         <li>
             <a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка авто по РФ</a>

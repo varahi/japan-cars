@@ -22,7 +22,7 @@
                             <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"> </a>
                         </div>
                         <ul>
-                            <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Япония</a></li>
+                            <li><a href="https://auc.narodnyyavto.ru/" target="_blank">Авто из Япония</a></li>
                             <li><a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка авто по РФ</a></li>
                             <li><a href="{{ route('news.index') }}">Новости</a></li>
                             <li><a href="{{ route('reviews.index') }}">Отзывы</a></li>

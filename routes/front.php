@@ -68,5 +68,5 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     //Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::put('/profile/upload-agreement', [ProfileController::class, 'uploadAgreement'])->name('profile.upload_agreement');
     Route::put('/profile/upload-receipt', [ProfileController::class, 'uploadReceipt'])->name('profile.upload_receipt');
-    Route::get('/profile/booking/show-{booking}', [BookingController::class, 'show'])->name('profile.booking.show');
+    Route::get('/profile/booking-detail-{booking}', [BookingController::class, 'show'])->name('profile.booking.show');
 });
