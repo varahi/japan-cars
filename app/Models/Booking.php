@@ -17,10 +17,7 @@ class Booking extends Model
     ];
 
     protected $fillable = [
-        // Main info
         'date',
-
-        // Attachments
         'documents_scans',
         'broker_agreement',
         'passport',
@@ -36,6 +33,17 @@ class Booking extends Model
         'car_id',
         'direction',
         'shipping_cost',
+        'bank_agreement',
+        'statement',
+        'passport_1',
+        'passport_2',
+        'passport_3',
+        'passport_4',
+        'invoice_receipt',
+        'delivery_contract',
+        'additional_1',
+        'additional_2',
+        'additional_3',
         'position',
         'is_hidden',
         'cruser_id'

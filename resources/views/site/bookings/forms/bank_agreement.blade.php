@@ -1,15 +1,18 @@
 <div class="upload">
     <span>Договор с банком на перевод денежных средств</span>
-    <form action="" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_token" value="" autocomplete="off">
-        <input type="hidden" name="_method" value="PUT">
-
+    <form action="{{ route('profile.upload_bank_agreement', $booking) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
         <div class="field">
-            <label class="input-file">
-                <input type="file" name="agreement">
-                <span>Выберите файл</span>
-            </label>
-            <button><i></i></button>
+            @if ($booking->bank_agreement)
+                <a class="open" target="_blank" href="{{ $booking->bank_agreement }}">Открыть</a>
+            @else
+                <label class="input-file">
+                    <input type="file" name="bank_agreement" required>
+                    <span>Выберите файл</span>
+                </label>
+                <button><i></i></button>
+            @endif
         </div>
     </form>
 </div>
