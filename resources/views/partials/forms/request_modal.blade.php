@@ -8,6 +8,7 @@
             <input type="text" name="email" placeholder="Email *">
             <input type="text" name="city" placeholder="Город">
             <textarea type="text" name="message" placeholder="Описание вопроса *"></textarea>
+            @include('partials.forms.partials.personal_data')
             <button type="submit">{{ __('locallang.send_request')}}</button>
         </form>
     </div>
