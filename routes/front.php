@@ -53,7 +53,6 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     Route::post('/tickets/{ticket}/responses', [TicketController::class, 'storeResponse'])->name('user.tickets.responses.store');
 });
 
-
 // Profile
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'profile'])->name('profile.profile');
