@@ -19,7 +19,7 @@
                     </div>
                     <div class="form_client">
                         <h3 class="title_center">данные получателя клиента</h3>
-                        <!-- СЮДА ВЫВЕСТИ ПОЛЯ ДЛЯ ЗАПОЛЕНИЯ КЛЕНТОМ -->
+                        @include('site.bookings.partials.customer_data')
                     </div>
                     @include('site.bookings.partials.info_logistic')
                     @include('site.bookings.partials.steps_logistic')
