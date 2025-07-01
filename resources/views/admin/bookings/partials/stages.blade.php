@@ -18,7 +18,6 @@
                 <div id="collapse-{{ $stage->id }}" class="accordion-collapse collapse hide" aria-labelledby="heading-{{ $stage->id }}" data-bs-parent="#accordionStage">
                     <div class="accordion-body">
                         <input type="hidden" name="existing_stage_ids[]" value="{{ $stage->id }}">
-
                         @include('admin.bookings.partials.stages.stage_list')
                         @include('admin.bookings.partials.stages.date')
                         @include('admin.bookings.partials.stages.departure_city')
@@ -26,9 +25,7 @@
                         @include('admin.bookings.partials.stages.intermediate_city')
                         @include('admin.bookings.partials.stages.title')
                         @include('admin.bookings.partials.stages.image')
-
                         <br /><br />
-
                         <button type="button" class="btn btn-danger remove-stage">{{ __('locallang.delete') }}</button>
                     </div>
                 </div>

@@ -35,7 +35,8 @@
                     </div>
                     <div class="nav">
                         <ul>
-                            <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Японии</a></li>
+                            <li><a href="https://auc.narodnyyavto.ru/" target="_blank">Авто из Японии</a></li>
+{{--                            <li><a href="{{ route('pages.show', 'avto-iz-yaponii') }}">Авто из Японии</a></li>--}}
                             <li><a href="{{ route('reviews.index') }}">Отзывы</a></li>
                             <li><a href="{{ route('pages.show', 'vnesenie-depozita') }}">Внесение депозита</a></li>
                             <li><a href="{{ route('pages.show', 'dostavka-avto-po-rf') }}">Доставка по РФ</a></li>

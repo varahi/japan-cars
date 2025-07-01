@@ -151,4 +151,9 @@ return [
     'delete_agreement' => 'Удалить договор',
     'receipt' => 'Квитанция',
     'delete_receipt' => 'Удалить квитанцию',
+    'logistics_information' => 'Информация о логистике',
+    'client_information' => 'Данные получателя клиента',
+    'direction' => 'Направление',
+    'shipping_cost' => 'Стоимость доставки',
+    'download' => 'Скачать',
 ];

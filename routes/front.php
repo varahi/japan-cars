@@ -8,6 +8,7 @@ use App\Http\Controllers\Site\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\TicketController;
 use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\BookingController;
 
 // Front-end pages
 //Route::resource('pages', IndexController::class)->parameters([
@@ -67,4 +68,5 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     //Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::put('/profile/upload-agreement', [ProfileController::class, 'uploadAgreement'])->name('profile.upload_agreement');
     Route::put('/profile/upload-receipt', [ProfileController::class, 'uploadReceipt'])->name('profile.upload_receipt');
+    Route::get('/profile/booking-detail-{booking}', [BookingController::class, 'show'])->name('profile.booking.show');
 });

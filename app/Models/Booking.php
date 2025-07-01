@@ -34,6 +34,8 @@ class Booking extends Model
         'logistics_information',
         'user_id',
         'car_id',
+        'direction',
+        'shipping_cost',
         'position',
         'is_hidden',
         'cruser_id'
