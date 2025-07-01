@@ -68,8 +68,6 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     Route::put('/profile/upload-agreement', [ProfileController::class, 'uploadAgreement'])->name('profile.upload_agreement');
     Route::put('/profile/upload-receipt', [ProfileController::class, 'uploadReceipt'])->name('profile.upload_receipt');
     Route::get('/profile/booking-detail-{booking}', [BookingController::class, 'show'])->name('profile.booking.show');
-});
-
-Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () {
-    Route::put('/profile/upload-bank-agreement-{booking}', [BookingController::class, 'uploadBankAgreement'])->name('profile.upload_bank_agreement');
+    Route::put('/profile/upload-client-data-file/{booking}/{type}', [BookingController::class, 'uploadClientDataFile'])
+        ->name('profile.upload_client_data_file');
 });

@@ -1,12 +1,16 @@
-<form action="" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_token" value="" autocomplete="off">
-    <input type="hidden" name="_method" value="PUT">
+<form action="{{ route('profile.upload_client_data_file', [$booking, 'passport_1']) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
 
     <div class="field">
-        <label class="input-file">
-            <input type="file" name="agreement">
-            <span>Выберите файл</span>
-        </label>
-        <button><i></i></button>
+        @if ($booking->passport_1)
+            <a class="open" target="_blank" href="{{ $booking->passport_1 }}">Открыть</a>
+        @else
+            <label class="input-file">
+                <input type="file" name="passport_1" required>
+                <span>Выберите файл</span>
+            </label>
+            <button><i></i></button>
+        @endif
     </div>
 </form>

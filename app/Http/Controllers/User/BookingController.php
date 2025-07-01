@@ -25,11 +25,33 @@ class BookingController extends Controller
         return view('site.bookings.show', compact('booking'));
     }
 
-    public function uploadBankAgreement(Request $request, Booking $booking)
+    public function uploadClientDataFile(Request $request, Booking $booking, $type)
     {
-        $validated =  $this->bookingFileService->uploadFiles($request);
-        $booking->update($validated);
+        $filePathArray = $this->bookingFileService->uploadFiles($request);
 
+        if (is_array($filePathArray) && array_key_exists($type, $filePathArray)) {
+            $filePath = $filePathArray[$type]; // Извлекаем URL по ключу $type
+        } else {
+            return redirect()->route('profile.booking.show', $booking)->with('error', __('messages.error_file_upload'));
+        }
+
+        if (in_array($type, [
+            'bank_agreement',
+            'broker_agreement',
+            'invoice_receipt',
+            'passport_1',
+            'passport_2',
+            'passport_3',
+            'passport_4',
+            'payment_receipt',
+            'statement',
+        ])) {
+            $booking->update([$type => $filePath]);
+        } else {
+            return redirect()->route('profile.booking.show', $booking)->with('error', __('messages.error_file_upload'));
+        }
+
+        //$booking->update($validated);
         return redirect()->route('profile.booking.show', $booking)->with('success', __('messages.client_data_updated'));
     }
 }
