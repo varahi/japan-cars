@@ -14,6 +14,17 @@ return new class extends Migration
         Schema::table('bookings', function (Blueprint $table) {
             $table->string('direction')->nullable();
             $table->string('shipping_cost')->nullable();
+            $table->string('bank_agreement')->nullable();
+            $table->string('statement')->nullable();
+            $table->string('passport_1')->nullable();
+            $table->string('passport_2')->nullable();
+            $table->string('passport_3')->nullable();
+            $table->string('passport_4')->nullable();
+            $table->string('invoice_receipt')->nullable();
+            $table->string('delivery_contract')->nullable();
+            $table->string('additional_1')->nullable();
+            $table->string('additional_2')->nullable();
+            $table->string('additional_3')->nullable();
         });
     }
 

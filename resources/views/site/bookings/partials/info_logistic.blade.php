@@ -32,7 +32,7 @@
         </div>
 
         <div class="item">
-            <h4>счёт на оплату</h4>
+            <h4>договор на доставку</h4>
             @if(isset($booking->signed_agreement))
                 @if ($booking->signed_agreement)
                     <span><a href="{{ $booking->signed_agreement }}" target="_blank">{{ __('locallang.download')  }}</a></span>

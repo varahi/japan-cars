@@ -12,7 +12,7 @@
             @method('PUT')
             <span>Договор</span>
             @if ($user->agreement)
-                <a class="open" target="_blank" download="" href="{{ asset('/storage/' . $user->agreement) }}">Открыть</a>
+                <a class="open" target="_blank" href="{{ asset('/storage/' . $user->agreement) }}">Открыть</a>
             @else
                 <label class="input-file">
                     <input type="file" name="agreement">
@@ -29,7 +29,7 @@
             @method('PUT')
             <span>Квитанция</span>
             @if ($user->receipt)
-                <a class="upload" target="_blank" download="" href="{{ asset('/storage/' . $user->receipt) }}">Открыть</a>
+                <a class="upload" target="_blank" href="{{ asset('/storage/' . $user->receipt) }}">Открыть</a>
             @else
                 <label class="input-file">
                     <input type="file" name="receipt">
