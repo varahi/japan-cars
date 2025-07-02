@@ -24,16 +24,15 @@
 @endif
 
 <div class="form-group">
-    <label for="signed_agreement">{{ __('locallang.signed_agreement') }}</label>
-    <input type="file" name="signed_agreement" class="form-control">
+    <label for="delivery_contract">{{ __('locallang.delivery_contract') }}</label>
+    <input type="file" name="delivery_contract" class="form-control">
 </div>
-@if(isset($booking->signed_agreement))
-    @if ($booking->signed_agreement)
-        <a href="{{ $booking->signed_agreement }}" target="_blank">{{ __('locallang.download')  }}</a>
-        {{--        <img src="{{ $booking->signed_agreement }}" alt="" class="img-thumbnail" style="max-width: 320px;">--}}
+@if(isset($booking->delivery_contract))
+    @if ($booking->delivery_contract)
+        <a href="{{ $booking->delivery_contract }}" target="_blank">{{ __('locallang.download')  }}</a>
         <div class="form-group">
-            <label for="delete_signed_agreement">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_signed_agreement" id="delete_signed_agreement" value="1">
+            <label for="delete_delivery_contract">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_delivery_contract" id="delete_delivery_contract" value="1">
         </div>
     @endif
 @endif
