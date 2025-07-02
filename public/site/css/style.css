@@ -477,6 +477,27 @@ transition: all 0.3s ease;
 	transition: all 0.3s ease;
 }
 
+.btn_block_news {
+text-align: center;
+margin: 50px 0;
+}
+
+.btn_block_news a {
+	font-size: 18px;
+	background: #CA8D57;
+	border-radius: 60px;
+	color: #fff;
+padding: 7px 30px;
+display: inline-block;
+transition: all 0.3s ease;
+}
+
+.btn_block_news a:hover {
+	text-decoration: none;
+	background: #D9C66C;
+	transition: all 0.3s ease;
+}
+
 .btn_block.dark a {
 	font-size: 18px;
 	background: #2E3138;
@@ -2704,6 +2725,23 @@ margin: 0;
 	margin-bottom: 30px;
 }
 
+.content_block .pag {
+margin: 30px 0;
+  text-align: center;
+}
+
+.content_block .pag span {
+	color: #ddd;
+}
+
+.content_block .pag a {
+	color: #ca8d57;
+}
+
+.content_block .pag a:hover {
+	color: #d7c567;
+}
+
 
 @media (max-width : 800px) {
 .chat_form {
@@ -3798,6 +3836,15 @@ display: flex;
   display: block;
   position: relative;
 }
+
+.btn_block_news a {
+    font-size: 14px;
+    background: rgb(202, 141, 87);
+    border-radius: 60px;
+    color: rgb(255, 255, 255);
+    padding: 7px 30px;
+    display: inline-block;
+  }
 
 }
 
