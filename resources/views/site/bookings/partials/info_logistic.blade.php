@@ -33,9 +33,9 @@
 
         <div class="item">
             <h4>договор на доставку</h4>
-            @if(isset($booking->signed_agreement))
-                @if ($booking->signed_agreement)
-                    <span><a href="{{ $booking->signed_agreement }}" target="_blank">{{ __('locallang.download')  }}</a></span>
+            @if(isset($booking->delivery_contract))
+                @if ($booking->delivery_contract)
+                    <span><a href="{{ $booking->delivery_contract }}" target="_blank">{{ __('locallang.download')  }}</a></span>
                 @endif
             @else
                 <span>Недоступен</span>

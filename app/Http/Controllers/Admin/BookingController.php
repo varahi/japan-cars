@@ -103,7 +103,12 @@ class BookingController extends Controller
     public function update(Request $request, Booking $booking)
     {
         $validated = $this->getValidatedForUpdate($request);
-        $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
+
+        //dd($request->has('glonass_button'));
+        //$validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
+
+        $glonassValue = $request->input('glonass_button', 'no');
+        $validated['glonass_button'] = $glonassValue === 'yes' ? 1 : 0;
 
         $validatedFiles =  $this->bookingFileService->uploadFiles($request);
         $this->bookingFileService->deleteFiles($request, $booking);
@@ -131,12 +136,22 @@ class BookingController extends Controller
             'date' => 'required|date',
             'documents_scans' => 'nullable|file', //  скан документов для таможенного оформления
             'broker_agreement' => 'nullable|file', // договор с брокером
-            'passport' => 'nullable|file', //  паспорт
+            'delivery_contract' => 'nullable|file',
+            'passport_1' => 'nullable|file', //  паспорт
+            'passport_2' => 'nullable|file',
+            'passport_3' => 'nullable|file',
+            'passport_4' => 'nullable|file',
             //'inn' => 'required|string|max:255', // inn
             'inn' => 'nullable|file', // ИНН
             'invoice_payment' => 'nullable|file', // инвойс на оплату
             'payment_receipt' => 'nullable|file', // скан квитанция об оплате
+            'invoice_receipt' => 'nullable|file',
             'signed_agreement' => 'nullable|file', // подписанный договор с брокером
+            'bank_agreement' => 'nullable|file',
+            'statement' => 'nullable|file',
+            'additional_1' => 'nullable|file',
+            'additional_2' => 'nullable|file',
+            'additional_3' => 'nullable|file',
             'glonass_button' => 'nullable|in:yes,no', // Кнопка глонасс – да/нет
             //'logistics_information' => 'nullable|string', // Доп. Логистическая информация
             // 'agreement' => 'nullable|file', // ??
