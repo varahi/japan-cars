@@ -22,6 +22,9 @@
                             @if($news->bodytext){!! $news->bodytext !!}@endif
                                 {!! $news->html !!}
                         </div>
+                            <div class="btn_block_news">
+                                <a href="{{ route('news.index') }}">{{ __('locallang.view_all_news') }}</a>
+                            </div>
                     </div>
                 </div>
             </div>
