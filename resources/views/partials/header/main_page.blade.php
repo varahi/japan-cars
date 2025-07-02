@@ -17,7 +17,7 @@
                         </div>
                         @include('partials.content.socials')
                         <div class="currencies">
-                            <button id="currencies">Курсы валют</button>
+                            <a id="_currencies" href="https://www.vl.ru/dengi/" target="_blank">Курсы валют</a>
                         </div>
                         <div class="lk">
                             @if (auth()->check())
