@@ -20,6 +20,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
 {{--    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>--}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.8"></script>
     <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
     <script src="/admin/js/custom.js"></script>
 @stop

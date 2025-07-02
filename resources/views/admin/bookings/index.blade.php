@@ -32,7 +32,7 @@
                     @endforeach
                 </td>
                 <td>
-                    <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
+{{--                    <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>--}}
                     <a href="{{ route('admin.bookings.edit', $booking) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
                     <form action="{{ route('admin.bookings.destroy', $booking) }}" method="POST" style="display:inline-block"
                           onsubmit="confirmDelete(this);">
