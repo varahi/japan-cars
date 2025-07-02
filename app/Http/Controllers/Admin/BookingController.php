@@ -59,7 +59,9 @@ class BookingController extends Controller
     public function store(Request $request)
     {
         $validated = $this->getValidatedForStore($request);
-        $validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
+        //$validated['glonass_button'] = $validated['glonass_button'] === 'yes' ? 1 : ($validated['glonass_button'] === 'no' ? 0 : null);
+        $glonassValue = $request->input('glonass_button', 'no');
+        $validated['glonass_button'] = $glonassValue === 'yes' ? 1 : 0;
         $validatedFiles = $this->bookingFileService->uploadFiles($request);
         $validated = array_merge($validated, $validatedFiles);
 

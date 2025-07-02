@@ -1,11 +1,11 @@
 <div class="form-group">
     <label for="direction">{{ __('locallang.direction')  }}</label>
-    <input type="text" name="direction" id="direction" value="{{ old('brand', $booking->direction ?? '') }}" class="form-control">
+    <input type="text" name="direction" id="direction" value="{{ old('direction', $booking->direction ?? '') }}" class="form-control">
 </div>
 
 <div class="form-group">
     <label for="shipping_cost">{{ __('locallang.shipping_cost')  }}</label>
-    <input type="text" name="shipping_cost" id="shipping_cost" value="{{ old('brand', $booking->shipping_cost ?? '') }}" class="form-control">
+    <input type="text" name="shipping_cost" id="shipping_cost" value="{{ old('shipping_cost', $booking->shipping_cost ?? '') }}" class="form-control">
 </div>
 
 <div class="form-group">

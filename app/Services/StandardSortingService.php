@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class StandardSortingService
 {
-    public function sort(Builder $query, string $sort, string $direction): Builder
+    public function sort(Builder $query, string $sort, string|null $direction): Builder
     {
         // Checking for valid values
-        if (!in_array($sort, ['position', 'title', 'created_at', 'id', 'datetime'])) {
+        if (!in_array($sort, ['position', 'title', 'created_at', 'id', 'datetime', 'direction'])) {
             $sort = 'position';
         }
 
