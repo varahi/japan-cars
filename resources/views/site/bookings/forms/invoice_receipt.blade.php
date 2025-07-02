@@ -4,8 +4,6 @@
         @csrf
         @method('PUT')
 
-        <input type="hidden" name="_token" value="" autocomplete="off">
-        <input type="hidden" name="_method" value="PUT">
         <div class="field">
             @if ($booking->invoice_receipt)
                 <a class="open" target="_blank" href="{{ $booking->invoice_receipt }}">Открыть</a>

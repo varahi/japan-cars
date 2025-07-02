@@ -54,4 +54,18 @@ class BookingController extends Controller
         //$booking->update($validated);
         return redirect()->route('profile.booking.show', $booking)->with('success', __('messages.client_data_updated'));
     }
+
+    public function updateType(Request $request)
+    {
+        //file_put_contents('type.txt', print_r($request->all(), true));
+        $request->validate([
+            'booking_id' => 'required|exists:bookings,id',
+            'registration_type' => 'required|in:individual,legal',
+        ]);
+
+        $booking = Booking::find($request->booking_id);
+        $booking->update(['registration_type' => $request->registration_type]);
+
+        return response()->json(['success' => true, 'message' => 'Тип регистрации обновлен']);
+    }
 }
