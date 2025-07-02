@@ -156,4 +156,5 @@ return [
     'direction' => 'Направление',
     'shipping_cost' => 'Стоимость доставки',
     'download' => 'Скачать',
+    'view_all_news' => 'Смотреть все новости'
 ];
