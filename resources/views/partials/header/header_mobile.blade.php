@@ -37,6 +37,7 @@
                             <li><a href="{{ route('pages.show', 'stavki-tamozhennyh-poshlin') }}">Ставки таможенных пошлин</a></li>
                             <li><a href="{{ route('pages.show', 'optimalnye-usloviya-dlya-biznesa-partnerov') }}">Оптимальные условия для бизнеса партнеров</a></li>
                             <li><a href="{{ route('pages.show', 'rabota-ofisa') }}">Работа офиса</a></li>
+                            <li><a href="https://www.vl.ru/dengi/" target="_blank">Курсы валют</a></li>
                         </ul>
                         <div class="lk">
                             @if (auth()->check())
