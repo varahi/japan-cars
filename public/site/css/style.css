@@ -3787,6 +3787,18 @@ display: flex;
   justify-content: center;
 }
 
+.news_detail .news_content img {
+	width: 100% !important;
+	height: auto !important;
+}
+
+.news_detail .news_image {
+  width: 100%;
+  height: 240px;
+  display: block;
+  position: relative;
+}
+
 }
 
 @media (max-width: 320px){
