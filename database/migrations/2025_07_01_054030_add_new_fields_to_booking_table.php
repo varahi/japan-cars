@@ -25,6 +25,9 @@ return new class extends Migration
             $table->string('additional_1')->nullable();
             $table->string('additional_2')->nullable();
             $table->string('additional_3')->nullable();
+            $table->integer('position')->default(0); // Позиция по умолчанию
+            $table->boolean('is_hidden')->default(false); // Статус активности
+            $table->boolean('cruser_id')->default(0); // id создавшего пользователя
         });
     }
 
