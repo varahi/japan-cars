@@ -71,4 +71,5 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     Route::put('/profile/upload-client-data-file/{booking}/{type}', [BookingController::class, 'uploadClientDataFile'])
         ->name('profile.upload_client_data_file');
     Route::post('/booking/update-type', [BookingController::class, 'updateType'])->name('booking.update.type');
+    Route::post('/booking/update-glonass', [BookingController::class, 'updateGlonass'])->name('booking.update.glonass');
 });

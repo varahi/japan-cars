@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-
     public function __construct(
         private BookingFileService $bookingFileService
     ) {
@@ -66,5 +65,18 @@ class BookingController extends Controller
         $booking->update(['registration_type' => $request->registration_type]);
 
         return response()->json(['success' => true, 'message' => 'Тип регистрации обновлен']);
+    }
+
+    public function updateGlonass(Request $request)
+    {
+        $request->validate([
+            'booking_id' => 'required|exists:bookings,id',
+            'glonass_button' => 'required|in:0,1',
+        ]);
+
+        $booking = Booking::find($request->booking_id);
+        $booking->update(['glonass_button' => $request->glonass_button]);
+
+        return response()->json(['success' => true, 'message' => 'Значение кнопки ГЛОНАСС обновлено']);
     }
 }

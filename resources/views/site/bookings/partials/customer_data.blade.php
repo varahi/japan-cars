@@ -22,3 +22,5 @@
         @include('site.bookings.forms.registration_type')
     </div>
 </div>
+
+@include('site.bookings.forms.scripts')

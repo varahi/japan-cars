@@ -15,31 +15,31 @@
     </div>
 </div>
 
-<script>
-    $(document).ready(function() {
-        $('input[name="radio"]').change(function() {
-            // Получите выбранное значение
-            var registrationType = $(this).val();
-            var bookingId = $(this).data('booking-id');
+{{--<script>--}}
+{{--    $(document).ready(function() {--}}
+{{--        $('input[name="radio"]').change(function() {--}}
+{{--            // Получите выбранное значение--}}
+{{--            var registrationType = $(this).val();--}}
+{{--            var bookingId = $(this).data('booking-id');--}}
 
-            // AJAX запрос
-            $.ajax({
-                url: '{{ route("booking.update.type") }}',
-                type: 'POST',
-                data: {
-                    booking_id: bookingId,
-                    registration_type: registrationType,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    if (response.success) {
-                        toastr.success(response.message); // Успешное обновление
-                    }
-                },
-                error: function(xhr) {
-                    toastr.error('Произошла ошибка. Попробуйте еще раз.'); // Ошибка
-                }
-            });
-        });
-    });
-</script>
+{{--            // AJAX запрос--}}
+{{--            $.ajax({--}}
+{{--                url: '{{ route("booking.update.type") }}',--}}
+{{--                type: 'POST',--}}
+{{--                data: {--}}
+{{--                    booking_id: bookingId,--}}
+{{--                    registration_type: registrationType,--}}
+{{--                    _token: '{{ csrf_token() }}'--}}
+{{--                },--}}
+{{--                success: function(response) {--}}
+{{--                    if (response.success) {--}}
+{{--                        toastr.success(response.message); // Успешное обновление--}}
+{{--                    }--}}
+{{--                },--}}
+{{--                error: function(xhr) {--}}
+{{--                    toastr.error('Произошла ошибка. Попробуйте еще раз.'); // Ошибка--}}
+{{--                }--}}
+{{--            });--}}
+{{--        });--}}
+{{--    });--}}
+{{--</script>--}}
