@@ -15,6 +15,7 @@
                             <div class="claims">
                                 <a href="{{ route('user.tickets.index') }}">Претензии</a>
                             </div>
+                            @include('site.bookings.partials.epts')
                         </div>
                     </div>
                     <div class="form_client">

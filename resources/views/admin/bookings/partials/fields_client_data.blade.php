@@ -112,7 +112,7 @@
 @endif
 
 <div class="form-group">
-    <label for="passport_4">{{ __('locallang.passport_2') }}</label>
+    <label for="passport_4">{{ __('locallang.passport_4') }}</label>
     <input type="file" name="passport_4" class="form-control">
 </div>
 @if(isset($booking->passport_4))

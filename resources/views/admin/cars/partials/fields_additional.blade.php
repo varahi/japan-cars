@@ -53,3 +53,32 @@
     <label for="auction">{{ __('locallang.transport_type')  }}</label>
     <input type="text" name="transport_type" id="transport_type" value="{{ old('transport_type', $car->transport_type ?? '') }}" class="form-control date-calendar">
 </div>
+
+<div class="form-group">
+    <label for="sbkts">{{ __('locallang.sbkts') }}</label>
+    <input type="file" name="sbkts" class="form-control">
+</div>
+@if(isset($car->sbkts))
+    @if ($car->sbkts)
+        <a href="{{ $car->sbkts }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_sbkts">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_sbkts" id="delete_sbkts" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
+    <label for="epts">{{ __('locallang.epts') }}</label>
+    <input type="file" name="epts" class="form-control">
+</div>
+@if(isset($car->epts))
+    @if ($car->epts)
+        <a href="{{ $car->epts }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_epts">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_epts" id="delete_epts" value="1">
+        </div>
+    @endif
+@endif
+

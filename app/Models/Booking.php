@@ -44,6 +44,10 @@ class Booking extends Model
         'additional_1',
         'additional_2',
         'additional_3',
+        'additional_3',
+        'dop1',
+        'dop2',
+        'dop3',
         'position',
         'is_hidden',
         'cruser_id'

@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Car;
+use App\Services\CarService;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
 use App\Services\ValidationService;
+use App\Services\YandexCloudService;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
@@ -17,7 +19,8 @@ class CarController extends Controller
     public function __construct(
         private SeoService $seoService,
         private ImageUploadService $imageUploadService,
-        private readonly ValidationService $validationService
+        private readonly ValidationService $validationService,
+        private readonly CarService $carService,
     ) {
     }
 
@@ -47,6 +50,8 @@ class CarController extends Controller
     {
         $validated = $this->getValidatedForStore($request);
         $validated = $this->validationService->transformHiddenField($validated);
+        $validatedFiles =  $this->carService->uploadYandexFiles($request);
+        $validated = array_merge($validated, $validatedFiles);
 
         // Upload image
         if ($request->hasFile('image')) {
@@ -88,9 +93,12 @@ class CarController extends Controller
      */
     public function update(Request $request, Car $car)
     {
-
         $validated = $this->getValidatedForUpdate($request, $car);
         $validated = $this->validationService->transformHiddenField($validated);
+        $validatedFiles =  $this->carService->uploadYandexFiles($request);
+
+        $this->carService->deleteYandexFiles($request, $car);
+        $validated = array_merge($validated, $validatedFiles);
 
         if ($request->has('delete_image') && $request->delete_image == '1') {
             if ($car->image) {
@@ -155,6 +163,8 @@ class CarController extends Controller
             'bookings.*' => 'exists:bookings,id',
             'position' => 'required|integer',
             'is_hidden' => 'nullable|in:yes,no',
+            'sbkts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
+            'epts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
         ];
     }
 
