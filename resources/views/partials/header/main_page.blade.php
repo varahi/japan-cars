@@ -15,13 +15,7 @@
                                 <option value="moscow">Москва</option>
                             </select>
                         </div>
-                        <div class="socseti">
-                            <a class="tg" href="#"><i></i></a>
-                            <a class="wa" href="#"><i></i></a>
-                            <a class="vk" href="#"><i></i></a>
-                            <a class="rt" href="#"><i></i></a>
-                            <a class="yt" href="#"><i></i></a>
-                        </div>
+                        @include('partials.content.socials')
                         <div class="currencies">
                             <button id="currencies">Курсы валют</button>
                         </div>

@@ -3,13 +3,7 @@
         <a href="tel:88003017770">8 800 301-77-70</a>
     </div>
     <div class="address">г. Владивосток, ул. Дальзаводская 1,  офис 5</div>
-    <div class="socseti">
-        <a class="tg" href="#"><i></i></a>
-        <a class="wa" href="#"><i></i></a>
-        <a class="vk" href="#"><i></i></a>
-        <a class="rt" href="#"><i></i></a>
-        <a class="yt" href="#"><i></i></a>
-    </div>
+    @include('partials.content.socials')
     <div class="f_btn">
         <button id="backcall_footer">Заказать звонок</button>
     </div>
