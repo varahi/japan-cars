@@ -21,8 +21,15 @@ class BookingFileService
             'passport',
             'inn',
             'invoice_payment',
+            'invoice_receipt',
             'payment_receipt',
             'signed_agreement',
+            'bank_agreement',
+            'statement',
+            'passport_1',
+            'passport_2',
+            'passport_3',
+            'passport_4',
         ];
 
         foreach ($filesToUpload as $fileKey) {
@@ -45,6 +52,13 @@ class BookingFileService
             'delete_invoice_payment' => 'invoice_payment',
             'delete_payment_receipt' => 'payment_receipt',
             'delete_signed_agreement' => 'signed_agreement',
+            'delete_bank_agreement' => 'bank_agreement',
+            'delete_invoice_receipt' => 'invoice_receipt',
+            'delete_statement' => 'statement',
+            'delete_passport_1' => 'passport_1',
+            'delete_passport_2' => 'passport_2',
+            'delete_passport_3' => 'passport_3',
+            'delete_passport_4' => 'passport_4',
         ];
 
         foreach ($filesToDelete as $requestKey => $modelKey) {
