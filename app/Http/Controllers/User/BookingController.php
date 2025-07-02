@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    private const DOCUMETS_IMAGE_PATH = 'documents';
 
     public function __construct(
         private BookingFileService $bookingFileService

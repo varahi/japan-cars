@@ -15,32 +15,29 @@
     </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function() {
         $('input[name="radio"]').change(function() {
             // Получите выбранное значение
-            var registrationType = $(this).val(); // Получаем значение
-            // Получите ID бронирования
+            var registrationType = $(this).val();
             var bookingId = $(this).data('booking-id');
 
             // AJAX запрос
             $.ajax({
-                url: '{{ route("booking.update.type") }}', // URL на ваш маршрут
+                url: '{{ route("booking.update.type") }}',
                 type: 'POST',
                 data: {
                     booking_id: bookingId,
-                    registration_type: registrationType, // Отправляем registration_type
-                    _token: '{{ csrf_token() }}' // Не забудьте включить CSRF-токен
+                    registration_type: registrationType,
+                    _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
                     if (response.success) {
-                        alert(response.message); // Успешное обновление
+                        toastr.success(response.message); // Успешное обновление
                     }
                 },
                 error: function(xhr) {
-                    // Обработка ошибок
-                    alert('Произошла ошибка. Попробуйте еще раз.');
+                    toastr.error('Произошла ошибка. Попробуйте еще раз.'); // Ошибка
                 }
             });
         });
