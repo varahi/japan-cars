@@ -43,6 +43,9 @@ class BookingController extends Controller
             'passport_4',
             'payment_receipt',
             'statement',
+            'additional_1',
+            'additional_2',
+            'additional_3',
         ])) {
             $booking->update([$type => $filePath]);
         } else {

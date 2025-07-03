@@ -31,6 +31,9 @@ class BookingFileService
             'passport_2',
             'passport_3',
             'passport_4',
+            'additional_1',
+            'additional_2',
+            'additional_3',
         ];
 
         foreach ($filesToUpload as $fileKey) {
@@ -60,7 +63,10 @@ class BookingFileService
             'delete_passport_2' => 'passport_2',
             'delete_passport_3' => 'passport_3',
             'delete_passport_4' => 'passport_4',
-            'delete_delivery_contract' => 'delivery_contract'
+            'delete_delivery_contract' => 'delivery_contract',
+            'delete_additional_1' => 'additional_1',
+            'delete_additional_2' => 'additional_2',
+            'delete_additional_3' => 'additional_3',
         ];
 
         foreach ($filesToDelete as $requestKey => $modelKey) {

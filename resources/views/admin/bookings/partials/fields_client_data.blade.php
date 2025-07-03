@@ -124,3 +124,45 @@
         </div>
     @endif
 @endif
+
+<div class="form-group">
+    <label for="additional_1">{{ __('locallang.additional_1') }}</label>
+    <input type="file" name="additional_1" class="form-control">
+</div>
+@if(isset($booking->additional_1))
+    @if ($booking->additional_1)
+        <a href="{{ $booking->additional_1 }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_additional_1">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_additional_1" id="delete_additional_1" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
+    <label for="additional_2">{{ __('locallang.additional_2') }}</label>
+    <input type="file" name="additional_2" class="form-control">
+</div>
+@if(isset($booking->additional_2))
+    @if ($booking->additional_2)
+        <a href="{{ $booking->additional_2 }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_additional_2">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_additional_2" id="delete_additional_2" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
+    <label for="additional_3">{{ __('locallang.additional_3') }}</label>
+    <input type="file" name="additional_3" class="form-control">
+</div>
+@if(isset($booking->additional_3))
+    @if ($booking->additional_3)
+        <a href="{{ $booking->additional_3 }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_additional_3">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_additional_3" id="delete_additional_3" value="1">
+        </div>
+    @endif
+@endif
