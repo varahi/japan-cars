@@ -5,7 +5,7 @@
             @csrf
             <h3>{{ __('locallang.callback')  }}</h3>
             <input type="text" name="name" placeholder="Имя">
-            <input type="text" name="phone" placeholder="Телефон">
+            <input type="text" name="phone" class="phone-input" placeholder="Телефон">
             @include('partials.forms.partials.personal_data')
             <button type="submit">{{ __('locallang.order_call')  }}</button>
         </form>
