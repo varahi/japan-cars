@@ -1,6 +1,6 @@
 <h3>{{ __('locallang.calculate_auto')  }}</h3>
 <input type="text" name="name" placeholder="Имя *" required>
-<input type="text" name="phone" placeholder="Телефон *" required>
+<input type="text" name="phone" class="phone-input" placeholder="Телефон *" required>
 <input type="text" name="city" placeholder="Город">
 <input type="text" name="brand" placeholder="Марка">
 <input type="text" name="year" placeholder="Год">

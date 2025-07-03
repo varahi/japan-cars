@@ -16,6 +16,7 @@
     <div class="item">
         @include('site.bookings.forms.invoice_receipt')
         @include('site.bookings.forms.payment_receipt')
+        @include('site.bookings.forms.additional_fields')
     </div>
     <div class="item">
         @include('site.bookings.forms.glonass')

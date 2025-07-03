@@ -12,7 +12,9 @@
             @include('partials.content.faqs.faq_item')
             <div class="col-md-12">
                 <div class="btn_block dark">
-                    <a href="#">{{ __('site.ask_question')  }}</a>
+                    <a href="https://api.whatsapp.com/send/?phone=79841995233&text&type=phone_number&app_absent=0" target="_blank">
+                        {{ __('site.ask_question')  }}
+                    </a>
                 </div>
             </div>
         </div>

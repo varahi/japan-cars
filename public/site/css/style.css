@@ -2380,7 +2380,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .date {
-	
+
 }
 
 .steps_logistic .items .item .date span {
@@ -2450,7 +2450,7 @@ margin-bottom: 60px;
 }
 
 .info_logistic .items .item {
-	
+
 }
 
 .form_client {
@@ -2501,12 +2501,12 @@ margin-bottom: 60px;
 	width: 0;
 	height: 0;
 }
- 
+
 /* Focus */
 .input-file input[type=file]:focus + span {
 	box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
 }
- 
+
 /* Hover/active */
 .input-file:hover span {
 	background-color: #d9c66c;
@@ -2514,7 +2514,7 @@ margin-bottom: 60px;
 .input-file:active span {
 	background-color: #d9c66c;
 }
- 
+
 /* Disabled */
 .input-file input[type=file]:disabled + span {
 	background-color: #eee;
@@ -2636,16 +2636,16 @@ margin: 0;
 }
 .form_toggle-item label {
 	display: inline-block;
-	padding: 0px 15px;   
-	line-height: 34px;    
+	padding: 0px 15px;
+	line-height: 34px;
 	border: 1px solid #fff;
 	border-right: none;
 	cursor: pointer;
 	user-select: none;
 	font-weight: 500;
-  font-size: 14px; 
+  font-size: 14px;
 }
- 
+
 .form_toggle .item-1 label {
 	border-radius: 60px 0 0 60px;
 }
@@ -2653,7 +2653,7 @@ margin: 0;
 	border-radius: 0 60px 60px 0;
 	border-right: 1px solid #fff;
 }
- 
+
 /* Checked */
 .form_toggle .item-1 input[type=radio]:checked + label {
 	background: #1a1a1a;
@@ -2684,18 +2684,18 @@ margin: 0;
   text-align: center;
   font-weight: 500;
 }
- 
+
 /* Checked */
 .form_radio_btn input[type=radio]:checked + label {
 	background: #ca8d57;
 	border: 1px solid #ca8d57;
 }
- 
+
 /* Hover */
 .form_radio_btn label:hover {
 	color: #fff;
 }
- 
+
 /* Disabled */
 .form_radio_btn input[type=radio]:disabled + label {
 	background: #efefef;
@@ -3854,4 +3854,6 @@ display: flex;
 	}
 }
 
-
+.additional-form {
+    display: none;
+}
