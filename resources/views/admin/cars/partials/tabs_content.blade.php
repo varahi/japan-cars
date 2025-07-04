@@ -14,4 +14,8 @@
     <div class="tab-pane fade show" id="bookings" role="tabpanel" aria-labelledby="bookings-tab">
         @include('admin.cars.partials.fields_bookings')
     </div>
+
+    <div class="tab-pane fade show" id="images" role="tabpanel" aria-labelledby="images-tab">
+        @include('admin.cars.partials.fields_images')
+    </div>
 </div>

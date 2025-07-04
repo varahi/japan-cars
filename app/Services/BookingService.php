@@ -76,7 +76,7 @@ class BookingService
                 if (isset($stageImages[$id]) && $stageImages[$id]) {
                     $imagePath = $this->imageUploadService->uploadImage($request, $stage, self::PUBLIC_IMAGE_PATH, 'stage_images.' . $id);
                     $stage->image = $imagePath;
-                    $stage->save(); // Save to database
+                    $stage->save(); // Save to a database
                 }
             }
 
