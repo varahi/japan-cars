@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Car;
+use App\Models\StageList;
 use App\Services\CarService;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
@@ -84,8 +85,15 @@ class CarController extends Controller
     public function edit(Car $car)
     {
         $bookings = Booking::all();
+        //$imageLists = StageList::where('is_hidden', 0)->orderBy('position', 'asc')->get();
+        $images = $car->images;
         $selectedCategories = $car->bookings->pluck('id')->toArray();
-        return view('admin.cars.edit', compact('car', 'bookings', 'selectedCategories'));
+        return view('admin.cars.edit', compact(
+            'car',
+            'bookings',
+            'selectedCategories',
+            'images'
+        ));
     }
 
     /**
@@ -97,9 +105,11 @@ class CarController extends Controller
         $validated = $this->validationService->transformHiddenField($validated);
         $validatedFiles =  $this->carService->uploadYandexFiles($request);
 
+        // Upload and delete "sbkts" and "epts" on yandex cloud
         $this->carService->deleteYandexFiles($request, $car);
         $validated = array_merge($validated, $validatedFiles);
 
+        // Main image
         if ($request->has('delete_image') && $request->delete_image == '1') {
             if ($car->image) {
                 $this->imageUploadService::deleteImage($car->image);
@@ -112,10 +122,14 @@ class CarController extends Controller
             //$validated['image'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'image');
         }
 
+        // Attachment images
+        $this->carService->updateImages($request, $car);
+
+
         //$car->update($request->all());
         $car->update($validated);
 
-        // Update bookings relations
+        // Update booking relations
         $this->relatedBookingsUpdate($car, $validated);
 
         // Seo update
