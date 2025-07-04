@@ -61,10 +61,14 @@ class CarController extends Controller
             $validated['image'] = $this->imageUploadService->uploadImage($request, new Car(), self::PUBLIC_IMAGE_PATH, 'image');
             //$validated['image'] = $this->yandexCloudService->uploadYandexCloudFile($request, 'image');
         }
+
         //$car = Car::create($request->all());
         $car = Car::create($validated);
 
-        // Update bookings relations
+        // Attachment images
+        $this->attachImageService->updateImages($request, $car);
+
+        // Update booking relations
         $this->relatedBookingsUpdate($car, $validated);
 
         // Seo update
