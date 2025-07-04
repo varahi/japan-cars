@@ -9,7 +9,11 @@ class Image extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['car_id', 'path'];
+    protected $fillable = [
+        'car_id',
+        'path',
+        'title',
+    ];
 
     public function car()
     {

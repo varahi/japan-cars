@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Car;
 use App\Models\StageList;
+use App\Services\AttachImageService;
 use App\Services\CarService;
 use App\Services\ImageUploadService;
 use App\Services\SeoService;
@@ -22,6 +23,7 @@ class CarController extends Controller
         private ImageUploadService $imageUploadService,
         private readonly ValidationService $validationService,
         private readonly CarService $carService,
+        private readonly AttachImageService $attachImageService,
     ) {
     }
 
@@ -85,7 +87,6 @@ class CarController extends Controller
     public function edit(Car $car)
     {
         $bookings = Booking::all();
-        //$imageLists = StageList::where('is_hidden', 0)->orderBy('position', 'asc')->get();
         $images = $car->images;
         $selectedCategories = $car->bookings->pluck('id')->toArray();
         return view('admin.cars.edit', compact(
@@ -123,8 +124,7 @@ class CarController extends Controller
         }
 
         // Attachment images
-        $this->carService->updateImages($request, $car);
-
+        $this->attachImageService->updateImages($request, $car);
 
         //$car->update($request->all());
         $car->update($validated);
