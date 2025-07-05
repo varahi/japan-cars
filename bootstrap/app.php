@@ -7,6 +7,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\HtmlMinifyMiddleware;
 use App\Http\Middleware\UserMiddleware;
 use App\Http\Middleware\EmailConfirmed;
+use App\Http\Middleware\GeoLocationMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -27,6 +28,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'email.confirmed' => EmailConfirmed::class,
+        ]);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->alias([
+            'geoip' => GeoLocationMiddleware::class,
         ]);
     })
     ->withMiddleware(function (Middleware $middleware) {
