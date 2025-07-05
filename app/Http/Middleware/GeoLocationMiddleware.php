@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use GeoIp2\Database\Reader;
+use Illuminate\Support\Facades\Session;
 
 class GeoLocationMiddleware
 {
@@ -23,24 +24,29 @@ class GeoLocationMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        try {
-            // Получаем IP-адрес пользователя
-            $ip = $request->ip();
+        if (!Session::has('city')) {
 
-            // Получаем данные геолокации
-            $record = $this->reader->city($ip);
+            //$ip = $request->ip();
+            //$ip = '80.91.223.74';
+            $ip = '176.15.169.77';
+            $city = $this->getCityByIp($ip);
 
-            // Получаем город
-            $city = $record->city->name ?? null;
-
-            // Сохраняем город в сессии
             if ($city) {
-                session(['city' => $city]);
+                Session::put('city', $city);
             }
-        } catch (\Exception $e) {
-            // Обработка ошибок, если IP не найден в базе данных
         }
 
+
         return $next($request);
+    }
+
+    private function getCityByIp($ip)
+    {
+        try {
+            $record = $this->reader->city($ip);
+            return $record->city->name ?? null;
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 }

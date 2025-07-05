@@ -18,25 +18,13 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'admin' => AdminMiddleware::class,
-        ]);
-    })
-    ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([
             'user' => UserMiddleware::class,
+            'set.city' => GeoLocationMiddleware::class,
         ]);
     })
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'email.confirmed' => EmailConfirmed::class,
-        ]);
-    })
-    ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([
-            'geoip' => GeoLocationMiddleware::class,
-        ]);
-    })
-    ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([
             'html.minify' => HtmlMinifyMiddleware::class,
         ]);
     })

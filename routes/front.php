@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Form\ContactController;
+use App\Http\Controllers\Site\CityController;
 use App\Http\Controllers\Site\FaqController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
@@ -15,22 +16,17 @@ use App\Http\Controllers\User\BookingController;
 //    'pages' => 'slug'
 //]);
 
-Route::get('/pages/{slug}', [PageController::class, 'show'])->name('pages.show');
-Route::get('/pages/{route_name}', [PageController::class, 'show'])->name('pages.show');
-
-// Front-end news
-Route::resource('news', NewsController::class)->parameters(['news' => 'slug']);
-
-// Front-end reviews
-Route::resource('reviews', ReviewController::class);
-
-// Front-end faqs
-Route::resource('faqs', FaqController::class);
-//Route::get('/test-env', [\App\Http\Controllers\IndexController::class, 'testEnv'])->name('page.test-env');
+Route::middleware(['set.city'])->group(function () {
+    Route::get('/pages/{slug}', [PageController::class, 'show'])->name('pages.show');
+    Route::get('/pages/{route_name}', [PageController::class, 'show'])->name('pages.show');
+    Route::resource('news', NewsController::class)->parameters(['news' => 'slug']);
+    Route::resource('reviews', ReviewController::class);
+    Route::resource('faqs', FaqController::class);
+});
 
 // Contact form
-Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+//Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
+//Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 // Feedback form
 //Route::get('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'create'])->name('feedback_form.create');
@@ -42,9 +38,8 @@ Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::
 //Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
 Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');
 
-
 // User tickets
-Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () {
+Route::group(['middleware' => ['auth', 'user', 'email.confirmed', 'set.city']], function () {
     Route::get('/tickets', [TicketController::class, 'index'])->name('user.tickets.index');
     Route::get('/tickets/show/{ticket}', [TicketController::class, 'show'])->name('user.tickets.show');
     Route::get('/tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('user.tickets.edit');
@@ -59,7 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/logout', [\App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'logout'])->name('profile.logout');
 });
 
-Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () {
+Route::group(['middleware' => ['auth', 'user', 'email.confirmed', 'set.city']], function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::get('/profile/change-password', [ProfileController::class, 'changePassword'])->name('profile.change_password');
     Route::put('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('profile.update_password');
@@ -73,3 +68,5 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed']], function () 
     Route::post('/booking/update-type', [BookingController::class, 'updateType'])->name('booking.update.type');
     Route::post('/booking/update-glonass', [BookingController::class, 'updateGlonass'])->name('booking.update.glonass');
 });
+
+Route::post('/set-city', [CityController::class, 'setCity']);
