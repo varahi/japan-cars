@@ -3,7 +3,7 @@
         <div class="row">
             <div class="header">
                 <div class="logo">
-                    <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"></a>
+                    <a href="{{ route('site.pages.index') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"></a>
                 </div>
 
                 <div class="head_center">

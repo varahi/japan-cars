@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\StandardFields;
+use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,8 @@ class Car extends Model
     use HasFactory;
 
     use StandardFields;
+
+    use Sluggable;
 
     protected $casts = [
         'purchase_date' => 'datetime',
@@ -34,8 +37,12 @@ class Car extends Model
         return $this->hasOne(Seo::class);
     }
 
-    public function images()
+    public function sluggable(): array
     {
-        return $this->hasMany(Image::class);
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
     }
 }

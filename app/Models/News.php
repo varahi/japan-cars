@@ -5,10 +5,13 @@ namespace App\Models;
 use App\Traits\StandardFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 class News extends Model
 {
     use StandardFields;
+
+    use Sluggable;
 
     protected $casts = [
         'datetime' => 'datetime',
@@ -47,5 +50,14 @@ class News extends Model
     public function getImageUrlAttribute()
     {
         return $this->image ? Storage::url($this->image) : asset('default-image.png');
+    }
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
     }
 }

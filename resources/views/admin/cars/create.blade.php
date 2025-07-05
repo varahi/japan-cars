@@ -10,6 +10,12 @@
     <form action="{{ route('admin.cars.store') }}" method="POST" method="POST" enctype="multipart/form-data">
         @csrf
 
+        @if ($errors->has('slug'))
+            <div class="alert alert-danger">
+                {{ $errors->first('slug') }}
+            </div>
+        @endif
+
         <div class="content">
             <div class="container-fluid">
                 <!-- Tabs navigation -->

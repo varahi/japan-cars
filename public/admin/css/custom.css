@@ -19,3 +19,13 @@
 .btn-sm {
     margin-bottom: 5px;
 }
+.slug-input {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    color: #333;
+}
+
+.slug-input:focus {
+    background-color: #ffffff;
+    border-color: #007bff;
+}

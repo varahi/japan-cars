@@ -21,7 +21,7 @@
 
         <div class="form-group">
             <label>Slug</label>
-            <input type="text" name="slug" id="slug" class="form-control" value="{{ old('slug', $category->slug ?? '') }}" required>
+            <input type="text" name="slug" id="slug" class="form-control slug-input" value="{{ old('slug', $category->slug ?? '') }}" required>
         </div>
 
         <div class="form-group">

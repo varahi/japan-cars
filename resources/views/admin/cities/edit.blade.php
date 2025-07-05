@@ -11,6 +11,12 @@
         @csrf
         @method('PUT')
 
+        @if ($errors->has('slug'))
+            <div class="alert alert-danger">
+                {{ $errors->first('slug') }}
+            </div>
+        @endif
+
         <div class="content">
             <div class="container-fluid">
                 @include('admin.cities.partials.fields')
