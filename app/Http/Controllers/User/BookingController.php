@@ -20,7 +20,12 @@ class BookingController extends Controller
     public function show(Booking $booking)
     {
         $this->authorize('show', $booking);
-        return view('site.bookings.show', compact('booking'));
+        $cars = $booking->cars;
+        $carImages = [];
+        foreach ($cars as $car) {
+            $carImages[$car->id] = $car->images;
+        }
+        return view('site.bookings.show', compact('booking', 'carImages'));
     }
 
     public function uploadClientDataFile(Request $request, Booking $booking, $type)

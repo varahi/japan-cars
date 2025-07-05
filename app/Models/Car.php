@@ -37,6 +37,11 @@ class Car extends Model
         return $this->hasOne(Seo::class);
     }
 
+    public function images()
+    {
+        return $this->hasMany(Image::class);
+    }
+
     public function sluggable(): array
     {
         return [
