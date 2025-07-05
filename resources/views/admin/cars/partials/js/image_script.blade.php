@@ -18,18 +18,8 @@
         const newStageDiv = document.createElement('div');
         const newId = Date.now(); // Используем уникальный идентификатор для новых этапов
         newStageDiv.innerHTML = `
-        <div class="form-group">
-            <label for="title">{{ __('locallang.title')  }}</label>
-            <input type="text" name="new_image_titles[]" value="{{ old('new_image_titles', $image?->title ?? '') }}" class="form-control">
-            @error('title') <div class="text-danger">{{ $message }}</div> @enderror
-        </div>
-
-        <div class="form-group">
-                            <input type="hidden" class="form-control" name="image_titles[]" value="default title">
-                            <input type="hidden" name="is_new[]" value="1"> <!-- Новый этап -->
-                            <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
-                        </div>
-
+            <input type="hidden" name="is_new[]" value="1"> <!-- Новый этап -->
+            <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
                         <div class="form-group">
                             <label for="image">{{ __('locallang.image') }}</label>
                             <input type="file" class="form-control" name="new_image_paths[]">
@@ -38,7 +28,6 @@
                     </div>
                 </div>
             </div>
-        <hr>
 `;
         container.appendChild(newStageDiv);
 
