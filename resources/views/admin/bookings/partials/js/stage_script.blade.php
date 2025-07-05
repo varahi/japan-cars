@@ -39,7 +39,7 @@
 
                         <div class="form-group">
                             <label for="date">{{ __('locallang.date')  }}</label>
-                            <input type="date" name="new_stage_dates[]" value="{{ old('new_stage_dates', $stage?->date ?? '') }}" class="form-control" style="max-width: 200px;">
+                            <input type="date" name="new_stage_dates[]" value="{{ old('new_stage_dates', $stage?->date ?? now()->format('Y-m-d')) }}" class="form-control" style="max-width: 200px;">
                                 @error('date') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
