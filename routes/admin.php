@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\SlugController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\UserController;
@@ -130,3 +131,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 });
 
 Route::post('ckeditor/upload', [CkeditorController::class, 'uploadMedia'])->name('ckeditor.upload');
+Route::post('pages/check_slug', [SlugController::class, 'checkSlug'])->name('pages.check_slug');

@@ -4,7 +4,7 @@
             <div class="col-md-12">
                 <div class="menu_container">
                     <div class="logo">
-                        <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"></a>
+                        <a href="{{ route('site.pages.index') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"></a>
                     </div>
                     <div class="phone">
                         <div class="number">
@@ -19,7 +19,7 @@
                 <div class="mobile_menu_container">
                     <div class="mobile_menu_content">
                         <div class="logo">
-                            <a href="{{ route('home') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"> </a>
+                            <a href="{{ route('site.pages.index') }}"><img src="{{ asset('site/img/logo.svg') }}" alt="logo"> </a>
                         </div>
                         <ul>
                             <li><a href="https://auc.narodnyyavto.ru/" target="_blank">Авто из Япония</a></li>
