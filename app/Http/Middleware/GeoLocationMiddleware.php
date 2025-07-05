@@ -26,9 +26,9 @@ class GeoLocationMiddleware
     {
         if (!Session::has('city')) {
 
-            //$ip = $request->ip();
+            $ip = $request->ip();
             //$ip = '80.91.223.74';
-            $ip = '176.15.169.77';
+            //$ip = '176.15.169.77';
             $city = $this->getCityByIp($ip);
 
             if ($city) {

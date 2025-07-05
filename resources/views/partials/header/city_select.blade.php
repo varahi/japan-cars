@@ -1,6 +1,6 @@
 <div class="choice_city">
     <span>Ваш город: </span>
-    <select id="city-selector" onchange="changeCity(event)">
+    <select id="city-selector" onchange="changeCity(event)" style="max-width: 150px;">
         @foreach(config('cities') as $key => $value)
             <option value="{{ $key }}" {{ session('city') == $key ? 'selected' : '' }}>{{ $value }}</option>
         @endforeach
