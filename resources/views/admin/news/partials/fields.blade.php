@@ -5,7 +5,7 @@
 
 <div class="form-group">
     <label for="slug">{{ __('locallang.slug') }}</label> *
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control" required>
+    <input type="text" name="slug" id="slug" value="{{ old('slug', $news->slug ?? '') }}" class="form-control slug-input" required>
 </div>
 
 <div class="form-group">
@@ -42,6 +42,5 @@
     <input type="email" name="author_email" id="author_email" value="{{ old('author_email', $news->author_email ?? '') }}" class="form-control">
     @error('author_email') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
-
 
 

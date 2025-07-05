@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\StandardFields;
+use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,8 @@ class Car extends Model
     use HasFactory;
 
     use StandardFields;
+
+    use Sluggable;
 
     protected $casts = [
         'purchase_date' => 'datetime',
@@ -32,5 +35,14 @@ class Car extends Model
     public function seo()
     {
         return $this->hasOne(Seo::class);
+    }
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
     }
 }

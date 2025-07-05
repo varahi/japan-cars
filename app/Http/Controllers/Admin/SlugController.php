@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+
 use App\Models\News;
 use Cviebrock\EloquentSluggable\Services\SlugService;
 use Illuminate\Http\Request;
@@ -8,7 +9,6 @@ use Illuminate\Support\Str;
 
 class SlugController
 {
-
     public function checkSlug(Request $request)
     {
         // $slug = str_slug($request->title);

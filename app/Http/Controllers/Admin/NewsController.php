@@ -166,7 +166,10 @@ class NewsController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:news,slug,' . $news->id,
+                'slug' => 'required|string|max:255|unique:news,slug,' . $news->id,
+            ],
+            [
+                'slug.unique' => 'Этот слаг уже используется. Пожалуйста, выберите другой слаг.',
             ]
         ));
     }

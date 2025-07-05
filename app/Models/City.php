@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\StandardFields;
+use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,8 @@ class City extends Model
     use HasFactory;
 
     use StandardFields;
+
+    use Sluggable;
 
     protected $fillable = [
         'title',
@@ -36,4 +39,14 @@ class City extends Model
     {
         return $this->hasMany(Stage::class, 'intermediate_city_id');
     }
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
+    }
+
 }

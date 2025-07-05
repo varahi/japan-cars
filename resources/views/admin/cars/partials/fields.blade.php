@@ -15,7 +15,7 @@
 
 <div class="form-group">
     <label for="slug">{{ __('locallang.slug')  }}</label> *
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $car->slug ?? '') }}" class="form-control" required>
+    <input type="text" name="slug" id="slug" value="{{ old('slug', $car->slug ?? '') }}" class="form-control slug-input" required>
 </div>
 
 <div class="form-group">
