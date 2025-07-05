@@ -8,13 +8,7 @@
 
                 <div class="head_center">
                     <div class="head_info">
-                        <div class="choice_city">
-                            <span>Ваш город: </span>
-                            <select>
-                                <option value="vladivostok" selected>Владивосток</option>
-                                <option value="moscow">Москва</option>
-                            </select>
-                        </div>
+                        @include('partials.header.city_select')
                         @include('partials.content.socials')
                         <div class="currencies">
                             <a id="_currencies" href="https://www.vl.ru/dengi/" target="_blank">Курсы валют</a>

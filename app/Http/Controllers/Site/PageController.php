@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Models\Page;
 use App\Services\SeoService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class PageController
 {
@@ -13,7 +14,7 @@ class PageController
     ) {
     }
 
-    public function show($slug)
+    public function show(Request $request, $slug)
     {
         try {
             $page = Page::where('slug', $slug)->firstOrFail();
