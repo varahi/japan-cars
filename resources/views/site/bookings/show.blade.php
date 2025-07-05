@@ -17,6 +17,7 @@
                             </div>
                             @include('site.bookings.partials.epts')
                         </div>
+                        @include('site.bookings.partials.gallery')
                     </div>
                     <div class="form_client">
                         <h3 class="title_center">данные получателя клиента</h3>
