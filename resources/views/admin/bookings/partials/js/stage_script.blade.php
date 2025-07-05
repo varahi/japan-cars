@@ -43,37 +43,6 @@
                                 @error('date') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
-
-                        <div class="form-group">
-                            <label>{{ __('locallang.select_departure_city') }}</label>
-                            <select class="form-control" name="new_stage_departure_cities_ids[]">
-                                <option value="" disabled selected>{{ __('locallang.select_departure_city') }}</option>
-                                @foreach($cities as $departureCity)
-                                    <option value="{{ $departureCity->id }}">{{ $departureCity->title }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>{{ __('locallang.select_arrival_city') }}</label>
-                            <select class="form-control" name="new_stage_arrival_cities_ids[]">
-                                <option value="" disabled selected>{{ __('locallang.select_arrival_city') }}</option>
-                                @foreach($cities as $arrivalCity)
-                                    <option value="{{ $arrivalCity->id }}">{{ $arrivalCity->title }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>{{ __('locallang.select_intermediate_city') }}</label>
-                            <select class="form-control" name="new_stage_intermediate_cities_ids[]">
-                                <option value="" disabled selected>{{ __('locallang.select_intermediate_city') }}</option>
-                                @foreach($cities as $intermediateCity)
-                                    <option value="{{ $intermediateCity->id }}">{{ $intermediateCity->title }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
                         <div class="form-group">
                             <!-- <label>{{ __('locallang.title') }}</label> -->
                             <input type="hidden" class="form-control" name="stage_titles[]" value="default title">

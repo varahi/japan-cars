@@ -20,9 +20,9 @@
                         <input type="hidden" name="existing_stage_ids[]" value="{{ $stage->id }}">
                         @include('admin.bookings.partials.stages.stage_list')
                         @include('admin.bookings.partials.stages.date')
-                        @include('admin.bookings.partials.stages.departure_city')
-                        @include('admin.bookings.partials.stages.arrival_city')
-                        @include('admin.bookings.partials.stages.intermediate_city')
+{{--                        @include('admin.bookings.partials.stages.departure_city')--}}
+{{--                        @include('admin.bookings.partials.stages.arrival_city')--}}
+{{--                        @include('admin.bookings.partials.stages.intermediate_city')--}}
                         @include('admin.bookings.partials.stages.title')
                         @include('admin.bookings.partials.stages.image')
                         <br /><br />

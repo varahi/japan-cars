@@ -18,12 +18,9 @@
                         <div id="collapse-{{ $image->id }}" class="accordion-collapse collapse hide"
                              aria-labelledby="heading-{{ $image->id }}" data-bs-parent="#accordionStage">
                             <div class="accordion-body">
-
                                 <input type="hidden" name="existing_images_ids[]" value="{{ $image->id }}">
-
-                                @include('admin.cars.partials.images.title')
+{{--                                @include('admin.cars.partials.images.title')--}}
                                 @include('admin.cars.partials.images.image')
-
                                 <input type="hidden" name="is_new[]" value="0"> <!-- Существующий этап -->
                                 <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для отметки удаления -->
                                 <br /><br />
