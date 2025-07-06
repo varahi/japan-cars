@@ -21,3 +21,7 @@
 3. inn
 4. agreement
 5. signed_agreement
+
+### Database for geoip
+https://github.com/maxmind/GeoIP2-php
+https://github.com/P3TERX/GeoLite.mmdb?tab=readme-ov-file

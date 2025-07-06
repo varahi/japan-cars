@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Form\ContactController;
+use App\Http\Controllers\IndexController;
 use App\Http\Controllers\Site\CityController;
 use App\Http\Controllers\Site\FaqController;
 use App\Http\Controllers\Site\NewsController;
@@ -12,11 +13,8 @@ use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\BookingController;
 
 // Front-end pages
-//Route::resource('pages', IndexController::class)->parameters([
-//    'pages' => 'slug'
-//]);
-
 Route::middleware(['set.city'])->group(function () {
+    Route::get('/', [IndexController::class, 'index'])->name('site.pages.index');
     Route::get('/pages/{slug}', [PageController::class, 'show'])->name('pages.show');
     Route::get('/pages/{route_name}', [PageController::class, 'show'])->name('pages.show');
     Route::resource('news', NewsController::class)->parameters(['news' => 'slug']);

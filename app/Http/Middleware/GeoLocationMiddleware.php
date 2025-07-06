@@ -30,12 +30,10 @@ class GeoLocationMiddleware
             //$ip = '80.91.223.74';
             //$ip = '176.15.169.77';
             $city = $this->getCityByIp($ip);
-
             if ($city) {
                 Session::put('city', $city);
             }
         }
-
 
         return $next($request);
     }
