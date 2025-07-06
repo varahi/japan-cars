@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Route;
 //    return view('home');
 //});
 
-Route::get('/', [IndexController::class, 'index'])->name('site.pages.index');
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
