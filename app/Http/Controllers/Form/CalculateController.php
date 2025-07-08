@@ -22,7 +22,7 @@ class CalculateController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255',
+            'email' => 'nullable|string|email|max:255',
             'city' => 'nullable|string',
             'brand' => 'nullable|string',
             'year' => 'nullable|string',

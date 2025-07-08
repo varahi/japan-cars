@@ -97,7 +97,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('/admin/callbacks', [FeedbackController::class, 'callbackIndex'])->name('admin.feedbacks.callbacks');
     Route::get('/admin/calculates', [FeedbackController::class, 'calculateIndex'])->name('admin.feedbacks.calculates');
-    Route::get('/admin/requests', [FeedbackController::class, 'requestIndex'])->name('admin.feedbacks.requests');
+    Route::get('/admin/transportation-requests', [FeedbackController::class, 'requestTransportationIndex'])
+        ->name('admin.feedbacks.transportation_requests');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {

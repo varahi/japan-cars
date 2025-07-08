@@ -36,6 +36,9 @@ Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::
 //Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
 Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');
 
+Route::post('/request-transportation-form', [\App\Http\Controllers\Form\RequestTransportationController::class, 'store'])
+    ->name('request_transportation_form.store');
+
 // User tickets
 Route::group(['middleware' => ['auth', 'user', 'email.confirmed', 'set.city']], function () {
     Route::get('/tickets', [TicketController::class, 'index'])->name('user.tickets.index');

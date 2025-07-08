@@ -43,8 +43,6 @@ smartSpeed:250,
     });
 });
 
-
-
 var acc_faq = document.getElementsByClassName("accordion_faq");
 var i_faq;
 
@@ -87,14 +85,10 @@ $(function() {
 })
 
 
-
-
-
+// Backcall modal
 var backcall_modal = document.getElementById("backcall_modal");
-
 var backcall_btn = document.getElementById("backcall");
 var backcall_btn_footer = document.getElementById("backcall_footer");
-
 var backcall_span = document.getElementsByClassName("backcall_close")[0];
 
 backcall_btn.onclick = function() {
@@ -115,6 +109,7 @@ window.onclick = function(event) {
   }
 }
 
+// Request on the main page
 var request_modal = document.getElementById("request_modal");
 var request_btn = document.getElementById("request");
 var request_span = document.getElementsByClassName("request_close")[0];
@@ -137,7 +132,30 @@ window.onclick = function(event) {
   }
 }
 
-// Calculate on main page
+// Request transportation on https://narodnyyavto.ru/pages/dostavka-avto-po-rf
+var request_transportation_modal = document.getElementById("request_transportation_modal");
+var request_transportation_btn = document.getElementById("request_transportation_btn");
+var request_transportation_span = document.getElementsByClassName("request_transportation_close")[0];
+
+if (request_transportation_btn) {
+    request_transportation_btn.onclick = function() {
+        request_transportation_modal.style.display = "block";
+    }
+}
+
+if(request_transportation_span) {
+    request_transportation_span.onclick = function() {
+        request_transportation_modal.style.display = "none";
+    }
+}
+
+window.onclick = function(event) {
+    if (event.target == request_transportation_modal) {
+        request_transportation_modal.style.display = "none";
+    }
+}
+
+// Calculate on the main page
 var calculate_modal = document.getElementById("calculate_modal");
 var calculate_btn = document.getElementById("calculate");
 var calculate_span = document.getElementsByClassName("calculate_close")[0];

@@ -1,7 +1,7 @@
-<div class="form-group">
-    <label for="brand">{{ __('locallang.title')  }}</label> *
-    <input type="text" name="title" id="title" value="{{ old('title', $car->title ?? '') }}" class="form-control" required>
-</div>
+{{--<div class="form-group">--}}
+{{--    <label for="brand">{{ __('locallang.title')  }}</label> *--}}
+{{--    <input type="text" name="title" id="title" value="{{ old('title', $car->title ?? '') }}" class="form-control" required>--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="brand">{{ __('locallang.brand')  }}</label> *
@@ -13,10 +13,10 @@
     <input type="text" name="model" id="model" value="{{ old('model', $car->model ?? '') }}" class="form-control" required>
 </div>
 
-<div class="form-group">
-    <label for="slug">{{ __('locallang.slug')  }}</label> *
-    <input type="text" name="slug" id="slug" value="{{ old('slug', $car->slug ?? '') }}" class="form-control slug-input" required>
-</div>
+{{--<div class="form-group">--}}
+{{--    <label for="slug">{{ __('locallang.slug')  }}</label> *--}}
+{{--    <input type="text" name="slug" id="slug" value="{{ old('slug', $car->slug ?? '') }}" class="form-control slug-input" required>--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />

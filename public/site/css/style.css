@@ -4074,3 +4074,21 @@ display: flex;
 .additional-form {
     display: none;
 }
+
+/*request_transportation*/
+.btn {
+    text-align: center;
+    margin: 15px auto 0 auto;
+    width: 100%;
+}
+
+.btn button {
+    font-size: 16px;
+    background: #CA8D57;
+    border-radius: 60px;
+    color: #fff;
+    padding: 5px 30px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    border: 0;
+}

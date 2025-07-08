@@ -164,7 +164,7 @@ class CarController extends Controller
     private function getBaseValidationRules(): array
     {
         return [
-            'title' => 'required|string|max:255',
+            //'title' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
             'model' => 'required|string|max:255',
             'vin_number' => 'nullable|string|max:255',
@@ -191,7 +191,7 @@ class CarController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:cars,slug,' . $car->id,
+                //'slug' => 'required|string|unique:cars,slug,' . $car->id,
             ]
         ));
     }
@@ -201,7 +201,7 @@ class CarController extends Controller
         return $request->validate(array_merge(
             $this->getBaseValidationRules(),
             [
-                'slug' => 'required|string|unique:cars,slug',
+                //'slug' => 'required|string|unique:cars,slug',
             ]
         ));
     }

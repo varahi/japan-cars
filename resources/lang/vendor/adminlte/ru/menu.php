@@ -41,5 +41,6 @@ return [
     'tickets' => 'Претензии',
     'open_tickets' => 'Открытые претензии',
     'closed_tickets' => 'Закрытые претензии',
-    'answers' => 'Ответы'
+    'answers' => 'Ответы',
+    'transportation_requests' => 'Заявки на транспортировку'
 ];
