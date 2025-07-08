@@ -435,6 +435,11 @@ return [
                     'url' => 'admin/requests',
                     'icon' => 'fas fa-envelope-square',
                 ],
+                [
+                    'text' => 'transportation_requests',
+                    'url' => 'admin/transportation-requests',
+                    'icon' => 'fas fa-envelope-square',
+                ],
             ],
         ],
 

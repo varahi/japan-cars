@@ -17,6 +17,10 @@ class Feedback extends Model
         'brand',
         'year',
         'message',
-        'appeal_type'
+        'appeal_type',
+        'car_type',
+        'car',
+        'delivery_direction',
+        'price',
     ];
 }

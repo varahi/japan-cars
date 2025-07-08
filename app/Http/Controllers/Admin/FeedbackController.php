@@ -42,6 +42,16 @@ class FeedbackController extends Controller
         return view('admin.feedbacks.requests', compact('feedbacks'));
     }
 
+    public function requestTransportationIndex()
+    {
+        $typeId = config('appeal_types.request_transportation_id');
+        $feedbacks = Feedback::where('appeal_type', $typeId)
+            ->orderBy('id', 'desc')
+            ->paginate(self::PAGINATION);
+
+        return view('admin.feedbacks.transportation_requests', compact('feedbacks'));
+    }
+
     /**
      * Remove the specified resource from storage.
      */

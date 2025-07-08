@@ -4,6 +4,6 @@
 <input type="text" name="city" placeholder="Город">
 <input type="text" name="brand" placeholder="Марка">
 <input type="text" name="year" placeholder="Год">
-<input type="text" name="email" placeholder="Email *" required>
+<input type="text" name="email" placeholder="Email">
 @include('partials.forms.partials.personal_data')
 <button type="submit">{{ __('locallang.get_calculate')  }}</button>

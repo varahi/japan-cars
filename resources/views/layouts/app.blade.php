@@ -18,6 +18,7 @@
 
 @include('partials.forms.backcall_modal')
 @include('partials.forms.request_modal')
+@include('partials.forms.request_transportation_modal')
 @include('partials.forms.calculate_modal')
 @include('partials.forms.calculate_modal_footer')
 {{--@include('partials.forms.currencies_modal')--}}
