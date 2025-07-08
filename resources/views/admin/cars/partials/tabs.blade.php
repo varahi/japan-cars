@@ -23,4 +23,9 @@
         <a class="nav-link" id="images-tab" data-bs-toggle="tab" href="#images"
            role="tab" aria-controls="images" aria-selected="false">{{ __('locallang.images') }}</a>
     </li>
+
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="dropzone-tab" data-bs-toggle="tab" href="#dropzone"
+           role="tab" aria-controls="dropzone" aria-selected="false">{{ __('locallang.dropzone') }}</a>
+    </li>
 </ul>

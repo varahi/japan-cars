@@ -3,7 +3,7 @@
         @include('admin.cars.partials.fields')
     </div>
 
-    <div class="tab-pane fade show" id="additional-data" role="tabpanel" aria-labelledby="additional-data-tab">
+    <div class="tab-pane fade" id="additional-data" role="tabpanel" aria-labelledby="additional-data-tab">
         @include('admin.cars.partials.fields_additional')
     </div>
 
@@ -11,11 +11,15 @@
         @include('admin.misc.seo', ['model' => $car])
     </div>
 
-    <div class="tab-pane fade show" id="bookings" role="tabpanel" aria-labelledby="bookings-tab">
+    <div class="tab-pane fade" id="bookings" role="tabpanel" aria-labelledby="bookings-tab">
         @include('admin.cars.partials.fields_bookings')
     </div>
 
-    <div class="tab-pane fade show" id="images" role="tabpanel" aria-labelledby="images-tab">
+    <div class="tab-pane fade" id="images" role="tabpanel" aria-labelledby="images-tab">
         @include('admin.cars.partials.fields_images')
+    </div>
+
+    <div class="tab-pane fade" id="dropzone" role="tabpanel" aria-labelledby="dropzone-tab">
+        @include('admin.cars.partials.fields_dropzone')
     </div>
 </div>

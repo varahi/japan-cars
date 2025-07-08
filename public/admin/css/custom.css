@@ -29,3 +29,22 @@
     background-color: #ffffff;
     border-color: #007bff;
 }
+
+
+.dropzone {
+    border: 2px dashed #0087F7;
+    border-radius: 5px;
+    background: #f8f9fa;
+    min-height: 150px;
+    padding: 20px;
+}
+.dropzone .dz-message {
+    text-align: center;
+    margin: 2em 0;
+    color: #666;
+}
+.dz-preview .dz-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

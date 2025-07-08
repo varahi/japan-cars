@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CarController;
+use App\Http\Controllers\Admin\CarImageController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\CKEditorController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Admin\SlugController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\DropzoneController;
 use Illuminate\Support\Facades\Route;
 
 // Admin LTE
@@ -135,3 +137,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
 Route::post('ckeditor/upload', [CkeditorController::class, 'uploadMedia'])->name('ckeditor.upload');
 Route::post('pages/check_slug', [SlugController::class, 'checkSlug'])->name('pages.check_slug');
+//Route::get('dropzone', [DropzoneController::class, 'index']);
+//Route::post('dropzone/store', [DropzoneController::class, 'store'])->name('dropzone.store');
+
+Route::post('/cars/{car}/images', [CarImageController::class, 'store'])->name('cars.images.store');
+Route::delete('/images/{image}', [CarImageController::class, 'destroy'])->name('images.destroy');
+Route::get('/cars/{car}/images', [CarImageController::class, 'getImages'])->name('cars.images.index');
