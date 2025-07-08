@@ -2108,7 +2108,7 @@ flex-wrap: wrap;
 
 .order_info .left .img {
 	width: 100%;
-	height: 500px;
+	height: 520px;
 }
 
 .order_info .left .img img {
@@ -2327,9 +2327,26 @@ width: 100%;
 
 .steps_logistic .items .item {
 	display: flex;
-  gap: 40px;
   align-items: center;
   margin-bottom: 30px;
+  flex-wrap: wrap;
+  grid-gap: 20px;
+    column-gap: 20px;
+  column-gap: 40px;
+}
+
+.steps_logistic .gallery .items {
+	padding: 0px;
+}
+
+.steps_logistic .gallery .column {
+  float: left;
+  width: 11%;
+}
+
+.steps_logistic .gallery .items > .column {
+  padding: 0px;
+  height: 90px;
 }
 
 .steps_logistic .items .item .point {
@@ -2337,17 +2354,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .point:after {
-	content: '';
-  border-bottom: 30px solid #ca8d57;
-  height: 30px;
-  width: 3px;
-  display: flex;
-  z-index: 9999;
-  position: absolute;
-  justify-content: center;
-  margin: 0 auto;
-  left: 0;
-  right: 0;
+	
 }
 
 .steps_logistic .items .item:last-child {
@@ -2359,9 +2366,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item:hover {
-	background: #515151;
-  border-radius: 60px;
-  cursor: pointer;
+
 }
 
 .steps_logistic .items .item .point span {
@@ -2389,7 +2394,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .name {
-	width: 700px;
+	width: auto;
 }
 
 .steps_logistic .items .item .name span {
@@ -2586,8 +2591,12 @@ display: flex;
   margin-bottom: 20px;
 }
 
-.form_client .items .item .upload .field label {
+.form_client .items .item .upload .field a.open {
+color: #ca8d57;
+}
 
+.form_client .items .item .upload .field a.open:hover {
+color: #d9c66c;
 }
 
 .form_client .items .item .upload .field input {
@@ -2880,9 +2889,37 @@ margin: 30px 0;
 }
 
 
+.epts {
+border: 1px solid #ddd;
+  padding: 5px 15px;
+  border-radius: 10px;
+}
 
+.epts .item {
+	display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
 
+.epts .item span {
+	font-weight: 600;
+}
 
+.epts .item a {
+	color: #ca8d57;
+}
+
+.epts .item a:hover {
+	color: #d9c66c;
+}
+
+body .table_global {
+	color: #000 !important;
+}
+
+body .table_global input {
+	color: #000 !important;
+}
 
 
 
@@ -4010,6 +4047,20 @@ display: flex;
 .gallery {
   width: 100%;
   order: 1;
+}
+
+.epts {
+	margin-top: 20px;
+}
+
+.steps_logistic .gallery .column {
+  float: left;
+  width: 23%;
+}
+
+.steps_logistic .gallery .items > .column {
+  padding: 0px;
+  height: 50px;
 }
 
 }
