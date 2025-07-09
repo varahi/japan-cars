@@ -43,7 +43,9 @@ class CarController extends Controller
     {
         $car = new Car();
         $bookings = Booking::all();
-        return view('admin.cars.create', compact('car', 'bookings'));
+        $action = 'create';
+        return view('admin.cars.create', compact('car', 'bookings', 'action'
+        ));
     }
 
     /**
@@ -92,12 +94,14 @@ class CarController extends Controller
     {
         $bookings = Booking::all();
         $images = $car->images;
+        $action = 'edit';
         $selectedCategories = $car->bookings->pluck('id')->toArray();
         return view('admin.cars.edit', compact(
             'car',
             'bookings',
             'selectedCategories',
-            'images'
+            'images',
+            'action'
         ));
     }
 
