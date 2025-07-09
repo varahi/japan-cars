@@ -1874,10 +1874,18 @@ display: flex;
 width: 100%;
 }
 
-.profile_block .deposit .receipt span {
-	min-width: 90px;
-	display: inline-block;
+.profile_block .deposit .receipt .input-file span {
 	font-weight: 600;
+  margin: 0;
+  word-wrap: break-word;
+  width: 190px !important;
+  line-height: 22px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: block-axis;
+  padding: 5px 10px;
 }
 
 .profile_block .deposit .receipt a.open {
@@ -2067,6 +2075,8 @@ display: flex;
 
 .my_order .item .btn {
 	padding: 0;
+	width: 150px;
+	margin: 0;
 }
 
 .my_order .item .btn a {
@@ -2076,7 +2086,7 @@ display: flex;
   background: #CA8D57;
   color: #fff;
   transition: all 0.3s ease;
-  margin-top: 10px;
+  margin-top: 0px;
 }
 
 .my_order .item .btn a:hover {
@@ -2630,7 +2640,15 @@ background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='24' height
 
 .form_client .items .item .field span {
 font-weight: 600;
-margin: 0;
+  margin: 0;
+  word-wrap: break-word;
+  width: 190px !important;
+  line-height: 22px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: block-axis;
 }
 
 .form_toggle {
@@ -2920,6 +2938,115 @@ body .table_global {
 body .table_global input {
 	color: #000 !important;
 }
+
+.total_sum td {
+	color: #000;
+}
+
+.total_calc td {
+	color: #000;
+}
+
+.aj_tglob {
+	color: #000;
+}
+
+.aj_tglob td {
+	color: #000;
+}
+
+
+
+.main_gallery {
+    width: 100%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0px 60px 0px;
+}
+
+/*Image modal*/
+
+.modal2 {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.733);
+    margin-top: -1px;
+    animation: zoom 0.3s ease-in-out;
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.modal2 img {
+    width: 50%;
+    object-fit: cover;
+}
+
+.closeBtn {
+    color: rgba(255, 255, 255, 0.87);
+    font-size: 25px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 20px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    padding: 10px;
+}
+
+.closeBtn:hover {
+    color: rgb(255, 255, 255);
+}
+
+  .gallery2 {
+    display: grid;
+    width: 90%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+}
+
+.gallery__item {
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s ease-in-out;
+}
+
+.gallery__item img:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 950px) {
+    .gallery2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .gallery2 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
 
 
 
@@ -3856,6 +3983,7 @@ display: flex;
 	flex-wrap: wrap;
 	padding: 10px;
 	margin-bottom: 20px;
+	gap: 7px;
 }
 
 .my_order .item .num {
@@ -3876,6 +4004,8 @@ display: flex;
 .my_order .item .btn {
   padding: 0;
   display: flex;
+  width: 100%;
+    justify-content: center;
 }
 
 .my_order .item .btn a {
@@ -3994,12 +4124,17 @@ display: flex;
   margin-bottom: 20px;
 }
 
-.form_client .items .item .upload span {
-	margin-bottom: 5px;
-  display: block;
-  font-weight: 500;
-  line-height: 20px;
-  text-align: center;
+.form_client .items .item .upload .field span {
+	font-weight: 600;
+  margin: 0;
+  word-wrap: break-word;
+  width: 240px !important;
+  line-height: 22px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: block-axis;
 }
 
 .form_toggle {
