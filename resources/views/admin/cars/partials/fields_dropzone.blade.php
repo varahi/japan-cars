@@ -75,6 +75,7 @@
         // Инициализация Dropzone с методами
         let myDropzone = new Dropzone("#imageDropzone", {
             url: "{{ route('cars.images.store', $car) }}",
+            acceptedFiles: 'image/jpeg,image/png,image/gif,image/svg+xml,image/webp',
             paramName: "images",
             uploadMultiple: false,
             parallelUploads: 1,
