@@ -2364,7 +2364,7 @@ width: 100%;
 }
 
 .steps_logistic .items .item .point:after {
-	
+
 }
 
 .steps_logistic .items .item:last-child {
@@ -4226,4 +4226,14 @@ display: flex;
     display: inline-block;
     transition: all 0.3s ease;
     border: 0;
+}
+
+textarea.modal-form-text {
+    width: 100%;
+    background: #333;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 7px 10px;
+    margin: 15px 0;
+    min-height: 100px;
 }
