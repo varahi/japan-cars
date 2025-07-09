@@ -50,10 +50,10 @@
                             <input type="hidden" class="is_deleted" name="is_deleted[]" value="0"> <!-- Для новых этапов -->
                         </div>
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label for="image">{{ __('locallang.image') }}</label>
                             <input type="file" class="form-control" name="new_stage_images[]">
-                        </div>
+                        </div> -->
 
                         <button type="button" class="btn btn-danger remove-stage">Удалить</button>
                     </div>
