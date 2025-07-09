@@ -11,6 +11,7 @@ class Image extends Model
 
     protected $fillable = [
         'car_id',
+        'stage_id',
         'path',
         'title',
     ];
@@ -18,5 +19,10 @@ class Image extends Model
     public function car()
     {
         return $this->belongsTo(Car::class);
+    }
+
+    public function stage()
+    {
+        return $this->belongsTo(Stage::class);
     }
 }

@@ -18,8 +18,8 @@ use App\Http\Controllers\Admin\SlugController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\DropzoneController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\StageImageController;
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -104,11 +104,17 @@ Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('/admin/transportation-requests', [FeedbackController::class, 'requestTransportationIndex'])
         ->name('admin.feedbacks.transportation_requests');
 
-    // Multiple images upload with dropzone
+    // Multiple images for cars upload with dropzone
     Route::get('/cars/{car}/images', [CarImageController::class, 'index'])->name('cars.images.index');
     Route::post('/cars/{car}/images', [CarImageController::class, 'store'])->name('cars.images.store');
     Route::delete('/cars/{car}/images/{image}', [CarImageController::class, 'destroy'])
         ->name('cars.images.destroy');
+
+    // Multiple images for stages upload with dropzone
+    Route::get('/stages/{stage}/images', [StageImageController::class, 'index'])->name('stages.images.index');
+    Route::post('/stages/{stage}/images', [StageImageController::class, 'store'])->name('stages.images.store');
+    Route::delete('/stages/{stage}/images/{image}', [StageImageController::class, 'destroy'])
+        ->name('stages.images.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {

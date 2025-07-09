@@ -51,4 +51,9 @@ class Stage extends Model
     {
         return $this->belongsTo(City::class, 'intermediate_city_id');
     }
+
+    public function images()
+    {
+        return $this->hasMany(Image::class);
+    }
 }

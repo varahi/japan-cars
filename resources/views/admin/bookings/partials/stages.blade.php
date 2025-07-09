@@ -24,7 +24,8 @@
 {{--                        @include('admin.bookings.partials.stages.arrival_city')--}}
 {{--                        @include('admin.bookings.partials.stages.intermediate_city')--}}
                         @include('admin.bookings.partials.stages.title')
-                        @include('admin.bookings.partials.stages.image')
+{{--                        @include('admin.bookings.partials.stages.image')--}}
+                        @include('admin.bookings.partials.stages.dropzone_images')
                         <br /><br />
                         <button type="button" class="btn btn-danger remove-stage">{{ __('locallang.delete') }}</button>
                     </div>
