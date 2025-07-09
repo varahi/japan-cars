@@ -106,6 +106,7 @@ class CarController extends Controller
      */
     public function update(Request $request, Car $car)
     {
+
         $validated = $this->getValidatedForUpdate($request, $car);
         $validated = $this->validationService->transformHiddenField($validated);
         $validatedFiles =  $this->carService->uploadYandexFiles($request);

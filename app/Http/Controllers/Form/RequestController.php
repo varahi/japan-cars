@@ -23,13 +23,14 @@ class RequestController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|max:255',
+            'phone' => 'required|string|max:255',
+            'email' => 'nullable|string|max:255',
             'city' => 'nullable|string',
             'message' => 'required|string',
         ]);
 
         $feedback = Feedback::create(array_merge(
-            $request->only('name', 'email', 'city', 'message'),
+            $request->only('name', 'phone', 'email', 'city', 'message'),
             ['appeal_type' => $typeId]
         ));
 

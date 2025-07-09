@@ -8,6 +8,13 @@
                         <h2>{{ $page->title }}</h2>
                     </div>
                 @endif
+
+                @if ($page->id == 2)
+                    <div class="btn">
+                        <button id="request_transportation_btn">Запрос на транспортировку</button>
+                    </div>
+                @endif
+
                 <div class="content_block">
                     <div class="news_detail">
                         @if(isset($page->image))

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CarController;
+use App\Http\Controllers\Admin\CarImageController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\CKEditorController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Admin\SlugController;
 use App\Http\Controllers\Admin\StageListController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\DropzoneController;
 use Illuminate\Support\Facades\Route;
 
 // Admin LTE
@@ -97,8 +99,16 @@ Route::middleware(['auth', 'admin'])->group(function () {
 Route::group(['middleware' => ['auth', 'admin']], function () {
     Route::get('/admin/callbacks', [FeedbackController::class, 'callbackIndex'])->name('admin.feedbacks.callbacks');
     Route::get('/admin/calculates', [FeedbackController::class, 'calculateIndex'])->name('admin.feedbacks.calculates');
+    Route::get('/admin/requests', [FeedbackController::class, 'requestIndex'])
+        ->name('admin.feedbacks.requests');
     Route::get('/admin/transportation-requests', [FeedbackController::class, 'requestTransportationIndex'])
         ->name('admin.feedbacks.transportation_requests');
+
+    // Multiple images upload with dropzone
+    Route::get('/cars/{car}/images', [CarImageController::class, 'index'])->name('cars.images.index');
+    Route::post('/cars/{car}/images', [CarImageController::class, 'store'])->name('cars.images.store');
+    Route::delete('/cars/{car}/images/{image}', [CarImageController::class, 'destroy'])
+        ->name('cars.images.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -131,5 +141,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('answers', \App\Http\Controllers\Admin\AnswerController::class);
 });
 
+// Upload image into ckeditor
 Route::post('ckeditor/upload', [CkeditorController::class, 'uploadMedia'])->name('ckeditor.upload');
 Route::post('pages/check_slug', [SlugController::class, 'checkSlug'])->name('pages.check_slug');
+

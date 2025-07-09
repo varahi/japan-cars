@@ -16,6 +16,7 @@
         <tr>
             <th>{{ __('locallang.id')  }}</th>
             <th>{{ __('locallang.name')  }}</th>
+            <th>{{ __('locallang.phone')  }}</th>
             <th>{{ __('locallang.email')  }}</th>
             <th>{{ __('locallang.city')  }}</th>
             <th>{{ __('locallang.message')  }}</th>
@@ -28,6 +29,7 @@
             <tr>
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->name }}</td>
+                <td>{{ $item->phone }}</td>
                 <td>{{ $item->email }}</td>
                 <td>{{ $item->city }}</td>
                 <td>{{ $item->message }}</td>
