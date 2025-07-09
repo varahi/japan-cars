@@ -28,10 +28,10 @@ class CarImageController extends Controller
     public function store(Request $request, Car $car)
     {
         // Логируем входящий запрос для отладки
-//        Log::debug('Dropzone request received', [
-//            'all_files' => $request->allFiles(),
-//            'input_data' => $request->all()
-//        ]);
+        //        Log::debug('Dropzone request received', [
+        //            'all_files' => $request->allFiles(),
+        //            'input_data' => $request->all()
+        //        ]);
 
         try {
             // Валидация (обратите внимание на 'file' вместо 'image' для более точной проверки)
@@ -43,10 +43,10 @@ class CarImageController extends Controller
             $file = $request->file('images');
 
             if (!$file->isValid()) {
-//                Log::error('Uploaded file is not valid', [
-//                    'error' => $file->getError(),
-//                    'client_name' => $file->getClientOriginalName()
-//                ]);
+                //                Log::error('Uploaded file is not valid', [
+                //                    'error' => $file->getError(),
+                //                    'client_name' => $file->getClientOriginalName()
+                //                ]);
                 return response()->json(['error' => 'Invalid file upload'], 400);
             }
 
@@ -69,11 +69,11 @@ class CarImageController extends Controller
                 'car_id' => $car->id
             ]);
 
-//            Log::info('File successfully saved', [
-//                'path' => $path,
-//                'image_id' => $image->id,
-//                'storage_path' => storage_path('app/public/' . $path)
-//            ]);
+            //            Log::info('File successfully saved', [
+            //                'path' => $path,
+            //                'image_id' => $image->id,
+            //                'storage_path' => storage_path('app/public/' . $path)
+            //            ]);
 
             return response()->json([
                 'success' => true,
@@ -82,10 +82,10 @@ class CarImageController extends Controller
             ]);
 
         } catch (\Exception $e) {
-//            Log::error('File upload failed', [
-//                'error' => $e->getMessage(),
-//                'trace' => $e->getTraceAsString()
-//            ]);
+            //            Log::error('File upload failed', [
+            //                'error' => $e->getMessage(),
+            //                'trace' => $e->getTraceAsString()
+            //            ]);
 
             return response()->json([
                 'error' => 'File upload failed: ' . $e->getMessage()

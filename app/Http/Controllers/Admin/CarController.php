@@ -44,7 +44,10 @@ class CarController extends Controller
         $car = new Car();
         $bookings = Booking::all();
         $action = 'create';
-        return view('admin.cars.create', compact('car', 'bookings', 'action'
+        return view('admin.cars.create', compact(
+            'car',
+            'bookings',
+            'action'
         ));
     }
 
