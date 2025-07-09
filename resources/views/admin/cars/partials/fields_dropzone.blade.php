@@ -1,5 +1,5 @@
 <div class="form-group">
-    <label>Images</label>
+    <label>Изображения</label>
     <div class="dropzone" id="imageDropzone"></div>
     <input type="hidden" name="removed_images" id="removedImages" value="">
 </div>
@@ -45,18 +45,30 @@
 
             // Метод для удаления изображения
             deleteImage: function(imageId) {
-                fetch(`/images/${imageId}`, {
+                fetch(`/cars/{{ $car->id }}/images/${imageId}`, {  // Используем правильный URL
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
                     }
                 })
                     .then(response => {
-                        if (!response.ok) throw new Error('Delete failed');
-                        console.log('Image deleted successfully');
+                        if (!response.ok) {
+                            return response.json().then(err => { throw new Error(err.message || 'Delete failed'); });
+                        }
+                        return response.json();
                     })
-                    .catch(error => console.error('Error deleting image:', error));
+                    .then(data => {
+                        console.log('Image deleted successfully', data);
+                    })
+                    .catch(error => {
+                        console.error('Error deleting image:', error);
+                        // Восстанавливаем превью при ошибке
+                        this.emit('addedfile', file);
+                        this.emit('thumbnail', file, file.dataURL);
+                        alert('Ошибка при удалении: ' + error.message);
+                    });
             }
         };
 
@@ -69,7 +81,7 @@
             autoProcessQueue: true,
             addRemoveLinks: true,
             dictRemoveFile: "Удалить",
-            dictDefaultMessage: "Перетащите файлы сюда или кликните для загрузки",
+            dictDefaultMessage: "Перетащите файлы сюда или кликните для загрузки. Файлы автоматически загрузятся на сервер.",
             headers: {
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
             },

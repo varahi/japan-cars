@@ -95,29 +95,29 @@ class CarImageController extends Controller
 
     public function destroy(Car $car, Image $image)
     {
-        // Проверяем, что изображение принадлежит автомобилю
-        if ($image->car_id !== $car->id) {
-            return response()->json(['error' => 'Image does not belong to this car'], 403);
+        // Проверка принадлежности изображения
+        abort_if($image->car_id !== $car->id, 403, 'Image does not belong to this car');
+
+        try {
+            // Удаляем файл
+            if (Storage::disk('public')->exists($image->path)) {
+                Storage::disk('public')->delete($image->path);
+            }
+
+            // Удаляем запись из БД
+            $image->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Image deleted successfully'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Delete failed: ' . $e->getMessage()
+            ], 500);
         }
-
-        Storage::disk('public')->delete($image->path);
-        $image->delete();
-
-        return response()->json(['success' => true]);
     }
 
-    public function getImages(Car $car)
-    {
-        $images = $car->images->map(function ($image) {
-            return [
-                'id' => $image->id,
-                'name' => basename($image->path),
-                'size' => Storage::disk('public')->size($image->path),
-                'url' => asset('storage/' . $image->path),
-                'deleteUrl' => route('images.destroy', $image)
-            ];
-        });
-
-        return response()->json($images);
-    }
 }

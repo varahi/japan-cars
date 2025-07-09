@@ -15,9 +15,9 @@
         @include('admin.cars.partials.fields_bookings')
     </div>
 
-    <div class="tab-pane fade" id="images" role="tabpanel" aria-labelledby="images-tab">
-        @include('admin.cars.partials.fields_images')
-    </div>
+{{--    <div class="tab-pane fade" id="images" role="tabpanel" aria-labelledby="images-tab">--}}
+{{--        @include('admin.cars.partials.fields_images')--}}
+{{--    </div>--}}
 
     <div class="tab-pane fade" id="dropzone" role="tabpanel" aria-labelledby="dropzone-tab">
         @include('admin.cars.partials.fields_dropzone')
