@@ -8,8 +8,8 @@
             <input type="text" name="phone" placeholder="Телефон *" required>
             <input type="text" name="car" placeholder="Автомобиль *" required>
             <input type="text" name="car_type" placeholder="Тип автомобиля">
-            <input type="text" name="delivery_direction" placeholder="Направление доставки">
-            <input type="text" name="price" placeholder="Стоимость">
+            <input type="text" name="delivery_direction" placeholder="Город доставки">
+            <input type="hidden" name="price" placeholder="Стоимость">
             <textarea type="text" name="message" placeholder="Комментарий"></textarea>
             @include('partials.forms.partials.personal_data')
             <button type="submit">{{ __('locallang.send_request')}}</button>

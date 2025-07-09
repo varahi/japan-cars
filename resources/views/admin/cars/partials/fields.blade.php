@@ -18,12 +18,12 @@
 {{--    <input type="text" name="slug" id="slug" value="{{ old('slug', $car->slug ?? '') }}" class="form-control slug-input" required>--}}
 {{--</div>--}}
 
-<div class="form-group">
-    <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />
-    <input type="hidden" name="is_hidden" value="no">
-    <input type="checkbox" name="is_hidden" id="is_hidden" value="yes"
-           @if(old('is_hidden', isset($car) && $car->is_hidden ? 'yes' : null) == 'yes') checked @endif class="">
-</div>
+{{--<div class="form-group">--}}
+{{--    <label for="is_hidden" class="form-check-label">{{ __('locallang.is_hidden') }}</label><br />--}}
+{{--    <input type="hidden" name="is_hidden" value="no">--}}
+{{--    <input type="checkbox" name="is_hidden" id="is_hidden" value="yes"--}}
+{{--           @if(old('is_hidden', isset($car) && $car->is_hidden ? 'yes' : null) == 'yes') checked @endif class="">--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="position">{{ __('locallang.position') }}</label> *

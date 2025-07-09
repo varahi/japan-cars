@@ -18,8 +18,8 @@
             <th>{{ __('locallang.phone')  }}</th>
             <th>{{ __('locallang.car')  }}</th>
             <th>Тип автомобиля</th>
-            <th>Направление доставки</th>
-            <th>Направление доставки</th>
+            <th>Город доставки</th>
+            <th>Город доставки</th>
             <th>Стоимость</th>
             <th>{{ __('locallang.date')  }}</th>
             <th>{{ __('locallang.actions')  }}</th>
