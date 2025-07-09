@@ -20,8 +20,8 @@
             <th>{{ __('locallang.vin_number')  }}</th>
             <th>{{ __('locallang.price')  }}</th>
             <th>{{ __('locallang.image')  }}</th>
-            <th>{{ __('locallang.is_hidden')  }}</th>
-            <th>{{ __('locallang.position')  }}</th>
+{{--            <th>{{ __('locallang.is_hidden')  }}</th>--}}
+{{--            <th>{{ __('locallang.position')  }}</th>--}}
             <th>{{ __('locallang.actions')  }}</th>
         </tr>
         @foreach($cars as $car)
@@ -38,8 +38,8 @@
                         @endif
                     @endif
                 </td>
-                <td>{{ $car->is_hidden }}</td>
-                <td>{{ $car->position }}</td>
+{{--                <td>{{ $car->is_hidden }}</td>--}}
+{{--                <td>{{ $car->position }}</td>--}}
                 <td>
                     <a href="{{ route('admin.cars.show', $car) }}" class="btn btn-info btn-sm">{{ __('locallang.show')  }}</a>
                     <a href="{{ route('admin.cars.edit', $car) }}" class="btn btn-primary btn-sm">{{ __('locallang.edit')  }}</a>
