@@ -19,7 +19,9 @@
 {{--        @include('admin.cars.partials.fields_images')--}}
 {{--    </div>--}}
 
-    <div class="tab-pane fade" id="dropzone" role="tabpanel" aria-labelledby="dropzone-tab">
-        @include('admin.cars.partials.fields_dropzone')
-    </div>
+    @if ($action == 'edit')
+        <div class="tab-pane fade" id="dropzone" role="tabpanel" aria-labelledby="dropzone-tab">
+            @include('admin.cars.partials.fields_dropzone')
+        </div>
+    @endif
 </div>
