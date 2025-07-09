@@ -2,9 +2,9 @@
     @if(isset($carImages[$car->id]) && $carImages[$car->id]->isNotEmpty())
         <div class="gallery">
             <div class="items">
-            @foreach ($carImages[$car->id] as $image)
+            @foreach ($carImages[$car->id] as $index => $image)
                 <div class="column">
-                    <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $car->title }}" onclick="openModal();currentSlide(1)" class="hover-shadow">
+                    <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $car->title }}" onclick="openModal();currentSlide({{ $index + 1 }})" class="hover-shadow">
                 </div>
             @endforeach
             </div>

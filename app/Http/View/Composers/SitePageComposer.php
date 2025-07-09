@@ -33,9 +33,9 @@ class SitePageComposer
         //$sitePages = Page::latest()->take(12)->get();
 
         // Get exchangeRates
-        $exchangeRates = $this->currencyService->getExchangeRates();
+        //$exchangeRates = $this->currencyService->getExchangeRates();
 
         $view->with('site_pages', $sitePages);
-        $view->with('exchangeRates', $exchangeRates);
+        //$view->with('exchangeRates', $exchangeRates);
     }
 }
