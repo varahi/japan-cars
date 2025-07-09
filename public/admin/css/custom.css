@@ -48,3 +48,65 @@
     height: 100%;
     object-fit: cover;
 }
+
+.dropzone .dz-preview .dz-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dropzone .dz-preview.dz-success .dz-success-mark {
+    opacity: 1;
+}
+
+.dropzone .dz-preview.dz-error .dz-error-mark {
+    opacity: 1;
+}
+
+/* Стили для Dropzone */
+#imageDropzone {
+    border: 2px dashed #0087F7;
+    border-radius: 5px;
+    background: #f8f9fa;
+    min-height: 150px;
+    padding: 20px;
+}
+
+#imageDropzone .dz-message {
+    text-align: center;
+    margin: 2em 0;
+    color: #666;
+}
+
+#imageDropzone .dz-preview {
+    width: 120px;
+    display: inline-block;
+    margin: 0.5em;
+}
+
+#imageDropzone .dz-preview .dz-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#imageDropzone .dz-preview .dz-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#imageDropzone .dz-preview .dz-details,
+#imageDropzone .dz-preview .dz-progress,
+#imageDropzone .dz-preview .dz-error-message {
+    display: none;
+}
+
+#imageDropzone .dz-preview .dz-remove {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+    color: #dc3545;
+    cursor: pointer;
+}

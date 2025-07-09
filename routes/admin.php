@@ -137,9 +137,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
 Route::post('ckeditor/upload', [CkeditorController::class, 'uploadMedia'])->name('ckeditor.upload');
 Route::post('pages/check_slug', [SlugController::class, 'checkSlug'])->name('pages.check_slug');
-//Route::get('dropzone', [DropzoneController::class, 'index']);
-//Route::post('dropzone/store', [DropzoneController::class, 'store'])->name('dropzone.store');
 
+//Route::post('/cars/{car}/images', [CarImageController::class, 'store'])->name('cars.images.store');
+//Route::delete('/images/{image}', [CarImageController::class, 'destroy'])->name('images.destroy');
+//Route::get('/cars/{car}/images', [CarImageController::class, 'getImages'])->name('cars.images.index');
+
+Route::get('/cars/{car}/images', [CarImageController::class, 'index'])->name('cars.images.index');
 Route::post('/cars/{car}/images', [CarImageController::class, 'store'])->name('cars.images.store');
-Route::delete('/images/{image}', [CarImageController::class, 'destroy'])->name('images.destroy');
-Route::get('/cars/{car}/images', [CarImageController::class, 'getImages'])->name('cars.images.index');
+Route::delete('/cars/{car}/images/{image}', [CarImageController::class, 'destroy'])
+    ->name('cars.images.destroy');

@@ -129,7 +129,7 @@ class CarController extends Controller
         }
 
         // Attachment images
-        //$this->attachImageService->updateImages($request, $car);
+        $this->attachImageService->updateImages($request, $car);
 
         //$car->update($request->all());
         $car->update($validated);
