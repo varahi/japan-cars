@@ -14,6 +14,15 @@
     <p>Панель управления.</p>
 @stop
 
+{{--@section('css')--}}
+{{--    @vite(['resources/css/admin.css'])--}}
+{{--@stop--}}
+
+{{--@section('js')--}}
+{{--    @vite(['resources/js/admin.js'])--}}
+{{--    <script src="/admin/js/custom.js"></script>--}}
+{{--@stop--}}
+
 @section('css')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" >
     <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
@@ -30,7 +39,10 @@
 @stop
 
 @section('js')
-    <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
-{{--    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>--}}
+{{--    <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>--}}
+    <script src="{{ asset('admin/ckeditor/ckeditor.js') }}"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="/admin/js/custom.js"></script>
 @stop
+
+
