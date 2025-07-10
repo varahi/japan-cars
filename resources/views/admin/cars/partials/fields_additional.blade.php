@@ -5,10 +5,19 @@
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.purchase_date')  }}</label>
-    <input type="datetime-local"
+{{--    <input type="datetime-local"--}}
+{{--           name="purchase_date"--}}
+{{--           value="{{ old('purchase_date', $car->purchase_date ? $car->purchase_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"--}}
+{{--           class="form-control date-calendar">--}}
+
+    <input type="text"
            name="purchase_date"
-           value="{{ old('purchase_date', $car->purchase_date ? $car->purchase_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
-           class="form-control date-calendar">
+           id="datepicker"
+           class="form-control date-calendar date-picker"
+           placeholder="дд.мм.гггг чч:мм"
+           value="{{ old('date', $car->purchase_date ? $car->purchase_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
+                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+
     @error('purchase_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
@@ -39,18 +48,37 @@
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.loading_date')  }}</label>
-    <input type="datetime-local" name="loading_date"
-           value="{{ old('loading_date', $car->loading_date ? $car->loading_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
-           class="form-control date-calendar">
+{{--    <input type="datetime-local" name="loading_date"--}}
+{{--           value="{{ old('loading_date', $car->loading_date ? $car->loading_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"--}}
+{{--           class="form-control date-calendar">--}}
+
+    <input type="text"
+           name="loading_date"
+           id="datepicker"
+           class="form-control date-calendar date-picker"
+           placeholder="дд.мм.гггг чч:мм"
+           value="{{ old('date', $car->loading_date ? $car->loading_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
+                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+
     @error('loading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.unloading_date')  }}</label>
-    <input type="datetime-local"
+
+{{--    <input type="datetime-local"--}}
+{{--           name="unloading_date"--}}
+{{--           value="{{ old('unloading_date', $car->unloading_date ? $car->unloading_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"--}}
+{{--           class="form-control date-calendar">--}}
+
+    <input type="text"
            name="unloading_date"
-           value="{{ old('unloading_date', $car->unloading_date ? $car->unloading_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
-           class="form-control date-calendar">
+           id="datepicker"
+           class="form-control date-calendar date-picker"
+           placeholder="дд.мм.гггг чч:мм"
+           value="{{ old('date', $car->unloading_date ? $car->unloading_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
+                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+
     @error('unloading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 

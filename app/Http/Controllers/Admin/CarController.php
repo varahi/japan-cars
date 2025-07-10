@@ -181,7 +181,7 @@ class CarController extends Controller
             'description' => 'nullable|string',
             'purchase_date' => 'nullable|date',
             'loading_date' => 'nullable|date',
-            'uploading_date' => 'nullable|date',
+            'unloading_date' => 'nullable|date',
             'auction' => 'nullable|string|max:255',
             'broker' => 'nullable|string|max:255',
             'price' => 'nullable|string|max:255',
