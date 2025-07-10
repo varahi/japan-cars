@@ -11,6 +11,8 @@
             @include('site.bookings.forms.passport_2')
             @include('site.bookings.forms.passport_3')
             @include('site.bookings.forms.passport_4')
+            @include('site.bookings.forms.inn')
+            @include('site.bookings.forms.snils')
         </div>
     </div>
     <div class="item">

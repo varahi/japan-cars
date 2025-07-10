@@ -7,7 +7,7 @@
             <a class="open" target="_blank" href="{{ $booking->passport_3 }}">Открыть</a>
         @else
             <label class="input-file">
-                <input type="file" name="passport_1" required>
+                <input type="file" name="passport_3" required>
                 <span>Выберите файл</span>
             </label>
             <button><i></i></button>

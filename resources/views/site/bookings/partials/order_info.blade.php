@@ -45,5 +45,12 @@
         <div>
             <span>Тип транспорта:</span><p>{{ $car->transport_type }}</p>
         </div>
+
+        @if ($car->ship)
+            <div>
+                <span>Теплоход:</span><p>{{ $car->ship }}</p>
+            </div>
+        @endif
+
     @endforeach
 </div>
