@@ -73,7 +73,7 @@ return [
     'passport_2' => 'Паспорт 2-е поле',
     'passport_3' => 'Паспорт 3-е поле',
     'passport_4' => 'Паспорт 4-е поле',
-    'invoice_payment' => 'Инвойс на оплату',
+    'invoice_payment' => 'Счет на оплату',
     'payment_receipt' => 'Скан квитанция об оплате',
     'invoice_receipt' => 'Квитанция об оплате инвойса',
     'signed_agreement' => 'Подписанный договор с брокером',

@@ -33,6 +33,11 @@
 </div>
 
 <div class="form-group">
+    <label for="ship">{{ __('locallang.ship')  }}</label>
+    <input type="text" name="ship" id="ship" value="{{ old('ship', $car->ship ?? '') }}" class="form-control">
+</div>
+
+<div class="form-group">
     <label for="datetime">{{ __('locallang.loading_date')  }}</label>
     <input type="datetime-local" name="loading_date"
            value="{{ old('loading_date', $car->loading_date ? $car->loading_date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
@@ -89,17 +94,4 @@
     @endif
 @endif
 
-<div class="form-group">
-    <label for="ship">{{ __('locallang.ship') }}</label>
-    <input type="file" name="ship" class="form-control">
-</div>
-@if(isset($car->ship))
-    @if ($car->ship)
-        <a href="{{ $car->ship }}" target="_blank">{{ __('locallang.download')  }}</a>
-        <div class="form-group">
-            <label for="delete_ship">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_ship" id="delete_ship" value="1">
-        </div>
-    @endif
-@endif
 

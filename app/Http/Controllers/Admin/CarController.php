@@ -177,6 +177,7 @@ class CarController extends Controller
             'model' => 'required|string|max:255',
             'vin_number' => 'nullable|string|max:255',
             'lot_number' => 'nullable|string|max:255',
+            'ship' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'purchase_date' => 'nullable|date',
             'loading_date' => 'nullable|date',
@@ -191,7 +192,6 @@ class CarController extends Controller
             'is_hidden' => 'nullable|in:yes,no',
             'sbkts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
             'epts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
-            'ship' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
         ];
     }
 
