@@ -1,15 +1,24 @@
+
 <div class="form-group">
     <label for="date">{{ __('locallang.date')  }}</label>
-    <input type="datetime-local" name="date"
-           value="{{ old('date', $booking->date ? $booking->date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
-           class="form-control date-calendar" required>
+{{--    <input type="datetime-local" name="date"--}}
+{{--           value="{{ old('date', $booking->date ? $booking->date->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"--}}
+{{--           class="form-control date-calendar" required>--}}
 
 {{--    <input type="datetime-local" name="date"--}}
 {{--           value="{{ old('date', $booking->date ? $booking->date->setTimezone('Asia/Vladivostok')->format('Y-m-d\TH:i') : now()->setTimezone('Asia/Vladivostok')->format('Y-m-d\TH:i')) }}"--}}
 {{--           class="form-control date-calendar" required>--}}
 
+    <input type="text"
+           name="date"
+           id="datepicker"
+           class="form-control date-calendar date-picker"
+           placeholder="дд.мм.гггг чч:мм"
+           value="{{ old('date', $booking->date ? $booking->date->setTimezone('Asia/Vladivostok')->format('d.m.Y H:i') : now()->setTimezone('Asia/Vladivostok')->format('d.m.Y H:i')) }}">
+
     @error('date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
+
 
 {{-- User --}}
 <div class="form-group">
@@ -41,3 +50,18 @@
     <input type="checkbox" name="glonass_button" id="glonass_button form-check-input" value="yes"
            @if(old('glonass_button', isset($booking) && $booking->glonass_button ? 'yes' : null ) == 'yes') checked @endif>
 </div>
+
+{{--<script>--}}
+{{--    flatpickr("#datepicker", {--}}
+{{--        enableTime: true,        // Включить выбор времени--}}
+{{--        dateFormat: "d.m.Y H:i", // Формат даты (день.месяц.год часы:минуты)--}}
+{{--        time_24hr: true,         // 24-часовой формат времени--}}
+{{--        locale: "ru",            // Русский язык--}}
+{{--        static: false,           // Календарь будет закрываться после выбора--}}
+{{--        allowInput: false,       // Запретить ручной ввод (только выбор из календаря)--}}
+{{--        minuteIncrement: 15,     // Шаг минут (опционально)--}}
+{{--        onClose: function() {     // Дополнительные действия при закрытии--}}
+{{--            console.log("Календарь закрыт");--}}
+{{--        }--}}
+{{--    });--}}
+{{--</script>--}}

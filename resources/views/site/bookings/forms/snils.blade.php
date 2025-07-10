@@ -1,5 +1,5 @@
 <div class="upload">
-    <span>Снилс</span>
+    <span>СНИЛС</span>
 <form action="{{ route('profile.upload_client_data_file', [$booking, 'snils']) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
