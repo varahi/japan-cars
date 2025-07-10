@@ -51,6 +51,8 @@ class BookingController extends Controller
             'additional_1',
             'additional_2',
             'additional_3',
+            'inn',
+            'snils',
         ])) {
             $booking->update([$type => $filePath]);
         } else {

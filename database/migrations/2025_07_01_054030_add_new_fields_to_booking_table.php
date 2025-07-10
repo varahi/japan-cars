@@ -27,6 +27,8 @@ return new class () extends Migration {
             $table->string('dop1')->nullable();
             $table->string('dop2')->nullable();
             $table->string('dop3')->nullable();
+            $table->string('inn')->nullable();
+            $table->string('snils')->nullable();
             $table->integer('position')->default(0); // Позиция по умолчанию
             $table->boolean('is_hidden')->default(false); // Статус активности
             $table->boolean('cruser_id')->default(0); // id создавшего пользователя

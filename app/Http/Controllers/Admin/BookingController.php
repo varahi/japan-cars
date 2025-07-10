@@ -143,8 +143,8 @@ class BookingController extends Controller
             'passport_2' => 'nullable|file',
             'passport_3' => 'nullable|file',
             'passport_4' => 'nullable|file',
-            //'inn' => 'required|string|max:255', // inn
             'inn' => 'nullable|file', // ИНН
+            'snils' => 'nullable|file', // СНИЛС
             'invoice_payment' => 'nullable|file', // инвойс на оплату
             'payment_receipt' => 'nullable|file', // скан квитанция об оплате
             'invoice_receipt' => 'nullable|file',

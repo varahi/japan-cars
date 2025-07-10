@@ -13,6 +13,7 @@ return new class () extends Migration {
         Schema::table('cars', function (Blueprint $table) {
             $table->string('sbkts')->nullable();
             $table->string('epts')->nullable();
+            $table->string('ship')->nullable();
         });
     }
 
@@ -24,6 +25,7 @@ return new class () extends Migration {
         Schema::table('cars', function (Blueprint $table) {
             $table->dropColumn(['sbkts']);
             $table->dropColumn(['epts']);
+            $table->dropColumn(['ship']);
         });
     }
 };

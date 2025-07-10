@@ -22,6 +22,7 @@ class Booking extends Model
         'broker_agreement',
         'passport',
         'inn',
+        'snils',
         'agreement',
         'invoice_payment',
         'payment_receipt',

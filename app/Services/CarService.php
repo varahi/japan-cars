@@ -16,7 +16,7 @@ class CarService
         $validated = [];
 
         $filesToUpload = [
-            'sbkts', 'epts',
+            'sbkts', 'epts', 'ship'
         ];
 
         foreach ($filesToUpload as $fileKey) {
@@ -34,6 +34,7 @@ class CarService
         $filesToDelete = [
             'delete_sbkts' => 'sbkts',
             'delete_epts' => 'epts',
+            'delete_ship' => 'ship',
         ];
 
         foreach ($filesToDelete as $requestKey => $modelKey) {
