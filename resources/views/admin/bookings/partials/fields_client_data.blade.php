@@ -1,45 +1,3 @@
-<div class="form-group">
-    <label for="broker_agreement">{{ __('locallang.broker_agreement') }}</label>
-    <input type="file" name="broker_agreement" class="form-control">
-</div>
-@if(isset($booking->broker_agreement))
-    @if ($booking->broker_agreement)
-        <a href="{{ $booking->broker_agreement }}" target="_blank">{{ __('locallang.download')  }}</a>
-        {{--        <img src="{{ $booking->broker_agreement }}" alt="" class="img-thumbnail" style="max-width: 320px;">--}}
-        <div class="form-group">
-            <label for="delete_broker_agreement">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_broker_agreement" id="delete_broker_agreement" value="1">
-        </div>
-    @endif
-@endif
-
-<div class="form-group">
-    <label for="payment_receipt">{{ __('locallang.payment_receipt') }}</label>
-    <input type="file" name="payment_receipt" class="form-control">
-</div>
-@if(isset($booking->payment_receipt))
-    @if ($booking->payment_receipt)
-        <a href="{{ $booking->payment_receipt }}" target="_blank">{{ __('locallang.download')  }}</a>
-        <div class="form-group">
-            <label for="delete_payment_receipt">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_payment_receipt" id="delete_payment_receipt" value="1">
-        </div>
-    @endif
-@endif
-
-<div class="form-group">
-    <label for="invoice_receipt ">{{ __('locallang.invoice_receipt') }}</label>
-    <input type="file" name="invoice_receipt" class="form-control">
-</div>
-@if(isset($booking->invoice_receipt))
-    @if ($booking->invoice_receipt)
-        <a href="{{ $booking->invoice_receipt }}" target="_blank">{{ __('locallang.download')  }}</a>
-        <div class="form-group">
-            <label for="delete_invoice_receipt">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_invoice_receipt" id="delete_invoice_receipt" value="1">
-        </div>
-    @endif
-@endif
 
 <div class="form-group">
     <label for="bank_agreement">{{ __('locallang.bank_agreement') }}</label>
@@ -65,6 +23,20 @@
         <div class="form-group">
             <label for="delete_statement">{{ __('locallang.delete_file') }}</label><br />
             <input type="checkbox" name="delete_statement" id="delete_statement" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
+    <label for="invoice_receipt ">{{ __('locallang.invoice_receipt') }}</label>
+    <input type="file" name="invoice_receipt" class="form-control">
+</div>
+@if(isset($booking->invoice_receipt))
+    @if ($booking->invoice_receipt)
+        <a href="{{ $booking->invoice_receipt }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_invoice_receipt">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_invoice_receipt" id="delete_invoice_receipt" value="1">
         </div>
     @endif
 @endif
@@ -152,6 +124,36 @@
         </div>
     @endif
 @endif
+
+<div class="form-group">
+    <label for="broker_agreement">{{ __('locallang.broker_agreement') }}</label>
+    <input type="file" name="broker_agreement" class="form-control">
+</div>
+@if(isset($booking->broker_agreement))
+    @if ($booking->broker_agreement)
+        <a href="{{ $booking->broker_agreement }}" target="_blank">{{ __('locallang.download')  }}</a>
+        {{--        <img src="{{ $booking->broker_agreement }}" alt="" class="img-thumbnail" style="max-width: 320px;">--}}
+        <div class="form-group">
+            <label for="delete_broker_agreement">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_broker_agreement" id="delete_broker_agreement" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
+    <label for="payment_receipt">Квитанция об оплате пошлины</label>
+    <input type="file" name="payment_receipt" class="form-control">
+</div>
+@if(isset($booking->payment_receipt))
+    @if ($booking->payment_receipt)
+        <a href="{{ $booking->payment_receipt }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_payment_receipt">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_payment_receipt" id="delete_payment_receipt" value="1">
+        </div>
+    @endif
+@endif
+
 
 {{--<div class="form-group">--}}
 {{--    <label for="additional_1">{{ __('locallang.additional_1') }}</label>--}}
