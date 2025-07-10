@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Booking;
 use App\Models\Stage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class BookingService
@@ -69,7 +70,7 @@ class BookingService
                     'departure_city_id' => $stageDepartureCitiesIds[$id] ?? null, // Update city id by id
                     'arrival_city_id' => $stageArrivalCitiesIds[$id] ?? null,
                     'intermediate_city_id' => $stageIntermediateCitiesIds[$id] ?? null,
-                    'date' => isset($stageDates[$key]) ? $stageDates[$key] : null,
+                    'date' => isset($stageDates[$key]) ? Carbon::createFromFormat('d.m.Y H:i', $stageDates[$key])->format('Y-m-d H:i:s') : null,
                 ]);
 
                 // Image processing
@@ -91,8 +92,8 @@ class BookingService
                         'departure_city_id' => $newStageDepartureCitiesIds[$index] ?? null,
                         'arrival_city_id' => $newStageArrivalCitiesIds[$index] ?? null,
                         'intermediate_city_id' => $newStageIntermediateCitiesIds[$index] ?? null,
-                        'date' => isset($newStageImages[$index]) ? $newStageDates[$index] : null,
-
+                        //'date' => isset($newStageImages[$index]) ? $newStageDates[$index] : null,
+                        'date' => isset($stageDates[$key]) ? Carbon::createFromFormat('d.m.Y H:i', $stageDates[$key])->format('Y-m-d H:i:s') : null,
                     ]);
 
                     // Image processing

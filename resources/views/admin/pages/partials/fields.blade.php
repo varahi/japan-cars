@@ -29,10 +29,20 @@
 
 <div class="form-group">
     <label for="datetime">{{ __('locallang.publish_date') }}</label>
-    <input type="datetime-local"
+
+{{--    <input type="datetime-local"--}}
+{{--           name="datetime"--}}
+{{--           value="{{ old('datetime', $page->datetime ? $page->datetime->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"--}}
+{{--           class="form-control date-calendar">--}}
+
+    <input type="text"
            name="datetime"
-           value="{{ old('datetime', $page->datetime ? $page->datetime->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
-           class="form-control date-calendar">
+           id="datepicker"
+           class="form-control date-calendar date-picker"
+           placeholder="дд.мм.гггг чч:мм"
+           value="{{ old('date', $page->datetime ? $page->datetime->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
+                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+
     @error('datetime') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
 

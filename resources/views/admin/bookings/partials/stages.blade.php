@@ -9,8 +9,8 @@
                             aria-controls="collapse-{{ $stage->id }}">
 {{--                        {{ $stage->title }}--}}
                         <span class="stage-title"> ID {{ $stage->id }} -
-                            {{ optional($stageLists->firstWhere('id', $stage->stage_list_id))->title ?? __('locallang.select') }}
-                            @if($stage->date) - {{ $stage->date }}@endif
+                            {{ optional($stageLists->firstWhere('id', $stage->stage_list_id))->title ?? __('locallang.select') }} -
+                            {{ isset($stage->date)  ? \Carbon\Carbon::parse($stage->date)->format('d.m.Y H:i') : '' }}
                         </span>
                     </button>
                 </h2>
@@ -37,21 +37,5 @@
 
 <br />
 <button type="button" class="btn btn-secondary" id="add-stage">{{ __('locallang.add_stage') }}</button>
-
 @include('admin.bookings.partials.js.stage_script')
 
-<script>
-    // Инициализируем Flatpickr для всех полей с классом .date-picker
-    document.querySelectorAll('.date-picker').forEach(input => {
-        flatpickr(input, {
-            enableTime: true,        // Включить выбор времени
-            dateFormat: "d.m.Y H:i", // Формат даты (день.месяц.год часы:минуты)
-            time_24hr: true,         // 24-часовой формат времени
-            locale: "ru",            // Русский язык
-            static: false,           // Календарь будет закрываться после выбора
-            allowInput: false,       // Запретить ручной ввод (только выбор из календаря)
-            minuteIncrement: 15,     // Шаг минут (опционально)
-            defaultDate: input.value || "today",  // Текущая дата, если нет значения
-        });
-    });
-</script>
