@@ -14,6 +14,7 @@ return new class () extends Migration {
             $table->string('sbkts')->nullable();
             $table->string('epts')->nullable();
             $table->string('ship')->nullable();
+            $table->string('invoice')->nullable();
         });
     }
 
@@ -26,6 +27,7 @@ return new class () extends Migration {
             $table->dropColumn(['sbkts']);
             $table->dropColumn(['epts']);
             $table->dropColumn(['ship']);
+            $table->dropColumn(['invoice']);
         });
     }
 };

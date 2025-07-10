@@ -67,6 +67,20 @@
 </div>
 
 <div class="form-group">
+    <label for="invoice">{{ __('locallang.invoice') }}</label>
+    <input type="file" name="invoice" class="form-control">
+</div>
+@if(isset($car->invoice))
+    @if ($car->invoice)
+        <a href="{{ $car->invoice }}" target="_blank">{{ __('locallang.download')  }}</a>
+        <div class="form-group">
+            <label for="delete_invoice">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_invoice" id="delete_invoice" value="1">
+        </div>
+    @endif
+@endif
+
+<div class="form-group">
     <label for="sbkts">{{ __('locallang.sbkts') }}</label>
     <input type="file" name="sbkts" class="form-control">
 </div>

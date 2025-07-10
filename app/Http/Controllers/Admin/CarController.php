@@ -192,6 +192,7 @@ class CarController extends Controller
             'is_hidden' => 'nullable|in:yes,no',
             'sbkts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
             'epts' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
+            'invoice' => 'nullable|file|mimes:pdf,doc,docx,jpg,zip,rar|max:20000',
         ];
     }
 

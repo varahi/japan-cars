@@ -1,8 +1,8 @@
 <div class="items">
     <div class="item">
-        @include('site.bookings.forms.broker_agreement')
-        @include('site.bookings.forms.bank_agreement')
-        @include('site.bookings.forms.statement')
+        @include('site.bookings.forms.invoice_receipt')
+        @include('site.bookings.forms.payment_receipt')
+        @include('site.bookings.forms.additional_fields')
     </div>
     <div class="item">
         <div class="upload">
@@ -16,9 +16,9 @@
         </div>
     </div>
     <div class="item">
-        @include('site.bookings.forms.invoice_receipt')
-        @include('site.bookings.forms.payment_receipt')
-        @include('site.bookings.forms.additional_fields')
+        @include('site.bookings.forms.broker_agreement')
+        @include('site.bookings.forms.bank_agreement')
+        @include('site.bookings.forms.statement')
     </div>
     <div class="item">
         @include('site.bookings.forms.glonass')
