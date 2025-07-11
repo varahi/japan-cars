@@ -1,17 +1,16 @@
 <div class="form-group">
-    <label for="bank_agreement">{{ __('locallang.bank_agreement') }}</label>
-    <input type="file" name="bank_agreement" class="form-control">
+    <label for="invoice">{{ __('locallang.invoice') }}</label>
+    <input type="file" name="invoice" class="form-control">
 </div>
-@if(isset($booking->bank_agreement))
-    @if ($booking->bank_agreement)
-        <a href="{{ $booking->bank_agreement }}" target="_blank">{{ __('locallang.download')  }}</a>
+@if(isset($booking->invoice))
+    @if ($booking->invoice)
+        <a href="{{ $booking->invoice }}" target="_blank">{{ __('locallang.download')  }}</a>
         <div class="form-group">
-            <label for="delete_bank_agreement">{{ __('locallang.delete_file') }}</label><br />
-            <input type="checkbox" name="delete_bank_agreement" id="delete_bank_agreement" value="1">
+            <label for="delete_invoice">{{ __('locallang.delete_file') }}</label><br />
+            <input type="checkbox" name="delete_invoice" id="delete_invoice" value="1">
         </div>
     @endif
 @endif
-<hr />
 
 <div class="form-group">
     <label for="statement">{{ __('locallang.statement') }}</label>
@@ -26,7 +25,6 @@
         </div>
     @endif
 @endif
-<hr />
 
 <div class="form-group">
     <label for="invoice_receipt ">{{ __('locallang.invoice_receipt') }}</label>
@@ -41,7 +39,6 @@
         </div>
     @endif
 @endif
-<hr />
 
 <div class="form-group">
     <label for="passport_1">{{ __('locallang.passport_1') }}</label>
@@ -98,7 +95,6 @@
         </div>
     @endif
 @endif
-<hr />
 
 <div class="form-group">
     <label for="inn">{{ __('locallang.inn') }}</label>

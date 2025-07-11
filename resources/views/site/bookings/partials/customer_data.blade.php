@@ -1,8 +1,18 @@
 <div class="items">
     <div class="item">
-        @include('site.bookings.forms.invoice_receipt')
-        @include('site.bookings.forms.payment_receipt')
+
+{{--        @if ($car->invoice)--}}
+{{--            <div>--}}
+{{--                <span>{{ __('locallang.invoice')  }}:</span>--}}
+{{--                <p>--}}
+{{--                    <a class="open" target="_blank" href="{{ $car->invoice }}">Открыть</a>--}}
+{{--                </p>--}}
+{{--            </div>--}}
+{{--        @endif--}}
+
+        @include('site.bookings.forms.invoice')
         @include('site.bookings.forms.statement')
+        @include('site.bookings.forms.invoice_receipt')
         @include('site.bookings.forms.additional_fields')
     </div>
     <div class="item">
@@ -12,13 +22,13 @@
             @include('site.bookings.forms.passport_2')
             @include('site.bookings.forms.passport_3')
             @include('site.bookings.forms.passport_4')
-            @include('site.bookings.forms.inn')
             @include('site.bookings.forms.snils')
+            @include('site.bookings.forms.inn')
         </div>
     </div>
     <div class="item">
         @include('site.bookings.forms.broker_agreement')
-        @include('site.bookings.forms.bank_agreement')
+        @include('site.bookings.forms.payment_receipt')
     </div>
     <div class="item">
         @include('site.bookings.forms.glonass')

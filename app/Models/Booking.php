@@ -34,7 +34,7 @@ class Booking extends Model
         'car_id',
         'direction',
         'shipping_cost',
-        'bank_agreement',
+        'invoice',
         'statement',
         'passport_1',
         'passport_2',

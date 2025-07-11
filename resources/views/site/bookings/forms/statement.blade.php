@@ -1,5 +1,5 @@
 <div class="upload">
-    <span>Заявление</span>
+    <span>Заявление на перевод</span>
     <form action="{{ route('profile.upload_client_data_file', [$booking, 'statement']) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')

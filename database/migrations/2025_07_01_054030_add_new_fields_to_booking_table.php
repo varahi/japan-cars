@@ -13,7 +13,7 @@ return new class () extends Migration {
         Schema::table('bookings', function (Blueprint $table) {
             $table->string('direction')->nullable();
             $table->string('shipping_cost')->nullable();
-            $table->string('bank_agreement')->nullable();
+            $table->string('invoice')->nullable();
             $table->string('statement')->nullable();
             $table->string('passport_1')->nullable();
             $table->string('passport_2')->nullable();

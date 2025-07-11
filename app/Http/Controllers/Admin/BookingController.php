@@ -149,7 +149,7 @@ class BookingController extends Controller
             'payment_receipt' => 'nullable|file', // скан квитанция об оплате
             'invoice_receipt' => 'nullable|file',
             'signed_agreement' => 'nullable|file', // подписанный договор с брокером
-            'bank_agreement' => 'nullable|file',
+            'invoice' => 'nullable|file',
             'statement' => 'nullable|file',
             'additional_1' => 'nullable|file',
             'additional_2' => 'nullable|file',

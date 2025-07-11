@@ -52,14 +52,5 @@
             </div>
         @endif
 
-        @if ($car->invoice)
-            <div>
-                <span>{{ __('locallang.invoice')  }}:</span>
-                <p>
-                    <a class="open" target="_blank" href="{{ $car->invoice }}">Открыть</a>
-                </p>
-            </div>
-        @endif
-
     @endforeach
 </div>

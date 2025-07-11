@@ -39,7 +39,7 @@ class BookingController extends Controller
         }
 
         if (in_array($type, [
-            'bank_agreement',
+            'invoice',
             'broker_agreement',
             'invoice_receipt',
             'passport_1',
