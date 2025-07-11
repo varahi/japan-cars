@@ -1,4 +1,3 @@
-
 <div class="form-group">
     <label for="bank_agreement">{{ __('locallang.bank_agreement') }}</label>
     <input type="file" name="bank_agreement" class="form-control">
@@ -12,6 +11,7 @@
         </div>
     @endif
 @endif
+<hr />
 
 <div class="form-group">
     <label for="statement">{{ __('locallang.statement') }}</label>
@@ -26,6 +26,7 @@
         </div>
     @endif
 @endif
+<hr />
 
 <div class="form-group">
     <label for="invoice_receipt ">{{ __('locallang.invoice_receipt') }}</label>
@@ -40,6 +41,7 @@
         </div>
     @endif
 @endif
+<hr />
 
 <div class="form-group">
     <label for="passport_1">{{ __('locallang.passport_1') }}</label>
@@ -96,6 +98,7 @@
         </div>
     @endif
 @endif
+<hr />
 
 <div class="form-group">
     <label for="inn">{{ __('locallang.inn') }}</label>

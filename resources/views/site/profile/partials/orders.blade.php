@@ -8,7 +8,7 @@
                     <span>Заказ №:</span><p>{{ $booking->id }}</p>
                 </div>
                 <div class="date">
-                    <span>Дата заказа:</span><p>{{ $booking->date->format('d.m.Y')  }}</p>
+                    <span>Дата заказа:</span><p>{{ $booking->date->format(config('app.date_format'))  }}</p>
                 </div>
                 <div class="auto">
                     <span>Автомобиль:</span>

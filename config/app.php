@@ -67,6 +67,7 @@ return [
 
     //'timezone' => 'UTC',
     'timezone' => env('APP_TIMEZONE', 'Asia/Vladivostok'),
+    'date_format' => env('DATE_FORMAT', 'm.d.Y'),
 
     /*
     |--------------------------------------------------------------------------

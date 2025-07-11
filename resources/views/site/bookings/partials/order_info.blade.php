@@ -12,7 +12,7 @@
 
         @if ($car->purchase_date)
             <div>
-                <span>Дата покупки:</span><p>{{ $car->purchase_date->format('m.d.Y') }}</p>
+                <span>Дата покупки:</span><p>{{ $car->purchase_date->format(config('app.date_format')) }}</p>
             </div>
         @endif
 
@@ -28,13 +28,13 @@
 
         @if ($car->loading_date)
             <div>
-                <span>Дата погрузки:</span><p>{{ $car->loading_date->format('m.d.Y') }}</p>
+                <span>Дата погрузки:</span><p>{{ $car->loading_date->format(config('app.date_format')) }}</p>
             </div>
         @endif
 
         @if ($car->unloading_date)
             <div>
-                <span>Дата выгрузки:</span><p>{{ $car->unloading_date->format('m.d.Y') }}</p>
+                <span>Дата выгрузки:</span><p>{{ $car->unloading_date->format(config('app.date_format')) }}</p>
             </div>
         @endif
 

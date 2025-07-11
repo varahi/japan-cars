@@ -46,6 +46,10 @@
         <p><strong>{{ __('locallang.transport_type') }}:</strong> {{ $car->transport_type }}</p>
     @endif
 
+    @if ($car->ship)
+        <p><strong>{{ __('locallang.ship') }}:</strong> {{ $car->ship }}</p>
+    @endif
+
     @if(isset($car->image))
         @if ($car->image)
             <img src="{{ asset('/storage/' . $car->image) }}" alt="{{ $car->brand }}" class="img-thumbnail" style="max-width: 640px;">

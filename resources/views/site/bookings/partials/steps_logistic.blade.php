@@ -8,7 +8,7 @@
                 </div>
                 @if ($stage->date)
                     <div class="date">
-                        <span>{{ \Carbon\Carbon::parse($stage->date)->format('m.d.Y') }}</span>
+                        <span>{{ \Carbon\Carbon::parse($stage->date)->format(config('app.date_format')) }}</span>
                     </div>
                 @endif
                 <div class="name">

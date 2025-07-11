@@ -12,7 +12,7 @@
                         @if(isset($news->image))
                             @if ($news->image)
                                 <div class="news_image">
-                                    <div class="date"><span>{{ $news->datetime->format('d.m.Y') }}</span></div>
+                                    <div class="date"><span>{{ $news->datetime->format(config('app.date_format')) }}</span></div>
                                     <img src="{{ $news->image_url }}" alt="{{ $news->title }}">
                                 </div>
                             @endif
