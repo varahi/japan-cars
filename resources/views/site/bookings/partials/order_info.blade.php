@@ -23,7 +23,7 @@
             <span>Номер лота:</span><p>{{ $car->lot_number }}</p>
         </div>
         <div>
-            <span>Стоимость:</span><p>{{ $car->price }}</p>
+            <span>Стоимость:</span><p>{{ number_format($car->price, 0, '.', ' ') }} {{ $car->price_currency }} </p>
         </div>
 
         @if ($car->loading_date)

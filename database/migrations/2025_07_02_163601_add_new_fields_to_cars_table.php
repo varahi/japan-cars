@@ -15,6 +15,7 @@ return new class () extends Migration {
             $table->string('epts')->nullable();
             $table->string('ship')->nullable();
             $table->string('invoice')->nullable();
+            $table->string('price_currency')->nullable();
         });
     }
 
@@ -28,6 +29,7 @@ return new class () extends Migration {
             $table->dropColumn(['epts']);
             $table->dropColumn(['ship']);
             $table->dropColumn(['invoice']);
+            $table->dropColumn(['price_currency']);
         });
     }
 };

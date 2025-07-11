@@ -33,6 +33,7 @@ class Car extends Model
         'auction',
         'lot_number',
         'price',
+        'price_currency',
         'loading_date',
         'unloading_date',
         'broker',

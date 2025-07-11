@@ -42,6 +42,25 @@
 </div>
 
 <div class="form-group">
+    <label for="price_currency">{{ __('locallang.currency') }}</label>
+    <select id="price_currency" name="price_currency" class="form-control">
+        @php
+            // Массив доступных валют
+            $currencies = ['JPY', 'CNY', 'KRW', 'USD', 'EUR', 'AED', 'RUB'];
+        @endphp
+
+        @foreach($currencies as $currency)
+            <option value="{{ $currency }}" {{ (old('price_currency', optional($model)->price_currency) == $currency) ? 'selected' : '' }}>
+                {{ $currency }}
+            </option>
+        @endforeach
+    </select>
+    @error('price_currency')
+    <span class="text-danger">{{ $message }}</span>
+    @enderror
+</div>
+
+<div class="form-group">
     <label for="ship">{{ __('locallang.ship')  }}</label>
     <input type="text" name="ship" id="ship" value="{{ old('ship', $car->ship ?? '') }}" class="form-control">
 </div>

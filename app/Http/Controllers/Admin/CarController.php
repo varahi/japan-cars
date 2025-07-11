@@ -185,6 +185,7 @@ class CarController extends Controller
             'auction' => 'nullable|string|max:255',
             'broker' => 'nullable|string|max:255',
             'price' => 'nullable|string|max:255',
+            'price_currency' => 'nullable|string|max:255',
             'transport_type' => 'nullable|string|max:255',
             'bookings' => 'nullable|array',
             'bookings.*' => 'exists:bookings,id',
