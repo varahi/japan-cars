@@ -23,8 +23,3 @@
     <script src="{{ asset('site/js/libs/toastr.min.js') }}"></script>
     <script src="{{ asset('site/js/libs/inputmask.min.js') }}"></script>
 </head>
-
-{{--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />--}}
-{{--    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>--}}
-{{--    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>--}}
-{{--    <script src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/4.0.9/inputmask/inputmask.min.js"></script>--}}

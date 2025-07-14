@@ -1,4 +1,3 @@
-
 <div class="form-group">
     <label for="date">{{ __('locallang.date')  }}</label>
     <input type="text"
@@ -6,8 +5,8 @@
            id="datepicker"
            class="form-control date-calendar date-picker"
            placeholder="дд.мм.гггг чч:мм"
-           value="{{ old('date', $booking->date ? $booking->date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
-                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+           value="{{ old('date', $booking->date ? $booking->date->setTimezone(config('app.timezone'))->format(config('app.datetime_format')) :
+                now()->setTimezone(config('app.timezone'))->format(config('app.datetime_format'))) }}">
 
     @error('date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>

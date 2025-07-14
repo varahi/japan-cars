@@ -7,7 +7,7 @@
 @stop
 
 @section('content')
-    <p><strong>{{ __('locallang.date') }}:</strong> {{ $review->date->format('d.m.Y H:i') }}</p>
+    <p><strong>{{ __('locallang.date') }}:</strong> {{ $review->date->format(config('app.datetime_format')) }}</p>
     <p><strong>{{ __('locallang.author') }}:</strong> {{ $review->author }}</p>
     <p><strong>{{ __('locallang.description') }}:</strong><br> {!! $review->description !!}</p>
     @if(isset($review->image))

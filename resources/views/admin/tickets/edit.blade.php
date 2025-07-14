@@ -25,7 +25,7 @@
                     <div class="response mb-3 p-3 border rounded bg-light">
                         <p class="mb-1"><strong>{{ $response->user->name }}:</strong></p>
                         <p class="mb-1" style="white-space: pre-wrap;">{{ $response->answer }}</p>
-                        <p class="mb-0 text-muted"><small>{{ $response->created_at->format('d.m.Y H:i') }}</small></p>
+                        <p class="mb-0 text-muted"><small>{{ $response->created_at->format(config('app.datetime_format')) }}</small></p>
                     </div>
                 @endforeach
             </div>

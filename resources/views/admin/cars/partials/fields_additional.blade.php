@@ -15,8 +15,8 @@
            id="datepicker"
            class="form-control date-calendar date-picker"
            placeholder="дд.мм.гггг чч:мм"
-           value="{{ old('date', $car->purchase_date ? $car->purchase_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
-                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+           value="{{ old('date', $car->purchase_date ? $car->purchase_date->setTimezone(config('app.timezone'))->format(config('app.datetime_format')) :
+                now()->setTimezone(config('app.timezone'))->format(config('app.datetime_format'))) }}">
 
     @error('purchase_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
@@ -31,21 +31,21 @@
     <input type="text" name="lot_number" id="lot_number" value="{{ old('lot_number', $car->lot_number ?? '') }}" class="form-control">
 </div>
 
-<div class="form-group">
-    <label for="price">{{ __('locallang.price') }}</label>
-    <input type="text" id="price" name="price" class="form-control"
-           value="{{ old('price', optional($model)->price) }}"
-           placeholder="{{ __('locallang.enter_price') }}" step="1">
-    @error('price')
-    <span class="text-danger">{{ $message }}</span>
-    @enderror
-</div>
-
-
 {{--<div class="form-group">--}}
-{{--    <label for="price">{{ __('locallang.price')  }}</label>--}}
-{{--    <input type="text" name="price" id="price" value="{{ old('price', $car->price ?? '') }}" class="form-control">--}}
+{{--    <label for="price">{{ __('locallang.price') }}</label>--}}
+{{--    <input type="text" id="price" name="price" class="form-control"--}}
+{{--           value="{{ old('price', optional($model)->price) }}"--}}
+{{--           placeholder="{{ __('locallang.enter_price') }}" step="1">--}}
+{{--    @error('price')--}}
+{{--    <span class="text-danger">{{ $message }}</span>--}}
+{{--    @enderror--}}
 {{--</div>--}}
+
+
+<div class="form-group">
+    <label for="price">{{ __('locallang.price')  }}</label>
+    <input type="text" name="price" id="price" value="{{ old('price', $car->price ?? '') }}" class="form-control">
+</div>
 
 <div class="form-group">
     <label for="price_currency">{{ __('locallang.currency') }}</label>
@@ -82,8 +82,8 @@
            id="datepicker"
            class="form-control date-calendar date-picker"
            placeholder="дд.мм.гггг чч:мм"
-           value="{{ old('date', $car->loading_date ? $car->loading_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
-                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+           value="{{ old('date', $car->loading_date ? $car->loading_date->setTimezone(config('app.timezone'))->format(config('app.datetime_format')) :
+                now()->setTimezone(config('app.timezone'))->format(config('app.datetime_format'))) }}">
 
     @error('loading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>
@@ -101,8 +101,8 @@
            id="datepicker"
            class="form-control date-calendar date-picker"
            placeholder="дд.мм.гггг чч:мм"
-           value="{{ old('date', $car->unloading_date ? $car->unloading_date->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
-                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+           value="{{ old('date', $car->unloading_date ? $car->unloading_date->setTimezone(config('app.timezone'))->format(config('app.datetime_format')) :
+                now()->setTimezone(config('app.timezone'))->format(config('app.datetime_format'))) }}">
 
     @error('unloading_date') <div class="text-danger">{{ $message }}</div> @enderror
 </div>

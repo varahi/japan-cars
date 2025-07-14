@@ -31,7 +31,7 @@
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->author }}</td>
                 <td>{!! Str::limit($item->description, 50) !!}</td>
-                <td>{{ $item->date->format('d.m.Y') }}</td>
+                <td>{{ $item->date->format(config('app.date_format')) }}</td>
                 <td>{{ $item->city }}</td>
                 <td>{{ $item->is_hidden }}</td>
                 <td>{{ $item->position }}</td>

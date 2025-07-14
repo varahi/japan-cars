@@ -25,7 +25,7 @@
         @foreach ($bookings as $booking)
             <tr>
                 <td>{{ $booking->user->name }}</td>
-                <td>{{ $booking->date }}</td>
+                <td>{{ $booking->date->format(config('app.date_format'))  }}</td>
                 <td>
                     @foreach ($booking->cars as $car)
                         <p>ID: {{ $car->id }}, Название: {{ $car->brand }} {{ $car->model }}</p>

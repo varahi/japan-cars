@@ -12,7 +12,7 @@
                         <div class="topic_question">
                             <div class="info">
                                 <div class="date">
-                                    <span>Дата:</span> <p>{{ $ticket->created_at->format('d.m.Y H:i') }}</p>
+                                    <span>Дата:</span> <p>{{ $ticket->created_at->format(config('app.datetime_format')) }}</p>
                                 </div>
                                 <div class="author">
                                     <span>Автор:</span> <p>{{ $ticket->user->name }} {{ $ticket->user->email }}</p>
@@ -35,7 +35,7 @@
                         @else
                             @foreach($ticket->answers as $response)
                                 <div class="topic_answer">
-                                    <span>{{ $response->user->name }} - {{ $response->created_at->format('d.m.Y H:i') }}</span>
+                                    <span>{{ $response->user->name }} - {{ $response->created_at->format(config('app.datetime_format')) }}</span>
                                     <p>{{ $response->answer }}</p>
                                 </div>
                             @endforeach

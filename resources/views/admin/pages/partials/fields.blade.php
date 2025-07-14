@@ -40,8 +40,8 @@
            id="datepicker"
            class="form-control date-calendar date-picker"
            placeholder="дд.мм.гггг чч:мм"
-           value="{{ old('date', $page->datetime ? $page->datetime->setTimezone(config('app.timezone'))->format('d.m.Y H:i') :
-                now()->setTimezone(config('app.timezone'))->format('d.m.Y H:i')) }}">
+           value="{{ old('date', $page->datetime ? $page->datetime->setTimezone(config('app.timezone'))->format(config('app.datetime_format')) :
+                now()->setTimezone(config('app.timezone'))->format(config('app.datetime_format'))) }}">
 
     @error('datetime') <div class="text-danger">{{ $message }}</div> @enderror
 </div>

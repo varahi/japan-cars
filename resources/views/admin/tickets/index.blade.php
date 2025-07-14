@@ -28,7 +28,7 @@
         @foreach($tickets as $ticket)
             <tr @if($ticket->is_hidden) style="background-color: #dadada;" @endif>
                 <td>{{ $ticket->id }}</td>
-                <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
+                <td>{{ $ticket->created_at->format(config('app.datetime_format')) }}</td>
                 <td>{{ $ticket->title }}</td>
                 <td>
                     {{ $ticket->user->name }}<br />

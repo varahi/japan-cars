@@ -7,7 +7,7 @@
 @stop
 
 @section('content')
-    <p><strong>{{ __('locallang.date') }}:</strong> {{ $page->datetime->format('d.m.Y H:i') }}</p>
+    <p><strong>{{ __('locallang.date') }}:</strong> {{ $page->datetime->format(config('app.datetime_format')) }}</p>
     <p><strong>{{ __('locallang.author') }}:</strong> {{ $page->author }} ({{ $page->author_email }})</p>
     <p><strong>{{ __('locallang.teaser') }}:</strong> {{ $page->teaser }}</p>
     <p><strong>{{ __('locallang.bodytext') }}:</strong><br> {!! $page->bodytext !!}</p>

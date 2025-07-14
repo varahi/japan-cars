@@ -29,7 +29,7 @@
         @foreach($news as $item)
             <tr @if($item->is_hidden) style="background-color: #dadada;" @endif>
             <td>{{ $item->id }}</td>
-            <td>{{ $item->datetime->format('d.m.Y H:i') }}</td>
+            <td>{{ $item->datetime->format(config('app.datetime_format')) }}</td>
             <td>{{ $item->title }}</td>
             <td>{{ $item->author }}</td>
             <td>{{ $item->is_hidden }}</td>

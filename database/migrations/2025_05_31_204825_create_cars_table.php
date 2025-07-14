@@ -22,7 +22,8 @@ return new class () extends Migration {
             $table->date('purchase_date')->nullable();
             $table->string('auction')->nullable();
             $table->string('lot_number')->nullable();
-            $table->decimal('price', 10, 2)->nullable(); // Стоимость
+            $table->string('price')->nullable();
+            //$table->decimal('price', 10, 2)->nullable(); // Стоимость
             $table->date('loading_date')->nullable(); // Т/х дата погрузки
             $table->date('unloading_date')->nullable(); // Т/х дата выгрузки
             $table->string('broker')->nullable();

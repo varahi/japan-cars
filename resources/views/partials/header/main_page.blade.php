@@ -9,6 +9,7 @@
                 <div class="head_center">
                     <div class="head_info">
 {{--                        @include('partials.header.city_select')--}}
+                        <div style="width: 200px;"></div>
                         @include('partials.content.socials')
                         <div class="currencies">
                             <a id="_currencies" href="https://www.vl.ru/dengi/" target="_blank">Курсы валют</a>
