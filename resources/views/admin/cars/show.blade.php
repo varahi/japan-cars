@@ -19,15 +19,15 @@
     @endif
 
     @if(isset($car->purchase_date))
-        <p><strong>{{ __('locallang.purchase_date') }}:</strong> {{ $car->purchase_date->format('d.m.Y H:i') }}</p>
+        <p><strong>{{ __('locallang.purchase_date') }}:</strong> {{ $car->purchase_date->format(config('app.date_format')) }}</p>
     @endif
 
     @if(isset($car->loading_date))
-        <p><strong>{{ __('locallang.loading_date') }}:</strong> {{ $car->loading_date->format('d.m.Y H:i') }}</p>
+        <p><strong>{{ __('locallang.loading_date') }}:</strong> {{ $car->loading_date->format(config('app.date_format')) }}</p>
     @endif
 
     @if(isset($car->unloading_date))
-        <p><strong>{{ __('locallang.unloading_date') }}:</strong> {{ $car->unloading_date->format('d.m.Y H:i') }}</p>
+        <p><strong>{{ __('locallang.unloading_date') }}:</strong> {{ $car->unloading_date->format(config('app.date_format')) }}</p>
     @endif
 
     @if ($car->auction)
@@ -39,7 +39,11 @@
     @endif
 
     @if ($car->price)
-        <p><strong>{{ __('locallang.price') }}:</strong> {{ $car->price }}</p>
+        <p><strong>{{ __('locallang.price') }}:</strong> {{ number_format($car->price, 0, '.', ' ') }} </p>
+    @endif
+
+    @if ($car->price)
+        <p><strong>{{ __('locallang.currency') }}:</strong> {{ $car->price_currency }}</p>
     @endif
 
     @if ($car->transport_type)

@@ -13,7 +13,7 @@
         <div class="item">
             <h4>{{ __('locallang.shipping_cost')  }}</h4>
             @if ($booking->shipping_cost)
-                <span>{{ $booking->shipping_cost }} руб.</span>
+                <span>{{ number_format($booking->shipping_cost, 0, '.', ' ') }}  руб.</span>
             @else
                 <span>Не указано</span>
             @endif

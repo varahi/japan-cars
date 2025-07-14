@@ -32,14 +32,20 @@
 </div>
 
 <div class="form-group">
-    <label for="price">{{ __('locallang.price')  }}</label>
+    <label for="price">{{ __('locallang.price') }}</label>
     <input type="text" id="price" name="price" class="form-control"
            value="{{ old('price', optional($model)->price) }}"
-           placeholder="{{ __('locallang.enter_price')  }}" step="0.01">
+           placeholder="{{ __('locallang.enter_price') }}" step="1">
     @error('price')
     <span class="text-danger">{{ $message }}</span>
     @enderror
 </div>
+
+
+{{--<div class="form-group">--}}
+{{--    <label for="price">{{ __('locallang.price')  }}</label>--}}
+{{--    <input type="text" name="price" id="price" value="{{ old('price', $car->price ?? '') }}" class="form-control">--}}
+{{--</div>--}}
 
 <div class="form-group">
     <label for="price_currency">{{ __('locallang.currency') }}</label>

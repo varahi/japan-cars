@@ -10,7 +10,7 @@
 {{--                        {{ $stage->title }}--}}
                         <span class="stage-title"> ID {{ $stage->id }} -
                             {{ optional($stageLists->firstWhere('id', $stage->stage_list_id))->title ?? __('locallang.select') }} -
-                            {{ isset($stage->date)  ? \Carbon\Carbon::parse($stage->date)->format('d.m.Y H:i') : '' }}
+                            {{ isset($stage->date)  ? \Carbon\Carbon::parse($stage->date)->format(config('app.date_format')) : '' }}
                         </span>
                     </button>
                 </h2>
