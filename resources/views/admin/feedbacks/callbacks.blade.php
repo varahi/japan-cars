@@ -27,7 +27,7 @@
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->name }}</td>
                 <td>{{ $item->phone }}</td>
-                <td>{{ $item->created_at }}</td>
+                <td>{{ $item->created_at->format(config('app.datetime_format')) }}</td>
                 <td>
                     <form action="{{ route('admin.feedbacks.destroy', $item) }}" method="POST" style="display:inline-block"
                           onsubmit="confirmDelete(this);">

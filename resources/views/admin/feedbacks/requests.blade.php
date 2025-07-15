@@ -33,7 +33,7 @@
                 <td>{{ $item->email }}</td>
                 <td>{{ $item->city }}</td>
                 <td>{{ $item->message }}</td>
-                <td>{{ $item->created_at }}</td>
+                <td>{{ $item->created_at->format(config('app.datetime_format')) }}</td>
                 <td>
                     <form action="{{ route('admin.feedbacks.destroy', $item) }}" method="POST" style="display:inline-block"
                           onsubmit="confirmDelete(this);">

@@ -53,10 +53,10 @@ class TicketController extends Controller
 
         if ($request->has('close_ticket')) {
             $ticket->status = 1;
-            $response->answer = 'Тикет закрыт администратором ' . Auth::user()->name;
+            $response->answer = 'Претензия закрыта администратором ' . Auth::user()->name;
         } elseif ($request->has('open_ticket')) {
             $ticket->status = 0;
-            $response->answer = 'Тикет открыт администратором ' . Auth::user()->name;
+            $response->answer = 'Претензия открыта администратором ' . Auth::user()->name;
         }
 
         $response->save();
