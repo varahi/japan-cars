@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use App\Notifications\CustomVerifyEmail;
+use App\Mail\VerifyEmail;
 use App\Traits\StandardFields;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -92,6 +93,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function sendEmailVerificationNotification()
     {
-        $this->notify(new CustomVerifyEmail());
+        //$this->notify(new CustomVerifyEmail());
+        Mail::to($this->email)->send(new VerifyEmail($this));
     }
 }

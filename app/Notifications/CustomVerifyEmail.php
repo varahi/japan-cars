@@ -6,7 +6,6 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 
 class CustomVerifyEmail extends VerifyEmail
@@ -25,24 +24,6 @@ class CustomVerifyEmail extends VerifyEmail
                 'user' => $notifiable,
             ]);
     }
-
-//    public function toMail($notifiable)
-//    {
-//        $verificationUrl = $this->verificationUrl($notifiable);
-//
-//        $data = [
-//            'verificationUrl' => $verificationUrl,
-//            'user' => $notifiable,
-//        ];
-//
-//        Mail::send('emails.verify', $data, function ($message) use ($notifiable) {
-//            $message->to($notifiable->email)
-//                ->subject('Пожалуйста, подтвердите ваш адрес электронной почты');
-//        });
-//
-//        //return $this; // Возвратите $this, если нужно для вызова цепочки
-//        return redirect()->route('profile.profile')->with('success', __('messages.check_email'));
-//    }
 
     protected function verificationUrl($notifiable)
     {
