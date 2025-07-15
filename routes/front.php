@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Form\ContactController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\MailCheckController;
 use App\Http\Controllers\Site\CityController;
 use App\Http\Controllers\Site\FaqController;
 use App\Http\Controllers\Site\NewsController;
@@ -71,3 +72,5 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed', 'set.city']], 
 });
 
 Route::post('/set-city', [CityController::class, 'setCity']);
+Route::get('/mail-check', [MailCheckController::class, 'index']);
+Route::post('/mail-check', [MailCheckController::class, 'check'])->name('mail.check');
