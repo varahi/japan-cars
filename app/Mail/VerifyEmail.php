@@ -27,7 +27,7 @@ class VerifyEmail extends Mailable
     public function __construct($user)
     {
         $this->user = $user;
-        $this->fromEmail = $user->email ?: env('MAIL_FROM_ADDRESS');
+        $this->fromEmail = config('mail.mail_from_address') ?: env('MAIL_FROM_ADDRESS');
         $this->verificationUrl = URL::temporarySignedRoute(
             'verification.verify',
             now()->addMinutes(60),
