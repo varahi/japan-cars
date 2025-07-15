@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\Form\ContactController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\MailCheckController;
@@ -74,3 +75,6 @@ Route::group(['middleware' => ['auth', 'user', 'email.confirmed', 'set.city']], 
 Route::post('/set-city', [CityController::class, 'setCity']);
 Route::get('/mail-check', [MailCheckController::class, 'index']);
 Route::post('/mail-check', [MailCheckController::class, 'check'])->name('mail.check');
+Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+    ->middleware(['signed'])
+    ->name('verification.verify');
