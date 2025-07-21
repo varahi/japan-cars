@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Form;
 use App\Http\Controllers\Controller;
 use App\Mail\FeedbackFormMail;
 use App\Models\Feedback;
+use App\Services\FormSettings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -27,13 +28,7 @@ class FeedbackCallController extends Controller
         ]);
 
         $feedback = Feedback::create(array_merge($request->only('name', 'phone'), ['appeal_type' => $callbackTypeId]));
-
-        if (env('MAIL_TO_ADDRESS') !== null) {
-            $mailToAddress = env('MAIL_TO_ADDRESS');
-        } else {
-            $mailToAddress = config('mail.mail_to_address');
-        }
-
+        $mailToAddress = FormSettings::getEmailForForm('feedback_form');
         Mail::to($mailToAddress)->send(new FeedbackFormMail(
             $feedback,
             'Новое обращение из формы заказа звонка',

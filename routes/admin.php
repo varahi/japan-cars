@@ -20,20 +20,23 @@ use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\StageImageController;
+use App\Http\Controllers\Admin\FormEmailSettingsController;
+
+// Site email configuration
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/form-emails', [FormEmailSettingsController::class, 'index'])->name('form-emails.index');
+    Route::post('/form-emails', [FormEmailSettingsController::class, 'update'])->name('form-emails.update');
+});
 
 // Admin LTE
 Route::get('/admin/dashboard', [DashboardController::class, 'index'])
     ->name('admin.dashboard')
     ->middleware('admin');
 
-// Admins list
-Route::get('admin/admins', [UserController::class, 'admins'])
-    ->name('admin.users.admins')
-    ->middleware('admin');
-
 // Users list
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class);
+    Route::get('admins', [UserController::class, 'admins'])->name('admin.users.admins');
 });
 
 // Profile

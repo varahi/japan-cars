@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Form;
 use App\Http\Controllers\Controller;
 use App\Mail\FeedbackFormMail;
 use App\Models\Feedback;
+use App\Services\FormSettings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -35,12 +36,7 @@ class RequestTransportationController extends Controller
             ['appeal_type' => $typeId]
         ));
 
-        if (env('MAIL_TO_ADDRESS') !== null) {
-            $mailToAddress = env('MAIL_TO_ADDRESS');
-        } else {
-            $mailToAddress = config('mail.mail_to_address');
-        }
-
+        $mailToAddress = FormSettings::getEmailForForm('request_transportation_form');
         Mail::to($mailToAddress)->send(new FeedbackFormMail(
             $feedback,
             'Новый запрос на транспортировку авто',

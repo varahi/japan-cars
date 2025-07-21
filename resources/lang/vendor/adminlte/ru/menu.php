@@ -42,5 +42,7 @@ return [
     'open_tickets' => 'Открытые претензии',
     'closed_tickets' => 'Закрытые претензии',
     'answers' => 'Ответы',
-    'transportation_requests' => 'Заявки на транспортировку'
+    'transportation_requests' => 'Заявки на транспортировку',
+    'site_configuration' => 'КОНФИГУРАЦИЯ САЙТА',
+    'form_emails' => 'Конфигурация форм',
 ];

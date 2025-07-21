@@ -317,15 +317,23 @@ return [
         ],
 
         // Sidebar items:
-        [
-            'type' => 'sidebar-menu-search',
-            'text' => 'search',
-        ],
+//        [
+//            'type' => 'sidebar-menu-search',
+//            'text' => 'search',
+//        ],
 //        [
 //            'text' => 'blog',
 //            'url' => 'admin/blog',
 //            'can' => 'manage-blog',
 //        ],
+        ['header' => 'site_configuration'],
+        [
+            'text' => 'form_emails',
+            'url' => 'admin/form-emails',
+            'icon' => 'fas fa-mail-bulk',
+            //'label' => 4,
+            //'label_color' => 'success',
+        ],
         ['header' => 'site_content'],
         [
             'text' => 'pages',

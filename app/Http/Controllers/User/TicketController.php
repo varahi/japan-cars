@@ -8,6 +8,7 @@ use App\Mail\AnswerToAdminFormMail;
 use App\Mail\TicketFormMail;
 use App\Models\Answer;
 use App\Models\Ticket;
+use App\Services\FormSettings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
@@ -57,7 +58,8 @@ class TicketController extends Controller
         ]);
 
         // Send email to admin
-        Mail::to(env('MAIL_TO_ADDRESS'))->send(new TicketFormMail($ticket, $user));
+        $mailToAddress = FormSettings::getEmailForForm('admin_ticket_email');
+        Mail::to($mailToAddress)->send(new TicketFormMail($ticket, $user));
 
         return redirect()->route('user.tickets.index')->with('success', __('messages.ticket_created'));
     }
