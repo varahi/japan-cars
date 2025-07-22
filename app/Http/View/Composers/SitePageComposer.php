@@ -7,6 +7,7 @@ use App\Services\CurrencyService;
 use App\Services\StandardSortingService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Services\SiteSettings;
 
 class SitePageComposer
 {
@@ -34,8 +35,12 @@ class SitePageComposer
 
         // Get exchangeRates
         //$exchangeRates = $this->currencyService->getExchangeRates();
+        //$view->with('site_pages', $sitePages);
 
-        $view->with('site_pages', $sitePages);
-        //$view->with('exchangeRates', $exchangeRates);
+        $view->with([
+            'whatsappLink' => SiteSettings::getWhatsAppLink(),
+            'site_pages' => $sitePages,
+            //'exchangeRates' => $exchangeRates
+        ]);
     }
 }

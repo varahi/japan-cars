@@ -21,6 +21,12 @@ use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\StageImageController;
 use App\Http\Controllers\Admin\FormEmailSettingsController;
+use App\Http\Controllers\Admin\SocialSettingsController;
+
+// Admin LTE
+Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+    ->name('admin.dashboard')
+    ->middleware('admin');
 
 // Site email configuration
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
@@ -28,10 +34,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/form-emails', [FormEmailSettingsController::class, 'update'])->name('form-emails.update');
 });
 
-// Admin LTE
-Route::get('/admin/dashboard', [DashboardController::class, 'index'])
-    ->name('admin.dashboard')
-    ->middleware('admin');
+// Site WhatsApp configuration
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+    Route::get('/whatsapp', [SocialSettingsController::class, 'editWhatsApp'])->name('settings.whatsapp.edit');
+    Route::post('/whatsapp', [SocialSettingsController::class, 'updateWhatsApp'])->name('settings.whatsapp.update');
+});
 
 // Users list
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {

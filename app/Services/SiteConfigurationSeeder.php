@@ -15,5 +15,6 @@ class SiteConfigurationSeeder extends Seeder
         FormSettings::setEmailsForForm('request_transportation_form', $defaultEmail);
         FormSettings::setEmailsForForm('feedback_form', $defaultEmail);
         FormSettings::setEmailsForForm('admin_ticket_email', $defaultEmail);
+        SiteSettings::setWhatsAppLink(env('WHATSAPP_LINK', '#'));
     }
 }

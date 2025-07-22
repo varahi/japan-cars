@@ -331,8 +331,11 @@ return [
             'text' => 'form_emails',
             'url' => 'admin/form-emails',
             'icon' => 'fas fa-mail-bulk',
-            //'label' => 4,
-            //'label_color' => 'success',
+        ],
+        [
+            'text' => 'whatsapp',
+            'url' => 'admin/whatsapp',
+            'icon' => 'fab fa-whatsapp',
         ],
         ['header' => 'site_content'],
         [

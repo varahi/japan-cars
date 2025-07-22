@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SiteConfiguration extends Model
 {
-    protected $fillable = ['form_name', 'emails'];
+    protected $fillable = ['form_name', 'emails', 'whatsapp_link'];
 
     public static function getEmailsForForm($formName, $default = null)
     {
@@ -38,5 +38,19 @@ class SiteConfiguration extends Model
         return self::all()->mapWithKeys(function ($item) {
             return [$item->form_name => $item->emails];
         });
+    }
+
+    public static function getWhatsAppLink($default = null)
+    {
+        $config = self::where('form_name', 'whatsapp_settings')->first();
+        return $config ? $config->whatsapp_link : $default;
+    }
+
+    public static function setWhatsAppLink($link)
+    {
+        self::updateOrCreate(
+            ['form_name' => 'whatsapp_settings'],
+            ['whatsapp_link' => $link]
+        );
     }
 }

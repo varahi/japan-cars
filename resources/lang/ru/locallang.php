@@ -175,5 +175,6 @@ return [
     'add_image' => 'Добавить изображение',
     'ship' => 'Теплоход',
     'currency' => 'Валюта',
-    'form_emails' => 'Конфигурация для форм'
+    'form_emails' => 'Конфигурация для форм',
+    'whatsapp' => 'WhatsApp',
 ];
