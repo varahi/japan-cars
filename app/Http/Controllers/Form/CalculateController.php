@@ -35,13 +35,14 @@ class CalculateController extends Controller
             ['appeal_type' => $calculateTypeId]
         ));
 
-        $mailToAddress = FormSettings::getEmailForForm('calculate_form');
-        Mail::to($mailToAddress)->send(new FeedbackFormMail(
-            $feedback,
-            'Новое обращение на расчет стоимости авто',
-            'emails.calculate_form'
-        ));
-
+        $mailToAddresses = FormSettings::getEmailsForForm('calculate_form');
+        foreach ($mailToAddresses as $email) {
+            Mail::to($email)->send(new FeedbackFormMail(
+                $feedback,
+                'Новое обращение на расчет стоимости авто',
+                'emails.calculate_form'
+            ));
+        }
         return redirect($previousUrl)->with('success', __('messages.message_sent'));
     }
 

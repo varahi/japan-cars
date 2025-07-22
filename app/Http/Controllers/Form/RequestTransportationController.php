@@ -36,13 +36,14 @@ class RequestTransportationController extends Controller
             ['appeal_type' => $typeId]
         ));
 
-        $mailToAddress = FormSettings::getEmailForForm('request_transportation_form');
-        Mail::to($mailToAddress)->send(new FeedbackFormMail(
-            $feedback,
-            'Новый запрос на транспортировку авто',
-            'emails.request_transportation_form'
-        ));
-
+        $mailToAddresses = FormSettings::getEmailsForForm('request_transportation_form');
+        foreach ($mailToAddresses as $email) {
+            Mail::to($email)->send(new FeedbackFormMail(
+                $feedback,
+                'Новый запрос на транспортировку авто',
+                'emails.request_transportation_form'
+            ));
+        }
         return redirect($previousUrl)->with('success', __('messages.message_sent'));
 
     }

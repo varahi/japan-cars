@@ -22,7 +22,7 @@
             <thead>
             <tr>
                 <th>Форма</th>
-                <th>Email получателя</th>
+                <th>Email получателей (через запятую)</th>
             </tr>
             </thead>
             <tbody>
@@ -30,9 +30,10 @@
                 <tr>
                     <td>{{ $formTitle }}</td>
                     <td>
-                        <input type="email" class="form-control"
-                               name="emails[{{ $formName }}]"
-                               value="{{ $emails[$formName] ?? '' }}">
+                    <textarea class="form-control"
+                              name="emails[{{ $formName }}]"
+                              rows="2">{{ $emails[$formName] ?? '' }}</textarea>
+                        <small class="text-muted">Укажите email через запятую</small>
                     </td>
                 </tr>
             @endforeach
@@ -41,4 +42,22 @@
 
         <button type="submit" class="btn btn-primary">Сохранить</button>
     </form>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const emailFields = document.querySelectorAll('textarea[name^="emails["]');
+
+            for (let field of emailFields) {
+                const emails = field.value.split(',').map(email => email.trim());
+
+                for (let email of emails) {
+                    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        alert(`Неверный email адрес: ${email}`);
+                        e.preventDefault();
+                        return;
+                    }
+                }
+            }
+        });
+    </script>
 @endsection

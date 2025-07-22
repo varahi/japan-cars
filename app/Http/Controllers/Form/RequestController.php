@@ -35,12 +35,14 @@ class RequestController extends Controller
             ['appeal_type' => $typeId]
         ));
 
-        $mailToAddress = FormSettings::getEmailForForm('request_form');
-        Mail::to($mailToAddress)->send(new FeedbackFormMail(
-            $feedback,
-            'Новое обращение на заявку авто',
-            'emails.request_form'
-        ));
+        $mailToAddresses = FormSettings::getEmailsForForm('request_form');
+        foreach ($mailToAddresses as $email) {
+            Mail::to($email)->send(new FeedbackFormMail(
+                $feedback,
+                'Новое обращение на заявку авто',
+                'emails.request_form'
+            ));
+        }
 
         return redirect($previousUrl)->with('success', __('messages.message_sent'));
     }
