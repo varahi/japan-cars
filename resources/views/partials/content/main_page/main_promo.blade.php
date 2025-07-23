@@ -10,7 +10,7 @@
                         <div class="promo_btn"><button id="calculate">Расчитать стоимость</button></div>
                         <div class="promo_wa">
                             <span>Можем начать с переписки в WhatsApp, это удобно и быстро</span>
-                            <a href="https://api.whatsapp.com/send/?phone=79841995233&text&type=phone_number&app_absent=0"><i></i>Написать в WhatsApp</a>
+                            <a href="{{ $whatsappLink }}" target="_blank"><i></i>Написать в WhatsApp</a>
                         </div>
                     </div>
                     <div class="image">

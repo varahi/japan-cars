@@ -45,4 +45,5 @@ return [
     'transportation_requests' => 'Заявки на транспортировку',
     'site_configuration' => 'КОНФИГУРАЦИЯ САЙТА',
     'form_emails' => 'Конфигурация форм',
+    'whatsapp' => 'WhatsApp',
 ];

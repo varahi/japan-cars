@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('site_configurations', function (Blueprint $table) {
             $table->id();
             $table->string('form_name')->unique(); // Имя формы/контроллера
-            $table->string('email')->nullable();   // Email для этой формы
+            $table->string('emails')->nullable();   // Поле для хранения нескольких email (через запятую)
+            $table->string('whatsapp_link')->nullable()->after('emails');
             $table->timestamps();
         });
     }

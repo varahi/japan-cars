@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\FormSettings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class FormEmailSettingsController extends Controller
 {
@@ -27,11 +28,23 @@ class FormEmailSettingsController extends Controller
     {
         $validated = $request->validate([
             'emails' => 'required|array',
-            'emails.*' => 'email'
+            'emails.*' => 'required|string' // Валидация каждого поля как строки
         ]);
 
-        foreach ($validated['emails'] as $formName => $email) {
-            FormSettings::setEmailForForm($formName, $email);
+        foreach ($validated['emails'] as $formName => $emailsString) {
+            // Разбиваем строку на массив email, очищаем от пробелов
+            $emailsArray = array_map('trim', explode(',', $emailsString));
+
+            // Дополнительная валидация каждого email
+            $validator = Validator::make(['emails' => $emailsArray], [
+                'emails.*' => 'email'
+            ]);
+
+            if ($validator->fails()) {
+                return back()->withErrors($validator)->withInput();
+            }
+
+            FormSettings::setEmailsForForm($formName, $emailsArray);
         }
 
         return back()->with('success', 'Настройки email успешно обновлены');

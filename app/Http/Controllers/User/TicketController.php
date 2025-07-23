@@ -58,9 +58,10 @@ class TicketController extends Controller
         ]);
 
         // Send email to admin
-        $mailToAddress = FormSettings::getEmailForForm('admin_ticket_email');
-        Mail::to($mailToAddress)->send(new TicketFormMail($ticket, $user));
-
+        $mailToAddresses = FormSettings::getEmailsForForm('admin_ticket_email');
+        foreach ($mailToAddresses as $email) {
+            Mail::to($email)->send(new TicketFormMail($ticket, $user));
+        }
         return redirect()->route('user.tickets.index')->with('success', __('messages.ticket_created'));
     }
 

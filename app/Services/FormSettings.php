@@ -2,23 +2,22 @@
 
 namespace App\Services;
 
+use App\Models\SiteConfiguration;
+
 class FormSettings
 {
-    public static function getEmailForForm($formName)
+    public static function getEmailsForForm($formName)
     {
-        return \App\Models\SiteConfiguration::getEmailForForm(
-            $formName,
-            env('MAIL_TO_ADDRESS', config('mail.mail_to_address'))
-        );
+        return SiteConfiguration::getEmailsForForm($formName);
     }
 
-    public static function setEmailForForm($formName, $email)
+    public static function setEmailsForForm($formName, $emails)
     {
-        \App\Models\SiteConfiguration::setEmailForForm($formName, $email);
+        SiteConfiguration::setEmailsForForm($formName, $emails);
     }
 
     public static function getAllFormEmails()
     {
-        return \App\Models\SiteConfiguration::getAllForms();
+        return SiteConfiguration::getAllForms();
     }
 }
