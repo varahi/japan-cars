@@ -21,5 +21,6 @@
 {{--@include('partials.forms.currencies_modal')--}}
 @include('layouts.calculate_auto')
 @include('layouts.page_scripts')
+@include('layouts.metrika')
 </body>
 </html>
