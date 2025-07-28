@@ -33,7 +33,8 @@ Route::middleware(['set.city'])->group(function () {
 Route::post('/feedback-form', [\App\Http\Controllers\Form\FeedbackCallController::class, 'store'])->name('feedback_form.store');
 
 //Route::get('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'create'])->name('calculate_form.create');
-Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'store'])->name('calculate_form.store');
+//Route::post('/calculate-form', [\App\Http\Controllers\Form\CalculateController::class, 'store'])->name('calculate_form.store'); // Temporarily turned off
+Route::post('/simple-calculate-form', [\App\Http\Controllers\Form\SimpleCalculateController::class, 'store'])->name('simple_calculate_form.store');
 
 //Route::get('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'create'])->name('request_form.create');
 Route::post('/request-form', [\App\Http\Controllers\Form\RequestController::class, 'store'])->name('request_form.store');
