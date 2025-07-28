@@ -19,11 +19,12 @@
 @include('partials.forms.backcall_modal')
 @include('partials.forms.request_modal')
 @include('partials.forms.request_transportation_modal')
-@include('partials.forms.calculate_modal')
-@include('partials.forms.calculate_modal_footer')
-{{--@include('partials.forms.currencies_modal')--}}
 @include('layouts.calculate_auto')
 @include('layouts.page_scripts')
 @include('layouts.metrika')
 </body>
 </html>
+
+{{--@include('partials.forms.calculate_modal')
+@include('partials.forms.calculate_modal_footer')
+@include('partials.forms.currencies_modal')--}}

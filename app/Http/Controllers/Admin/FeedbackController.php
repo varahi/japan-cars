@@ -29,7 +29,7 @@ class FeedbackController extends Controller
             ->orderBy('id', 'desc')
             ->paginate(self::PAGINATION);
 
-        return view('admin.feedbacks.calculates', compact('feedbacks'));
+        return view('admin.feedbacks.calculates_simple', compact('feedbacks'));
     }
 
     public function requestIndex()
