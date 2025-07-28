@@ -5,9 +5,9 @@
                 <div class="promo_block">
                     <div class="info">
                         <h3>Хотите заказать автомобиль?</h3>
-                        <form id="main_form_calculate" action="{{ route('simple_calculate_form.store') }}" method="POST">
+                        <form id="{{ $form_id  }}" class="main_form_calculate" action="{{ route('simple_calculate_form.store') }}" method="POST">
                             @csrf
-                            <div id="form_fields">
+                            <div id="{{ $form_fields }}" class="form_fields">
                                 <input type="text" name="name" placeholder="Имя *" required>
                                 <input type="text" name="phone" class="phone-input" placeholder="Телефон *" required>
                                 <textarea type="text" name="message" placeholder="Укажите марку, модель, год и другие пожелания"></textarea>
@@ -16,8 +16,8 @@
                                 </span>
                                 <div class="promo_btn"><button id="calculate" type="submit">Расчитать стоимость</button></div>
                             </div>
-                            <div id="success_message" style="display: none;">
-                                <h4>Ваше сообщение отправлено</h4>
+                            <div id="{{ $success_message }}" style="display: none;">
+                                <h4>Ваша заявка на расчет успешно отправлена!<br> В ближайшее время с вами свяжется менеджер</h4>
                             </div>
                         </form>
                     </div>
@@ -31,7 +31,7 @@
 </section>
 
 <script>
-    document.getElementById('main_form_calculate').addEventListener('submit', function(e) {
+    document.getElementById('{{ $form_id }}').addEventListener('submit', function(e) {
         e.preventDefault();
 
         var form = this;
@@ -59,8 +59,8 @@
             .then(data => {
                 if (data.success) {
                     // Скрываем поля формы и показываем сообщение об успехе
-                    document.getElementById('form_fields').style.display = 'none';
-                    document.getElementById('success_message').style.display = 'block';
+                    document.getElementById('{{ $form_fields }}').style.display = 'none';
+                    document.getElementById('{{ $success_message }}').style.display = 'block';
                 } else {
                     alert('Произошла ошибка при отправке формы');
                     submitButton.disabled = false;
