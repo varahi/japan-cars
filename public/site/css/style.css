@@ -3071,7 +3071,7 @@ background: url(../img/arrow_right.svg);
     }
 }
 
-#main_form_calculate {
+#main_form_calculate #form_fields {
 display: flex;
 flex-wrap: wrap;
 gap: 20px;
@@ -3094,11 +3094,11 @@ margin-top: 30px;
 	border: 0;
 }
 
-#main_form_calculate {
-	
+#main_form_calculate #success_message {
+	margin-top: 30px;
 }
 
-#main_form_calculate {
+#main_form_calculate #success_message h4 {
 	
 }
 
@@ -3396,7 +3396,7 @@ font-size: 23px;
 }
 
 .promo_block {
-  background: #333333;
+  background: #ca8d57;
   padding: 20px;
   border-radius: 20px;
   display: flex;
@@ -3441,6 +3441,7 @@ font-size: 23px;
 
 .promo_block .info .promo_btn {
 	text-align: center;
+	width: 100%;
 }
 
 .promo_block .info .promo_btn a {
@@ -4267,6 +4268,21 @@ display: flex;
   height: 50px;
 }
 
+#main_form_calculate input {
+	width: 100%;
+}
+
+#main_form_calculate textarea {
+	font-size: 14px;
+}
+
+#main_form_calculate span {
+  font-size: 14px;
+  text-transform: none;
+  margin: 0;
+  line-height: 18px;
+}
+
 }
 
 @media (max-width: 320px){
@@ -4305,3 +4321,4 @@ textarea.modal-form-text {
     padding: 10px;
     margin: 15px 0;
 }
+
