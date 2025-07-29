@@ -11,10 +11,10 @@
                                 <input type="text" name="name" placeholder="Имя *" required>
                                 <input type="text" name="phone" class="phone-input" placeholder="Телефон *" required>
                                 <textarea type="text" name="message" placeholder="Укажите марку, модель, год и другие пожелания"></textarea>
-                                <span>Нажимая кнопку "Расчитать стоимость", я соглашаюсь с условиями
+                                <span>Нажимая кнопку "Рассчитать стоимость", я соглашаюсь с условиями
                                     <a href="{{ route('pages.show', 'obrabotka-personalnyh-dannyh') }}" target="_blank">обработки персональных данных</a>
                                 </span>
-                                <div class="promo_btn"><button id="calculate" type="submit">Расчитать стоимость</button></div>
+                                <div class="promo_btn"><button id="calculate" type="submit">Рассчитать стоимость</button></div>
                             </div>
                             <div id="{{ $success_message }}" style="display: none;">
                                 <h4>Ваша заявка на расчет успешно отправлена!<br> В ближайшее время с вами свяжется менеджер</h4>
@@ -64,14 +64,14 @@
                 } else {
                     alert('Произошла ошибка при отправке формы');
                     submitButton.disabled = false;
-                    submitButton.textContent = 'Расчитать стоимость';
+                    submitButton.textContent = 'Рассчитать стоимость';
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
                 alert('Произошла ошибка при отправке формы');
                 submitButton.disabled = false;
-                submitButton.textContent = 'Расчитать стоимость';
+                submitButton.textContent = 'Рассчитать стоимость';
             });
     });
 </script>
