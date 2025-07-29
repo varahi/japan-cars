@@ -4,7 +4,7 @@
             <div class="col-md-12">
                 <div class="promo_block">
                     <div class="info">
-                        <h3>Хотите заказать автомобиль?</h3>
+                        <h3>Закажите расчет автомобиля</h3>
                         <form id="{{ $form_id  }}" class="main_form_calculate" action="{{ route('simple_calculate_form.store') }}" method="POST">
                             @csrf
                             <div id="{{ $form_fields }}" class="form_fields">
