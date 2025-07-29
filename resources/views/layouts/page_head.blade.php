@@ -6,6 +6,7 @@
     <meta name="description" content="{{ $page->seo->seo_description ?? $seoDescription ?? ''}}">
     <meta property="og:title" content="{{ $page->seo->seo_title ?? $seoTitle ?? env('SEO_TITLE')}}" />
     <meta name="og:description" content="{{ $page->seo->seo_description ?? $seoDescription ?? ''}}">
+    @include('layouts.favicon')
     @if(isset($seoImage))
     @if($seoImage)
         <meta property="og:image" content="{{ $seoImage }}">
