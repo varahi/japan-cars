@@ -87,13 +87,21 @@ class BookingService
 
                 if (isset($isNew[$stageKey]) && $isNew[$stageKey] == '1') { // Check if stage a new
                     // Creation a new stage
+                    date_default_timezone_set(env('APP_TIMEZONE'));
+                    if (isset($_POST['new_stage_dates'][$index])) {
+                        $date = Carbon::createFromFormat('d.m.Y H:i', $_POST['new_stage_dates'][$index])->format('Y-m-d H:i:s'); // Используем дату из 'new_stage_dates', если она доступна
+                    } else {
+                        $date = Carbon::now()->format('Y-m-d H:i:s'); // Если новой даты нет, установим текущую дату и время
+                    }
+
                     $stage = $booking->stages()->create([
                         'stage_list_id' => $stageListId,
                         'departure_city_id' => $newStageDepartureCitiesIds[$index] ?? null,
                         'arrival_city_id' => $newStageArrivalCitiesIds[$index] ?? null,
                         'intermediate_city_id' => $newStageIntermediateCitiesIds[$index] ?? null,
                         //'date' => isset($newStageImages[$index]) ? $newStageDates[$index] : null,
-                        'date' => isset($stageDates[$key]) ? Carbon::createFromFormat('d.m.Y H:i', $stageDates[$key])->format('Y-m-d H:i:s') : null,
+                        //'date' => isset($stageDates[$index]) ? Carbon::createFromFormat('d.m.Y H:i', $stageDates[$index])->format('Y-m-d H:i:s') : Carbon::now()->format('Y-m-d H:i:s'),
+                        'date' => $date,
                     ]);
 
                     // Image processing
