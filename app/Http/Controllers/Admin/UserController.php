@@ -96,7 +96,10 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $roles = Role::all();
-        return view('admin.users.edit', compact('user', 'roles'));
+        $userRole = $user->roles()->first();
+        $userRole = $userRole->name;
+
+        return view('admin.users.edit', compact('user', 'roles', 'userRole'));
     }
 
     /**
@@ -140,6 +143,10 @@ class UserController extends Controller
             }
         }
 
+        if (!empty($request->password)) {
+            $user->password = bcrypt($request->password); // Hash new pass
+        }
+
         $user->syncRoles($request->roles); // update user roles
         $user->update($validated);
 
@@ -175,6 +182,7 @@ class UserController extends Controller
             [
                 'roles' => 'required|array', // Make sure the roles come as an array
                 'roles.*' => 'exists:roles,name', // Checking for the existence of a role
+                'password' => 'nullable|string|min:8|confirmed',
             ]
         ));
     }

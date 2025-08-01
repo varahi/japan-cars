@@ -9,16 +9,33 @@
     <input type="email" id="email" value="{{ $user->email }}" class="form-control" readonly>
 </div>
 
+
+@if ($userRole == 'admin')
+<div class="form-group">
+    <label for="password">{{ __('locallang.new_password') }}</label>
+    <input type="password" class="form-control" id="password" name="password">
+    <small class="form-text text-muted">{{ __('locallang.leave_blank') }}</small>
+</div>
+
+<div class="form-group">
+    <label for="password_confirmation">{{ __('locallang.confirm_new_password') }}</label>
+    <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
+</div>
+@endif
+
 <div class="form-group">
     <label for="phone">{{ __('locallang.phone') }}</label>
     <input type="tel" id="phone" name="phone" value="{{ $user->phone }}" class="form-control">
 </div>
 
+@if ($userRole == 'user')
 <div class="form-group">
     <label for="deposit">{{ __('locallang.deposit') }}</label>
     <input type="tel" id="deposit" name="deposit" value="{{ $user->deposit }}" class="form-control">
 </div>
+@endif
 
+@if ($userRole == 'user')
 <div class="form-group">
     <label for="agreement">{{ __('locallang.agreement') }}</label>
     <input type="file" name="agreement" class="form-control">
@@ -31,7 +48,9 @@
         <input type="checkbox" name="delete_agreement" id="delete_agreement" value="1">
     </div>
 @endif
+@endif
 
+@if ($userRole == 'user')
 <div class="form-group">
     <label for="receipt">{{ __('locallang.receipt') }}</label>
     <input type="file" name="receipt" class="form-control">
@@ -44,7 +63,7 @@
         <input type="checkbox" name="delete_receipt" id="delete_receipt" value="1">
     </div>
 @endif
-
+@endif
 
 
 {{--<div class="form-group">--}}
