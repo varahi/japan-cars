@@ -10,7 +10,6 @@
 </div>
 
 
-@if ($userRole == 'admin')
 <div class="form-group">
     <label for="password">{{ __('locallang.new_password') }}</label>
     <input type="password" class="form-control" id="password" name="password">
@@ -21,7 +20,6 @@
     <label for="password_confirmation">{{ __('locallang.confirm_new_password') }}</label>
     <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
 </div>
-@endif
 
 <div class="form-group">
     <label for="phone">{{ __('locallang.phone') }}</label>

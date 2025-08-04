@@ -37,21 +37,22 @@
                             </select>
                         </div>
 
-                        <!-- <div class="form-group">
-                            <label for="date">{{ __('locallang.date')  }}</label>
-                            <input type="date" name="new_stage_dates[]" value="{{ old('new_stage_dates', $stage?->date ?? now()->format('Y-m-d')) }}" class="form-control" style="max-width: 200px;">
-                                @error('date') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div> -->
-
                         <div class="form-group">
                             <label for="date">{{ __('locallang.date')  }}</label>
+                            <input type="date" name="new_stage_dates[]" value="{{ old('new_stage_dates', now()->format('Y-m-d')) }}" class="form-control" style="max-width: 200px;">
+                                @error('date') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+
+                  <!--  <div class="form-group">
+                        <label for="date">{{ __('locallang.date')  }}</label>
                             <input id="datepicker" type="text" name="new_stage_dates[]"
                                 placeholder="дд.мм.гггг чч:мм"
                                 value="{{ old('new_stage_dates', $stage?->date ?? now()->format(config('app.datetime_format'))) }}"
                                 class="form-control date-calendar date-picker"
                                 style="max-width: 200px;">
                                 @error('date') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
+                        </div> -->
 
                         <div class="form-group">
                             <!-- <label>{{ __('locallang.title') }}</label> -->
