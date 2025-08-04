@@ -88,8 +88,12 @@ class BookingService
                 if (isset($isNew[$stageKey]) && $isNew[$stageKey] == '1') { // Check if stage a new
                     // Creation a new stage
                     date_default_timezone_set(env('APP_TIMEZONE'));
+
                     if (isset($_POST['new_stage_dates'][$index])) {
-                        $date = Carbon::createFromFormat('d.m.Y H:i', $_POST['new_stage_dates'][$index])->format('Y-m-d H:i:s'); // Используем дату из 'new_stage_dates', если она доступна
+                        //$date = Carbon::createFromFormat('d.m.Y H:i', $_POST['new_stage_dates'][$index])->format('Y-m-d H:i:s');
+                        // Используем дату из 'new_stage_dates', если она доступна.
+                        // Используем формат Y-m-d, поскольку из файла stage_script.blade.php можем получить только в таком формате
+                        $date = Carbon::createFromFormat('Y-m-d', $_POST['new_stage_dates'][$index])->format('Y-m-d H:i:s');
                     } else {
                         $date = Carbon::now()->format('Y-m-d H:i:s'); // Если новой даты нет, установим текущую дату и время
                     }
